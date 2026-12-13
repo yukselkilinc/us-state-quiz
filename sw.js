@@ -1,7 +1,22 @@
-// Offline cache. Bump VERSION whenever any file changes.
-const VERSION='state-quiz-v4';
+// Offline cache. Bump VERSION whenever any file changes; bump IMAGES only when pictures change.
+const VERSION='state-quiz-v5',IMAGES='state-quiz-img-2';
 const ABBR='AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split(' ');
-const FILES=['./','index.html','style.css','app.js','data.js','manifest.webmanifest','icons/icon-180.png','icons/icon-192.png','icons/icon-512.png',...ABBR.map(a=>`flags/${a}.webp`),...ABBR.map(a=>`plates/${a}.webp`)];
-self.addEventListener('install',e=>e.waitUntil(caches.open(VERSION).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('state-quiz-')&&x!==VERSION).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{if(e.request.method==='GET')e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request)))});
+const SHELL=['./','index.html','style.css','app.js','data.js','scene.js','manifest.webmanifest','icons/icon-180-v2.png','icons/icon-192-v2.png','icons/icon-512-v2.png'];
+const SMALL=ABBR.flatMap(a=>[`flags/${a}.webp`,`plates/${a}.webp`]);
+self.addEventListener('install',e=>e.waitUntil((async()=>{
+  await (await caches.open(VERSION)).addAll(SHELL.map(f=>new Request(f,{cache:'reload'})));
+  const img=await caches.open(IMAGES);
+  await Promise.all(SMALL.map(async f=>{if(!await img.match(f))await img.add(f)}));
+  await self.skipWaiting();
+})()));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('state-quiz-')&&x!==VERSION&&x!==IMAGES).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{
+  if(e.request.method!=='GET')return;
+  e.respondWith((async()=>{
+    const hit=await caches.match(e.request,{ignoreSearch:true});
+    if(hit)return hit;
+    const res=await fetch(e.request);
+    if(res.ok&&/\/(flags|plates)\//.test(e.request.url)){const copy=res.clone();e.waitUntil(caches.open(IMAGES).then(c=>c.put(e.request,copy)))}
+    return res;
+  })());
+});
