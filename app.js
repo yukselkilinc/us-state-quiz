@@ -28,7 +28,7 @@ function progress(){
   if(el)el.textContent=PICS.ready<PICS.total?`Loading pictures ${PICS.ready}/${PICS.total}…`:'';
 }
 
-const flag=s=>`<img class="flag" data-zoom="${s.a}" data-kind="flag" src="${pic('flag',s.a)}" alt="${s.n} flag" draggable="false">`;
+const flag=(s,secret)=>`<img class="flag" data-zoom="${s.a}" data-kind="flag"${secret?' data-secret="1"':''} src="${pic('flag',s.a)}" alt="${secret?'Mystery flag':s.n+' flag'}" draggable="false">`;
 const plate=s=>`<img class="plate" data-zoom="${s.a}" data-kind="plate" src="${pic('plate',s.a)}" alt="${s.n} license plate" draggable="false">`;
 const card=s=>`<section class="card"><div class="art">${flag(s)}${plate(s)}</div>
 <h2>${s.n}<span class="abbr">${s.a}</span><span class="nick">${s.nick}</span></h2>
@@ -42,9 +42,9 @@ document.addEventListener('click',e=>{
   const img=e.target.closest('[data-zoom]');
   if(!img||img.closest('button.row'))return;
   const s=BY[img.dataset.zoom],kind=img.dataset.kind,p=s.photo;
-  const what=kind==='flag'?`Flag of ${s.n}`:`${s.n} license plate`;
+  const secret=img.dataset.secret,what=secret?'Mystery flag':kind==='flag'?`Flag of ${s.n}`:`${s.n} license plate`;
   document.body.insertAdjacentHTML('beforeend',`<div id="viewer" role="dialog" aria-label="${what}">
-<img class="${kind}" src="${pic(kind,s.a)}" alt="${what}"><b>${s.n}</b><span>${kind==='flag'?'State flag':p.what}</span>
+<img class="${kind}" src="${pic(kind,s.a)}" alt="${what}"><b>${secret?'Which state?':s.n}</b><span>${kind==='flag'?'State flag':p.what}</span>
 ${kind==='plate'&&p.old?'<span class="old">Older design, since replaced</span>':''}${kind==='plate'?`<small>${p.credit}</small>`:''}<em>Tap to close</em></div>`);
   const big=$('#viewer img');
   load(pic(kind,s.a,true)).then(i=>{if(i.naturalWidth&&big.isConnected)big.src=i.src});
@@ -160,35 +160,97 @@ function createMap(host,onPick){
 }
 
 /* ---------- screens ---------- */
-function screen(cls,html){loupe.hidden=true;$('#viewer')?.remove();app.innerHTML=`<div class="screen ${cls}">${html}</div>`;return app.firstChild}
+function screen(cls,html){loupe.hidden=true;$('#viewer')?.remove();document.documentElement.classList.toggle('at-home',cls==='home');app.innerHTML=`<div class="screen ${cls}">${html}</div>`;return app.firstChild}
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const GO_IDLE='Slide on the map to pick';
 const verdict=(ok,p,button)=>`<div class="verdict ${ok?'':'no'}">${flag(p)}${plate(p)}<div><b>${ok?'Correct!':`That's ${p.n}`}</b>${p.a} · ${p.cap}</div><button>${button}</button></div>`;
 const savedRound=()=>{const g=store.get('g1');return g?.results?g:null};
 
+const QUIZ={
+  nick:{title:'Nickname',ask:'Which state has this nickname?',clue:s=>`<p class="clue-text">${s.nick}</p>`},
+  flag:{title:'Flag',ask:'Whose flag is this?',clue:s=>flag(s,true)},
+  cap:{title:'Capital',ask:'Which state has this capital?',clue:s=>`<p class="clue-text">${s.cap}</p>`}
+};
+const ICON={
+  nick:'<svg viewBox="0 0 40 32"><path d="M4 3h32a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3H18l-9 7v-7H4a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Z" fill="#c8323c"/><path d="m20 6 2.3 5 5.5.6-4.1 3.7 1.2 5.4-4.9-2.8-4.9 2.8 1.2-5.4-4.1-3.7 5.5-.6Z" fill="#fff"/></svg>',
+  flag:'<svg viewBox="0 0 40 32"><path d="M5 2v29" stroke="#5b4a32" stroke-width="3" stroke-linecap="round"/><path d="M7 4q8-4 16 0t15 0v17q-7 4-15 0t-16 0Z" fill="#1d4f91"/><circle cx="22" cy="12" r="5" fill="#f2b32a"/></svg>',
+  cap:'<svg viewBox="0 0 40 32"><path d="M20 1v4" stroke="#0f6b4c" stroke-width="2"/><path d="M11 17q0-12 9-12t9 12Z" fill="#0f6b4c"/><path d="M8 17h24v4H8Zm2 5h3v6h-3Zm6 0h3v6h-3Zm6 0h3v6h-3Zm5 0h3v6h-3ZM4 28h32v3H4Z" fill="#0f6b4c"/></svg>'
+};
 function home(){
   const g1=savedRound(),g2=store.get('g2'),best=store.get('best',{});
   const n2=g2?Object.keys(g2.done).length:0;
   const standalone=navigator.standalone||matchMedia('(display-mode:standalone)').matches;
-  screen('home',`${SCENE}<div class="menu">
-${g1?`<button class="resume" id="res1">Resume Find it · ${g1.i+1} of ${g1.order.length}</button>`:''}
-<button class="mode" id="m1"><b>Find it</b><span>A random state appears. Slide to it on the map.</span>${best[50]!=null?`<em>Best ${best[50]}/50</em>`:''}</button>
-<button class="mode alt" id="m2"><b>Pick &amp; place</b><span>Choose a state from the list, then place it.</span>${n2&&n2<50?`<em>${n2} of 50 placed</em>`:best.all!=null?`<em>Best ${best.all}/50</em>`:''}</button>
+  const status1=g1?`Resume ${g1.i+1}/${g1.order.length}`:best[50]!=null?`Best ${best[50]}/50`:'Random state';
+  const status2=n2&&n2<50?`${n2}/50 placed`:best.all!=null?`Best ${best.all}/50`:'From the list';
+  const stamp=m=>{const g=store.get('q.'+m);return `<button class="stamp" data-q="${m}">${ICON[m]}<b>${QUIZ[m].title}</b><em>${g?`${g.i+1}/50`:best[m]!=null?`Best ${best[m]}`:'Play'}</em></button>`};
+  screen('home',`<div class="menu">
+<section class="sign" aria-label="Map games"><h2><i>50</i>Map Road Trip</h2><div>
+<button class="exit" id="m1"><b>Find it</b><em>${status1}</em></button>
+<button class="exit" id="m2"><b>Pick &amp; place</b><em>${status2}</em></button></div></section>
+<section class="postcard" aria-label="Guess the state"><div><h2>Greetings from…</h2><p>Guess the state from one clue</p>
+<div class="stamps">${Object.keys(QUIZ).map(stamp).join('')}</div></div></section>
 <p class="hint" id="dl"></p>${standalone?'':'<p class="hint">iPhone: in Safari tap Share, then “Add to Home Screen”.</p>'}</div>`);
-  progress();
-  $('#m1').onclick=()=>{
-    if(savedRound()&&!confirm('Start a new round? Your current one will be lost.'))return;
-    start1(shuffle(STATES.map(s=>s.a)));
-  };
-  if(g1)$('#res1').onclick=()=>find(g1);
+  progress();fitScene();
+  $('#m1').onclick=()=>{const g=savedRound();g?find(g):start1(shuffle(STATES.map(s=>s.a)))};
   $('#m2').onclick=()=>list();
+  app.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>quiz(b.dataset.q));
+}
+
+/* clue quizzes: nickname, flag or capital → state name */
+function newQuiz(){return {order:shuffle(STATES.map(s=>s.a)),i:0,score:0,opts:null,wrong:[]}}
+function quiz(mode,g=store.get('q.'+mode)??newQuiz()){
+  const Q=QUIZ[mode],target=BY[g.order[g.i]],last=g.i===g.order.length-1;
+  g.opts??=shuffle([target.a,...shuffle(STATES.map(s=>s.a).filter(a=>a!==target.a)).slice(0,3)]);
+  store.set('q.'+mode,g);
+  const el=screen('play quiz',`<header><button class="pill" id="back">‹ Home</button><span>${g.i+1} / ${g.order.length}</span><span><button class="pill" id="re" aria-label="Start over">↺</button> <span class="pill" id="score">⭐ ${g.score}</span></span></header>
+<div class="bar"><i style="width:${g.i*2}%"></i></div>
+<div class="body"><section class="card clue ${mode}"><p class="ask">${Q.ask}</p>${Q.clue(target)}</section>
+<div class="choices">${g.opts.map(a=>`<button class="choice" data-a="${a}"${g.wrong.includes(a)?' disabled':''}>${BY[a].n}</button>`).join('')}</div></div>
+<div class="dock"><button class="big" id="go" disabled>Choose a state</button></div>`);
+  const go=$('#go');let picked=null;
+  $('#back').onclick=home;
+  $('#re').onclick=()=>{if(confirm('Start this round again?'))quiz(mode,newQuiz())};
+  el.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{
+    picked=b.dataset.a;
+    el.querySelectorAll('.choice').forEach(c=>c.classList.toggle('on',c===b));
+    go.disabled=false;go.textContent='Confirm';
+  });
+  go.onclick=()=>{
+    if(!picked)return;
+    if(picked!==target.a){
+      const b=$(`.choice[data-a="${picked}"]`,el);b.classList.remove('on');b.disabled=true;
+      g.wrong.push(picked);store.set('q.'+mode,g);
+      picked=null;go.disabled=true;go.textContent='Not quite. Try again';return;
+    }
+    const first=!g.wrong.length;
+    if(first)g.score++;
+    const next={...g,i:g.i+1,opts:null,wrong:[]};
+    store.set('q.'+mode,last?null:next);
+    reveal(target,first,g,last,()=>last?quizResult(mode,next):quiz(mode,next));
+    confetti(first?90:40);
+  };
+}
+/* everything about the state, including where it is */
+function reveal(s,first,g,last,onward){
+  const el=screen('play answer',`<header><button class="pill" id="back">‹ Home</button><span>${first?'✅ Correct!':'👍 Got it'}</span><span class="pill">⭐ ${g.score}</span></header>
+${card(s)}<div class="mapwrap"></div><div class="dock"><button class="big" id="next">${last?'Finish':'Next ›'}</button></div>`);
+  createMap($('.mapwrap',el),()=>{}).reveal(s.a,s.a);
+  $('#back').onclick=home;$('#next').onclick=onward;
+}
+function quizResult(mode,g){
+  const best=store.get('best',{}),record=best[mode]==null||g.score>best[mode];
+  if(record){best[mode]=g.score;store.set('best',best)}
+  screen('',`<header><button class="pill" id="back">‹ Home</button></header><div class="score" style="margin-top:22vh">${g.score}/50</div>
+<p class="center">${QUIZ[mode].title} round: right on the first try.${record?' New best! 🎉':''}</p><button class="big" id="again">Play again</button>`);
+  $('#back').onclick=home;$('#again').onclick=()=>quiz(mode,newQuiz());
+  if(g.score>=40)confetti(180);
 }
 
 /* mode 1 */
 const start1=(order,practice=false)=>find({order,i:0,score:0,streak:0,missed:[],results:{},practice});
 function find(g){
   store.set('g1',g);
-  const el=screen('play',`<header><button class="pill" id="back">‹ Home</button><span id="count"></span><span class="pill" id="score"></span></header>
+  const el=screen('play',`<header><button class="pill" id="back">‹ Home</button><span id="count"></span><span><button class="pill" id="re" aria-label="Start over">↺</button> <span class="pill" id="score"></span></span></header>
 <div class="bar"><i></i></div><section class="card"></section>
 <button class="track" id="track" role="switch"><span>Mark states already asked</span><i></i></button>
 <div class="mapwrap"></div><div class="dock"><button class="big" id="go" disabled></button></div>`);
@@ -211,6 +273,7 @@ function find(g){
   const sw=$('#track');sw.setAttribute('aria-checked',track);
   sw.onclick=()=>{track=!track;store.set('track',track);sw.setAttribute('aria-checked',track);showTracked()};
   $('#back').onclick=home;
+  $('#re').onclick=()=>{if(confirm('Start this round again?'))start1(shuffle(STATES.map(s=>s.a)))};
   go.onclick=()=>{
     if(!picked)return;
     const ok=picked===target.a,p=BY[picked],last=g.i===g.order.length-1;

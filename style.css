@@ -74,22 +74,55 @@ button.row:disabled{color:inherit;opacity:.55;cursor:default}button.row:disabled
 .center{text-align:center}
 #confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
 @keyframes pop{from{transform:scale(.85);opacity:0}}
-.home{position:relative;justify-content:flex-end;padding:0 0 10px}
-.scene{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.menu{position:relative;z-index:1;display:flex;flex-direction:column;gap:12px}
-.mode{display:flex;flex-direction:column;justify-content:center;gap:4px;width:100%;min-height:clamp(104px,17vh,150px);text-align:left;border-radius:24px;padding:18px 20px;background:#0f6b4c;color:#fff;box-shadow:0 8px 24px #0006;border:2px solid #ffffff55}
-.mode.alt{background:#b8412f}
-.mode b{font-size:30px;line-height:1.1}.mode span{font-size:15px;opacity:.92}
-.mode em{font-style:normal;font-weight:800;font-size:13px;background:#ffffff2e;border-radius:99px;padding:2px 10px;align-self:flex-start}
-.resume{background:#fff;color:#0f6b4c;font-weight:800;border-radius:16px;padding:13px;box-shadow:0 6px 18px #0005}
+@font-face{font-family:Overpass;font-weight:700;font-display:swap;src:url(fonts/overpass-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Overpass;font-weight:900;font-display:swap;src:url(fonts/overpass-latin-900-normal.woff2) format("woff2")}
+@font-face{font-family:Pacifico;font-display:swap;src:url(fonts/pacifico-latin-400-normal.woff2) format("woff2")}
+/* artwork sits behind everything and is sized to the whole screen from the first frame */
+#scene{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;pointer-events:none;display:none}
+.scene{display:block;width:100%;height:100%}
+html.at-home{background:#101a3f}html.at-home body{background:#0c1d33}html.at-home #scene{display:block}
+#app{position:relative;z-index:1}
+.screen.home{animation:none;justify-content:flex-end;padding:0 0 8px}
+.menu{display:flex;flex-direction:column;gap:12px;max-height:100%;overflow-y:auto;animation:rise .35s ease-out;font-family:Overpass,system-ui,sans-serif}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+/* highway sign: the two map games */
+.sign{background:#00664f;border-radius:18px;padding:5px;box-shadow:0 8px 22px #0007;flex:none}
+.sign::before{content:"";display:block}
+.sign h2{display:flex;align-items:center;justify-content:center;gap:10px;color:#fff;font-weight:900;font-size:19px;letter-spacing:1.5px;text-transform:uppercase;border:3px solid #fff;border-bottom:0;border-radius:14px 14px 0 0;padding:7px 8px 4px}
+.sign h2 i{font-style:normal;font-size:13px;letter-spacing:0;background:linear-gradient(#c8323c 34%,#1d4f91 34%);border:2px solid #fff;border-radius:6px 6px 14px 14px;padding:6px 6px 2px}
+.sign>div{display:grid;grid-template-columns:1fr 1fr;gap:8px;border:3px solid #fff;border-top:0;border-radius:0 0 14px 14px;padding:4px 8px 8px}
+.exit{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:86px;background:#ffcd00;color:#14140f;border:3px solid #14140f;border-radius:12px;box-shadow:inset 0 0 0 2px #ffcd00,0 3px 0 #0005;padding:8px 4px}
+.exit b{font-weight:900;font-size:clamp(18px,5.4vw,23px);line-height:1.05;text-transform:uppercase}
+.exit em,.stamp em{font-style:normal;font-weight:700;font-size:12px;opacity:.75}
+/* postcard: the three clue quizzes */
+.postcard{flex:none;padding:7px;border-radius:12px;background:repeating-linear-gradient(135deg,#c8323c 0 12px,#f7efdc 12px 20px,#1d4f91 20px 32px,#f7efdc 32px 40px);box-shadow:0 8px 22px #0007;transform:rotate(-.8deg)}
+.postcard>div{background:#f7efdc;border-radius:7px;padding:4px 10px 12px;text-align:center}
+.postcard h2{font-family:Pacifico,cursive;font-weight:400;font-size:26px;color:#c8323c;line-height:1.4}
+.postcard p{font-weight:700;font-size:12px;color:#5b4a32;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.stamps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stamp{display:flex;flex-direction:column;align-items:center;gap:1px;padding:9px 2px 8px;color:#1b2a4a;background:#fff;border:2px dashed #b9a57c;border-radius:6px;box-shadow:0 2px 5px #0003}
+.stamp:nth-child(2){transform:rotate(1.5deg)}.stamp:nth-child(1){transform:rotate(-1.5deg)}
+.stamp svg{width:42px;height:34px}.stamp b{font-weight:900;font-size:15px}
 .hint{color:#fff;text-align:center;font-size:12px;text-shadow:0 1px 3px #000}.hint:empty{display:none}
+/* clue quizzes */
+.quiz .body{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.clue{text-align:center;padding:16px 12px}
+.ask{color:var(--mute);font-weight:700;font-size:14px;margin-bottom:10px}
+.clue-text{font-size:clamp(28px,8.5vw,40px);font-weight:900;line-height:1.12;color:var(--green);padding:14px 0}
+.card.clue .flag{display:block;width:100%;height:clamp(140px,28vh,240px);object-fit:contain;filter:drop-shadow(0 2px 5px #0005)}
+.choices{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choice{background:var(--card);border:3px solid transparent;border-radius:14px;min-height:60px;padding:8px;font-weight:800;font-size:17px;box-shadow:0 2px 8px #0001}
+.choice.on{border-color:var(--pick);background:#fff6e3}
+.choice:disabled{background:#f4c4c4;opacity:.65;color:var(--ink)}
 .sub{margin-bottom:8px}
 @media (max-height:700px){
  .screen{gap:6px;padding:4px 0 6px}
  .card{padding:7px 9px}.card .art img{height:76px}.card h2{margin-top:3px;font-size:19px}.nick{font-size:12px}
  .facts{margin-top:2px;font-size:12px}.facts span{font-size:11px}
  .big{padding:11px}.dock{height:56px}.track{padding:4px 12px;font-size:13px}
- .home{padding:0 0 6px}.menu{gap:8px}.mode{min-height:88px;padding:12px 18px}.mode b{font-size:24px}
+ .screen.home{padding:0 0 4px}.menu{gap:8px}.exit{min-height:66px}.sign h2{font-size:16px;padding:4px 8px 2px}
+ .postcard h2{font-size:21px}.postcard p{display:none}.postcard>div{padding:2px 8px 8px}.stamp{padding:5px 2px}.stamp svg{height:26px}
+ .choice{min-height:50px}.clue{padding:10px}.card.clue .flag{height:130px}.clue-text{padding:6px 0}
 }
 @media (max-width:400px){.verdict{gap:6px}.verdict .flag{width:40px}.verdict .plate{width:58px}.verdict button{padding:11px 10px}}
 @media (orientation:landscape) and (max-height:520px){
@@ -99,7 +132,9 @@ button.row:disabled{color:inherit;opacity:.55;cursor:default}button.row:disabled
  .play>.mapwrap{grid-column:2;grid-row:1/6}
  .play>.bar{display:none}
  .play .card .art img{height:62px}
- .home{justify-content:center}.menu{max-width:340px}
- .scene{left:auto;right:max(24px,env(safe-area-inset-right));width:65vh}
- body:has(.home){background:#101a3f}
+ .screen.home{justify-content:center}.menu{width:360px}
+ #scene{left:auto;right:max(24px,env(safe-area-inset-right));width:65vh}
+ html.at-home body{background:#101a3f}
+ .menu .hint,.postcard p{display:none}.exit{min-height:60px}.menu{gap:8px}
+ .quiz.play{display:flex}
 }
