@@ -1,18 +1,22 @@
 'use strict';
 const $=(s,el=document)=>el.querySelector(s);
+const DESKTOP=matchMedia('(hover:hover) and (pointer:fine)').matches;     // mouse, not a phone
 const app=$('#app'),loupe=$('#loupe');
 const BY=Object.fromEntries(STATES.map(s=>[s.a,s]));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('sq.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('sq.'+k,JSON.stringify(v))}catch{}}};
 
 /* ---------- pictures: small ones for the game, large ones for the viewer ---------- */
 const pic=(kind,a,full)=>`${kind==='flag'?'flags':'plates'}/${full?'full/':''}${a}.webp`;
-const PICS={ready:0,total:STATES.length*2,keep:[]};
+// Flags with the state's name (or initials) on them have a blacked-out copy for the Flag quiz (tools/redact_flags.py).
+const NAMED_FLAGS='AR CA FL IA ID IL IN KS KY ME MT NC ND NE NH NV OK OR SD VA VT WA WI WV WY'.split(' ');
+const flagSrc=(a,secret,full)=>secret&&NAMED_FLAGS.includes(a)?`flags/quiz/${full?'full/':''}${a}.webp`:pic('flag',a,full);
+const PICS={ready:0,total:STATES.length*2+NAMED_FLAGS.length,keep:[]};
 function load(url){
   return new Promise(done=>{const i=new Image();i.onload=i.onerror=()=>done(i);i.src=url});
 }
 async function warm(){
   const run=async(urls,each)=>{let n=0;await Promise.all(Array.from({length:8},async()=>{while(n<urls.length)await each(urls[n++])}))};
-  const list=full=>STATES.flatMap(s=>[pic('flag',s.a,full),pic('plate',s.a,full)]);
+  const list=full=>[...STATES.flatMap(s=>[pic('flag',s.a,full),pic('plate',s.a,full)]),...NAMED_FLAGS.map(a=>flagSrc(a,true,full))];
   // Small pictures first, kept in memory so they appear instantly.
   await run(list(false),async u=>{PICS.keep.push(await load(u));PICS.ready++;progress()});
   // Then quietly store the large ones for offline use.
@@ -28,7 +32,7 @@ function progress(){
   if(el)el.textContent=PICS.ready<PICS.total?`Loading pictures ${PICS.ready}/${PICS.total}…`:'';
 }
 
-const flag=(s,secret)=>`<img class="flag" data-zoom="${s.a}" data-kind="flag"${secret?' data-secret="1"':''} src="${pic('flag',s.a)}" alt="${secret?'Mystery flag':s.n+' flag'}" draggable="false">`;
+const flag=(s,secret)=>`<img class="flag" data-zoom="${s.a}" data-kind="flag"${secret?' data-secret="1"':''} src="${flagSrc(s.a,secret)}" alt="${secret?'Mystery flag':s.n+' flag'}" draggable="false">`;
 const plate=s=>`<img class="plate" data-zoom="${s.a}" data-kind="plate" src="${pic('plate',s.a)}" alt="${s.n} license plate" draggable="false">`;
 const card=s=>`<section class="card"><div class="art">${flag(s)}${plate(s)}</div>
 <h2>${s.n}<span class="abbr">${s.a}</span><span class="nick">${s.nick}</span></h2>
@@ -44,10 +48,10 @@ document.addEventListener('click',e=>{
   const s=BY[img.dataset.zoom],kind=img.dataset.kind,p=s.photo;
   const secret=img.dataset.secret,what=secret?'Mystery flag':kind==='flag'?`Flag of ${s.n}`:`${s.n} license plate`;
   document.body.insertAdjacentHTML('beforeend',`<div id="viewer" role="dialog" aria-label="${what}">
-<img class="${kind}" src="${pic(kind,s.a)}" alt="${what}"><b>${secret?'Which state?':s.n}</b><span>${kind==='flag'?'State flag':p.what}</span>
+<img class="${kind}" src="${kind==='flag'?flagSrc(s.a,secret):pic(kind,s.a)}" alt="${what}"><b>${secret?'Which state?':s.n}</b><span>${kind==='flag'?'State flag':p.what}</span>
 ${kind==='plate'&&p.old?'<span class="old">Older design, since replaced</span>':''}${kind==='plate'?`<small>${p.credit}</small>`:''}<em>Tap to close</em></div>`);
   const big=$('#viewer img');
-  load(pic(kind,s.a,true)).then(i=>{if(i.naturalWidth&&big.isConnected)big.src=i.src});
+  load(kind==='flag'?flagSrc(s.a,secret,true):pic(kind,s.a,true)).then(i=>{if(i.naturalWidth&&big.isConnected)big.src=i.src});
 });
 
 /* ---------- confetti ---------- */
@@ -69,13 +73,18 @@ const LOUPE_SIZE=150,LOUPE_ZOOM=1.45;          // mild zoom: neighbouring states
 const NS='http://www.w3.org/2000/svg';
 function createMap(host,onPick){
   const box=host.getBoundingClientRect();
-  const vh=Math.max(610,Math.round(975*box.height/box.width));
-  // Close-up sits under the main map; on short screens it overlaps the lower right (ocean side).
-  const k=Math.min(3.1,Math.max(2.4,(vh-606)/NE.h));
-  const I={W:NE.w*k,H:NE.h*k};I.x=975-I.W-4;I.y=Math.max(305,Math.min(606,vh-I.H-4));
+  let W=975,vh=Math.max(610,Math.round(975*box.height/box.width)),k,I;
+  if(DESKTOP){
+    // Close-up sits beside the map at the north east, never on top of it.
+    k=1.7;vh=610;I={W:NE.w*k,H:NE.h*k,x:985,y:2};W=Math.ceil(I.x+I.W+2);
+  }else{
+    // Close-up sits under the main map; on short screens it overlaps the lower right (ocean side).
+    k=Math.min(3.1,Math.max(2.4,(vh-606)/NE.h));
+    I={W:NE.w*k,H:NE.h*k};I.x=975-I.W-4;I.y=Math.max(305,Math.min(606,vh-I.H-4));
+  }
   const shapes=STATES.map(s=>`<path class="st" data-a="${s.a}" d="${s.d}"/>`).join('')+`<path class="dc" d="${DC_PATH}"/>`;
   const dots=r=>STATES.map(s=>`<circle class="cap-dot" cx="${s.cp[0]}" cy="${s.cp[1]}" r="${r}"/>`).join('');
-  host.innerHTML=`<svg id="map" viewBox="0 0 975 ${vh}" preserveAspectRatio="xMidYMin meet" aria-label="United States map">
+  host.innerHTML=`<svg id="map" viewBox="0 0 ${W} ${vh}" preserveAspectRatio="xMid${DESKTOP?'YMid':'YMin'} meet" aria-label="United States map">
 <defs><clipPath id="clip"><rect x="${NE.sx}" y="${NE.sy}" width="${NE.w}" height="${NE.h}"/></clipPath></defs>
 <g id="world"><g class="main">${shapes}${dots(5)}<g class="labels"></g></g>
 <g id="inset" display="none"><rect class="sea" x="${I.x}" y="${I.y}" width="${I.W}" height="${I.H}" rx="16"/>
@@ -118,11 +127,15 @@ function createMap(host,onPick){
     if(a)paint(a,'sel');
     current=a;onPick(a);
   }
-  function move(e){
-    let p=toSvg(e.clientX,e.clientY);
+  function openNear(p){
     const t=NE_TOUCH;
     if(!open()&&p.x>=t.x&&p.x<=t.x+t.w&&p.y>=t.y&&p.y<=t.y+t.h)showInset(true);
+  }
+  function move(e){
+    let p=toSvg(e.clientX,e.clientY);
+    openNear(p);
     select(hit(e.clientX,e.clientY));
+    if(DESKTOP)return;                       // the mouse pointer is precise enough, no magnifier
     const size=LOUPE_SIZE,span=size/(svg.getScreenCTM().a*LOUPE_ZOOM);
     lens.setAttribute('viewBox',`${p.x-span/2} ${p.y-span/2} ${span} ${span}`);
     let top=e.clientY-size-44,left=e.clientX-size/2;
@@ -130,8 +143,11 @@ function createMap(host,onPick){
     loupe.style.top=top+'px';loupe.style.left=Math.min(innerWidth-size-6,Math.max(6,left))+'px';
   }
   const end=()=>{down=false;loupe.hidden=true};
-  svg.addEventListener('pointerdown',e=>{if(locked||!e.isPrimary)return;e.preventDefault();down=true;svg.setPointerCapture(e.pointerId);loupe.hidden=false;move(e)});
-  svg.addEventListener('pointermove',e=>{if(down&&e.isPrimary)move(e)});
+  svg.addEventListener('pointerdown',e=>{if(locked||!e.isPrimary)return;e.preventDefault();down=true;svg.setPointerCapture(e.pointerId);loupe.hidden=DESKTOP;move(e)});
+  svg.addEventListener('pointermove',e=>{
+    if(down&&e.isPrimary)move(e);
+    else if(DESKTOP&&!locked)openNear(toSvg(e.clientX,e.clientY));    // hovering the northeast is enough
+  });
   svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
   return {
     // Show states already used; they are tinted, labelled and cannot be picked again.
@@ -189,45 +205,66 @@ function home(){
 <button class="exit" id="m2"><b>Pick &amp; place</b><em>${status2}</em></button></div></section>
 <section class="postcard" aria-label="Guess the state"><div><h2>Greetings from…</h2><p>Guess the state from one clue</p>
 <div class="stamps">${Object.keys(QUIZ).map(stamp).join('')}</div></div></section>
-<p class="hint" id="dl"></p>${standalone?'':'<p class="hint">iPhone: in Safari tap Share, then “Add to Home Screen”.</p>'}</div>`);
+<p class="hint" id="dl"></p>${standalone?'':'<p class="hint install">iPhone: in Safari tap Share, then “Add to Home Screen”.</p>'}</div>`);
   progress();fitScene();dragMenu($('.menu'));
   $('#m1').onclick=()=>{const g=savedRound();g?find(g):start1(shuffle(STATES.map(s=>s.a)))};
   $('#m2').onclick=()=>list();
   app.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>quiz(b.dataset.q));
 }
 
-/* The menu can be dragged up and down and stays where it is left. Nothing clips it. */
-let menuShift=0;
+/* The menu follows a drag in any direction with growing resistance, like an iOS bounce, then springs back.
+   It is never clipped. If it is taller than the screen, the hidden part can be pulled into view and stays there. */
+const band=(o,dim)=>Math.sign(o)*(1-1/(Math.abs(o)*.55/dim+1))*dim;             // finger distance → movement
+const unband=(o,dim)=>Math.sign(o)*(1/(1-Math.min(.95,Math.abs(o)/dim))-1)*dim/.55;
 function dragMenu(menu){
-  const gap=8,safeTop=parseFloat(getComputedStyle(app).paddingTop)+gap;
-  // Limits keep the whole menu on screen; on very short screens they let the hidden part be pulled into view.
-  const limits=()=>{
-    const top=menu.offsetTop,bottom=top+menu.offsetHeight;
-    const up=safeTop-top,down=innerHeight-gap-bottom;
-    return [Math.min(up,down,0),Math.max(up,down,0)];
-  };
-  const place=y=>{const [lo,hi]=limits();menuShift=Math.min(hi,Math.max(lo,y));menu.style.translate=`0 ${menuShift}px`};
-  place(menuShift);
-  let id=null,startY=0,from=0,moved=false;
-  menu.addEventListener('pointerdown',e=>{if(!e.isPrimary)return;id=e.pointerId;startY=e.clientY;from=menuShift;moved=false});
+  const safeTop=parseFloat(getComputedStyle(app).paddingTop)+8;
+  const range=()=>{const top=menu.offsetTop,bottom=top+menu.offsetHeight;return [Math.min(0,innerHeight-bottom),Math.max(0,safeTop-8-top)]};
+  const current=()=>{const [x='0',y='0']=getComputedStyle(menu).translate.replace('none','0px').split(' ');return [parseFloat(x),parseFloat(y)]};
+  const put=(x,y)=>menu.style.translate=`${x}px ${y}px`;
+  let id=null,start,from,moved=false;
+  menu.addEventListener('pointerdown',e=>{
+    if(!e.isPrimary)return;
+    const [x,y]=current(),[lo,hi]=range(),over=y-Math.min(hi,Math.max(lo,y));
+    id=e.pointerId;start=[e.clientX,e.clientY];moved=false;
+    from=[unband(x,innerWidth),y-over+unband(over,innerHeight)];
+    menu.style.transition='none';put(x,y);
+  });
   menu.addEventListener('pointermove',e=>{
     if(e.pointerId!==id)return;
-    const d=e.clientY-startY;
-    if(!moved&&Math.abs(d)<8)return;          // small wobbles are still taps
+    const dx=e.clientX-start[0],dy=e.clientY-start[1];
+    if(!moved&&Math.hypot(dx,dy)<8)return;          // small wobbles are still taps
     if(!moved){moved=true;menu.setPointerCapture(id)}
-    place(from+d);
+    const [lo,hi]=range(),y=from[1]+dy,inside=Math.min(hi,Math.max(lo,y));
+    put(band(from[0]+dx,innerWidth),inside+band(y-inside,innerHeight));
   });
-  const end=e=>{if(e.pointerId===id)id=null};
+  const end=e=>{
+    if(e.pointerId!==id)return;
+    id=null;
+    const [lo,hi]=range(),[,y]=current();
+    menu.style.transition='translate .45s cubic-bezier(.2,.8,.2,1)';
+    put(0,Math.min(hi,Math.max(lo,y)));
+  };
   menu.addEventListener('pointerup',end);menu.addEventListener('pointercancel',end);
   // letting go after a drag must not open a game
   menu.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
 }
 
 /* clue quizzes: nickname, flag or capital → state name */
+// "Beaver" and "Badger" are too easy to mix up, so the nickname round never offers Oregon and Wisconsin together.
+const APART={nick:[['OR','WI']]};
+const clash=(mode,opts)=>(APART[mode]??[]).some(pair=>pair.every(a=>opts.includes(a)));
+function options(mode,answer){
+  const opts=[answer];
+  for(const a of shuffle(STATES.map(s=>s.a))){
+    if(opts.length===4)break;
+    if(!opts.includes(a)&&!clash(mode,[...opts,a]))opts.push(a);
+  }
+  return shuffle(opts);
+}
 function newQuiz(){return {order:shuffle(STATES.map(s=>s.a)),i:0,score:0,opts:null,wrong:[]}}
 function quiz(mode,g=store.get('q.'+mode)??newQuiz()){
   const Q=QUIZ[mode],target=BY[g.order[g.i]],last=g.i===g.order.length-1;
-  g.opts??=shuffle([target.a,...shuffle(STATES.map(s=>s.a).filter(a=>a!==target.a)).slice(0,3)]);
+  if(!g.opts||clash(mode,g.opts)){g.opts=options(mode,target.a);g.wrong=g.wrong.filter(a=>g.opts.includes(a))}
   store.set('q.'+mode,g);
   const el=screen('play quiz',`<header><button class="pill" id="back">‹ Home</button><span>${g.i+1} / ${g.order.length}</span><span><button class="pill" id="re" aria-label="Start over">↺</button> <span class="pill" id="score">⭐ ${g.score}</span></span></header>
 <div class="bar"><i style="width:${g.i*2}%"></i></div>
@@ -319,7 +356,7 @@ function result(g){
   const n=g.order.length,best=store.get('best',{});
   const record=!g.practice&&(best[50]==null||g.score>best[50]);
   if(record){best[50]=g.score;store.set('best',best)}
-  screen('',`<header><button class="pill" id="back">‹ Home</button></header><div class="score">${g.score}/${n}</div>
+  screen('list',`<header><button class="pill" id="back">‹ Home</button></header><div class="score">${g.score}/${n}</div>
 <p class="center">${g.score===n?'Perfect round! 🏆':record?'New best! 🎉':'Nice drive. Keep going!'}</p>
 <div class="scroll">${g.missed.length?'<p class="sub">Missed</p>'+g.missed.map(a=>row(BY[a],'','no','div')).join(''):''}</div>
 ${g.missed.length?'<button class="big alt" id="prac">Practice missed</button>':''}<button class="big" id="again">Play again</button>`);
@@ -330,16 +367,29 @@ ${g.missed.length?'<button class="big alt" id="prac">Practice missed</button>':'
 }
 
 /* mode 2 */
+const MONTHS='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+const joinedKey=s=>{const [m,d,y]=s.joined.replace(',','').split(' ');return +y*10000+(MONTHS.indexOf(m.slice(0,3))+1)*100+ +d};
+const SORTS={
+  pop:['Population',(a,b)=>b.pop-a.pop],
+  az:['A to Z',(a,b)=>a.n.localeCompare(b.n)],
+  date:['Statehood',(a,b)=>joinedKey(a)-joinedKey(b)||a.n.localeCompare(b.n)]   // ties by name: North Dakota before South
+};
+const TWINS={ND:'South Dakota',SD:'North Dakota'};
+function rowNote(s,i,sort){
+  if(sort!=='date')return `<br>${sort==='pop'?`#${i+1} · `:''}${s.pop.toLocaleString('en-US')} people`;
+  const twin=TWINS[s.a]?`<span class="twin">Same moment as ${TWINS[s.a]}. The signing order was deliberately kept unknown.</span>`:'';
+  return `<br>#${i+1} · Joined <strong>${s.joined}</strong>${twin}`;
+}
 let listScroll=0;
 const game2=()=>store.get('g2')??{done:{}};
 function list(){
-  const g=game2(),sort=store.get('sort','pop');
+  const g=game2(),saved=store.get('sort','pop'),sort=saved in SORTS?saved:'pop';
   const n=Object.keys(g.done).length,score=Object.values(g.done).filter(Boolean).length;
-  const states=[...STATES].sort(sort==='pop'?(a,b)=>b.pop-a.pop:(a,b)=>a.n.localeCompare(b.n));
-  const el=screen('',`<header><button class="pill" id="back">‹ Home</button><span>${n} / 50 placed</span><span class="pill">⭐ ${score}</span></header>
+  const states=[...STATES].sort(SORTS[sort][1]);
+  const el=screen('list',`<header><button class="pill" id="back">‹ Home</button><span>${n} / 50 placed</span><span class="pill">⭐ ${score}</span></header>
 <div class="bar"><i style="width:${n*2}%"></i></div>
-<div class="seg"><button data-s="pop" class="${sort==='pop'?'on':''}">By population</button><button data-s="az" class="${sort==='az'?'on':''}">A to Z</button></div>
-<div class="scroll">${states.map((s,i)=>{const done=g.done[s.a];return row(s,`<br>${sort==='pop'?`#${i+1} · `:''}${s.pop.toLocaleString('en-US')} people${done===true?' · ✅ placed':done===false?' · ❌ missed':''}`,done===true?'ok':done===false?'no':'','button',done!==undefined)}).join('')}
+<div class="seg">${Object.entries(SORTS).map(([k,[label]])=>`<button data-s="${k}" class="${sort===k?'on':''}">${label}</button>`).join('')}</div>
+<div class="scroll">${states.map((s,i)=>{const done=g.done[s.a];return row(s,`${rowNote(s,i,sort)}${done===true?' · ✅ placed':done===false?' · ❌ missed':''}`,done===true?'ok':done===false?'no':'','button',done!==undefined)}).join('')}
 ${n?'<button class="big alt" id="reset">Start over</button>':''}</div>`);
   const sc=$('.scroll',el);sc.scrollTop=listScroll;
   $('#back').onclick=()=>{listScroll=sc.scrollTop;home()};

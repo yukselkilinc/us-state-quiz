@@ -3,10 +3,14 @@
 A US state map quiz built as an installable, offline-capable web app for iPhone. No build step, no dependencies.
 
 ## Modes
-- **Find it**: all 50 states in random order. Slide on the map (a magnifier follows your finger), then confirm. A switch marks the states already asked.
-- **Pick & place**: all 50 states, sorted by population or A to Z. Pick one, place it on the map, confirm. Placed states cannot be picked again.
+- **Find it**: all 50 states in random order. Slide on the map (on phones a magnifier follows your finger), then confirm. A switch marks the states already asked.
+- **Pick & place**: all 50 states, sorted by population, A to Z or statehood date (oldest first). Pick one, place it on the map, confirm. Placed states cannot be picked again.
 
 - **Nickname / Flag / Capital**: guess the state from one clue (four choices, confirm). A correct answer reveals everything about the state, including where it is.
+
+In the Flag quiz, lettering that names the state is blacked out (`tools/redact_flags.py` makes those copies). Colorado's big C is left as is. The Nickname quiz never offers Oregon and Wisconsin together.
+
+On a desktop computer the layout is wider, with a larger map and larger pictures, and no magnifier.
 
 Capitals are dots on the map. Touching the northeast opens a close-up. Tap a flag or license plate to enlarge it.
 

@@ -27,27 +27,37 @@ const SCENE=(()=>{
 <path d="M266 420Q272 404 292 406Q336 396 382 406Q402 408 406 420Q386 431 336 431Q286 431 266 420Z" fill="#23503a"/>
 <path d="M266 420Q286 431 336 431Q386 431 406 420Q392 437 336 437Q280 437 266 420Z" fill="#8d7b63"/>
 <path d="M290 443h92M306 453h60" stroke="#d8c29c" stroke-width="3" stroke-linecap="round" opacity=".4"/>`;
+  // Extra scenery either side, only shown on wide desktop screens (see style.css).
+  const farStars=Array.from({length:60},(_,i)=>`<circle cx="${i<30?-600+(i*97)%520:480+(i*89)%520}" cy="${(i*53)%140}" r="${i%5?1:1.8}" fill="#fff" opacity="${.35+(i%4)*.18}"/>`).join('');
+  const morePines=Array.from({length:37},(_,i)=>{const x=-804+i*16,y=306+((i*37)%23);return `<path d="M${x} ${y-30}l11 34h-22Z" fill="${i%2?'#1f4a37':'#163a2b'}"/>`}).join('');
+  const wideLand=`<g class="wide"><path d="M-800 340V290L-690 240L-610 272L-520 196L-440 262L-360 222L-280 270L-198 280V340Z" fill="#a79884"/>
+<path d="M-800 340V310L-700 276L-600 300L-500 252L-400 296L-300 270L-198 300V340Z" fill="#8b7c69"/>
+<path d="M-800 350V326L-680 306L-560 332L-430 296L-320 330L-198 330V350Z" fill="#776955"/>${morePines}<path d="M-800 322H-190V384H-800Z" fill="#163a2b"/>
+<path d="M470 384Q540 352 610 362T760 340T900 358T1200 336V384Z" fill="#4f4a72" opacity=".75"/></g>`;
+  const wideBridge=`<g class="wide" stroke="#c4432b" stroke-width="7" fill="none"><path d="M-800 380H-8M418 380H1200"/></g>`;
   return `<svg class="scene" viewBox="0 0 400 800" preserveAspectRatio="xMidYMin slice" role="img" aria-label="Mount Rushmore, the Statue of Liberty and the Golden Gate Bridge at sunset">
 <defs><linearGradient id="sky" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="390"><stop offset="0" stop-color="#101a3f"/><stop offset=".42" stop-color="#4b3b78"/><stop offset=".72" stop-color="#e8745a"/><stop offset="1" stop-color="#ffc56e"/></linearGradient>
 <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d5f8c"/><stop offset="1" stop-color="#0c1d33"/></linearGradient></defs>
-<rect x="-200" y="-10" width="800" height="420" fill="url(#sky)"/>${stars}<circle cx="284" cy="262" r="46" fill="#ffd98a" opacity=".85"/>
+<rect x="-800" y="-10" width="2000" height="420" fill="url(#sky)"/>${stars}<g class="wide">${farStars}</g><circle cx="284" cy="262" r="46" fill="#ffd98a" opacity=".85"/>
 <g transform="translate(200 56)" text-anchor="middle" fill="#fff"><text font-family="Pacifico,cursive" font-size="52">State Quiz</text><text y="30" font-family="Overpass,system-ui,sans-serif" font-size="14" font-weight="900" letter-spacing="3" opacity=".85">ALL 50 STATES</text></g>
-<g transform="translate(0 -40)"><path d="M-200 340V280L-80 250L-10 214 14 172 42 160 66 142 96 168 126 158 150 182 182 188 204 170 236 166 262 196 270 250 300 330V340Z" fill="#a79884"/>
+<g transform="translate(0 -40)">${wideLand}<path d="M-200 340V280L-80 250L-10 214 14 172 42 160 66 142 96 168 126 158 150 182 182 188 204 170 236 166 262 196 270 250 300 330V340Z" fill="#a79884"/>
 <path d="M-200 340V300L-80 290L-10 262 30 250 62 278 96 262 132 290 176 280 214 292 254 264 300 330V340Z" fill="#8b7c69"/>
 ${washington}${jefferson}${roosevelt}${lincoln}
 <path d="M-200 350V330L-80 320L-10 350 30 288 70 300 112 276 150 312 196 298 236 316 272 290 310 350Z" fill="#776955"/>
 ${pines}<path d="M-200 322H-10Q80 312 150 330T300 330L340 384H-200Z" fill="#163a2b"/></g>
-<rect x="-200" y="340" width="800" height="500" fill="url(#sea)"/>${bridge}${island}${liberty}
+<rect x="-800" y="340" width="2000" height="500" fill="url(#sea)"/>${wideBridge}${bridge}${island}${liberty}
 <path d="M24 420h60M118 446h90M40 480h78M230 500h96" stroke="#ffc56e" stroke-width="3" stroke-linecap="round" opacity=".35"/></svg>`;
 })();
 document.getElementById('scene').innerHTML=SCENE;
 // Scale the artwork so Liberty's island always sits just above the menu.
 function fitScene(){
   const svg=document.querySelector('.scene'),menu=document.querySelector('.menu');
-  if(!menu||innerWidth>innerHeight)return svg.setAttribute('viewBox','0 0 400 800');
+  const desktop=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  if(!menu||(!desktop&&innerWidth>innerHeight))return svg.setAttribute('viewBox','0 0 400 800');
   const {width:w,height:h}=svg.getBoundingClientRect();
   const top=menu.offsetTop+menu.offsetParent.offsetTop;   // unaffected by the slide-in animation
-  const k=Math.max(w/720,Math.min(w/400,(top-4)/440));
+  // Desktop: size by the room above the menu, so the whole artwork shows and the title stays modest.
+  const k=desktop?Math.min(w/400,Math.max(.6,(top-4)/445)):Math.max(w/720,Math.min(w/400,(top-4)/440));
   svg.setAttribute('viewBox',`${200-w/k/2} 0 ${w/k} ${h/k}`);
 }
 addEventListener('resize',fitScene);
