@@ -8,8 +8,8 @@ let muted=store.get('muted',false);
 /* ---------- artwork ---------- */
 const plate=s=>`<img class="plate" data-zoom="${s.a}" src="plates/${s.a}.webp" alt="${s.n} license plate" loading="lazy" draggable="false">`;
 const flag=s=>`<img class="flag" src="flags/${s.a}.webp" alt="${s.n} flag" loading="lazy" draggable="false">`;
-const card=s=>`<section class="card"><div class="art">${flag(s)}${plate(s)}</div><h2>${s.n}<span class="abbr">${s.a}</span></h2><p class="nick">${s.nick}</p></section>`;
-const row=(s,extra='',cls='',tag='button')=>`<${tag} class="row ${cls}" data-a="${s.a}">${flag(s)}<div><b>${s.n}</b><span class="abbr">${s.a}</span><br>${s.nick}${extra}</div>${plate(s)}</${tag}>`;
+const card=s=>`<section class="card"><div class="art">${flag(s)}${plate(s)}</div><h2>${s.n}<span class="abbr">${s.a}</span></h2><p class="nick">${s.nick}</p><p class="facts">🏛️ Capital: <b>${s.cap}</b><br>🗓️ State since <b>${s.joined}</b><br><span>${s.land}</span></p></section>`;
+const row=(s,extra='',cls='',tag='button')=>`<${tag} class="row ${cls}" data-a="${s.a}">${flag(s)}<div><b>${s.n}</b><span class="abbr">${s.a}</span><br>${s.nick}<br>🏛️ ${s.cap} · ${s.joined.slice(-4)}${extra}</div>${plate(s)}</${tag}>`;
 
 /* plate viewer: tap a plate to see every detail (list rows keep their own tap) */
 document.addEventListener('click',e=>{
@@ -159,7 +159,7 @@ function find(g){
     const last=g.i===g.order.length-1;
     g.i++;last?store.set('g1',null):store.set('g1',g);g.i--;
     go.hidden=true;
-    go.insertAdjacentHTML('afterend',`<div class="verdict ${ok?'':'no'}">${flag(p)}${plate(p)}<div><b>${ok?'Correct!':`That's ${p.n}`}</b>${p.a} · ${p.nick}</div><button>${last?'Finish':'Next ›'}</button></div>`);
+    go.insertAdjacentHTML('afterend',`<div class="verdict ${ok?'':'no'}">${flag(p)}${plate(p)}<div><b>${ok?'Correct!':`That's ${p.n}`}</b>${p.a} · ${p.nick} · ${p.cap}</div><button>${last?'Finish':'Next ›'}</button></div>`);
     $('.verdict button',el).onclick=()=>{if(last)return result(g);g.i++;ask()};
   };
   ask();
@@ -213,7 +213,7 @@ ${card(target)}<div class="mapwrap"></div><button class="big" id="go" disabled>S
     ok?(beep([523,659,784]),confetti()):beep([220,165]);
     const finished=Object.keys(g.done).length===50;
     go.hidden=true;
-    go.insertAdjacentHTML('afterend',`<div class="verdict ${ok?'':'no'}">${flag(p)}${plate(p)}<div><b>${ok?'Correct!':`That's ${p.n}`}</b>${p.a} · ${p.nick}</div><button>${finished?'Finish':'Next ›'}</button></div>`);
+    go.insertAdjacentHTML('afterend',`<div class="verdict ${ok?'':'no'}">${flag(p)}${plate(p)}<div><b>${ok?'Correct!':`That's ${p.n}`}</b>${p.a} · ${p.nick} · ${p.cap}</div><button>${finished?'Finish':'Next ›'}</button></div>`);
     $('.verdict button',el).onclick=()=>{
       if(!finished)return list();
       const score=Object.values(g.done).filter(Boolean).length,best=store.get('best',{});

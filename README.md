@@ -14,6 +14,8 @@ Open the GitHub Pages URL in Safari, tap **Share**, then **Add to Home Screen**.
 
 When you change any file, bump `VERSION` in `sw.js` so installed copies update.
 
+Each state shows its capital, the date it joined the Union (ratification for the original 13) and a short note on how the land became part of the U.S. Some states were assembled from several acquisitions, so the note is simplified.
+
 ## Data and credits
 - Population: U.S. Census Bureau, Vintage 2025 estimates (July 1, 2025).
 - Map shapes: [us-atlas](https://github.com/topojson/us-atlas) (ISC), from U.S. Census cartographic boundaries.

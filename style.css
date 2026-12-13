@@ -30,6 +30,7 @@ h1{font-size:40px;line-height:1.05;letter-spacing:-.5px}
 .card h2{font-size:clamp(21px,6.5vw,28px);margin-top:8px;display:flex;align-items:center;gap:8px;line-height:1.1}
 .abbr{font-size:13px;font-weight:800;letter-spacing:1px;background:var(--ink);color:#fff;border-radius:6px;padding:2px 6px;flex:none}
 .nick{color:var(--mute);font-size:15px}
+.facts{margin-top:6px;padding-top:6px;border-top:1px solid #0001;font-size:14px;line-height:1.35}.facts span{display:block;color:var(--mute);font-size:13px}
 .plate{display:block;object-fit:contain;filter:drop-shadow(0 1px 2px #0006);flex:none;border-radius:4px}
 #viewer{position:fixed;inset:0;z-index:8;background:#0b1410f2;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;text-align:center;animation:in .2s}
 #viewer img{width:min(100%,760px);max-height:70%;object-fit:contain;margin-bottom:12px}
@@ -60,7 +61,7 @@ h1{font-size:40px;line-height:1.05;letter-spacing:-.5px}
 .verdict div{flex:1;min-width:0;font-size:13px;line-height:1.25}
 .verdict b{font-size:16px;display:block}
 .verdict button{background:#fff;color:var(--ink);font-weight:800;border-radius:12px;padding:13px 16px;flex:none}
-.row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border-radius:14px;padding:9px 10px;margin-bottom:7px;content-visibility:auto;contain-intrinsic-size:auto 66px}
+.row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border-radius:14px;padding:9px 10px;margin-bottom:7px;content-visibility:auto;contain-intrinsic-size:auto 82px}
 .row .flag{width:52px;height:36px;object-fit:contain;flex:none;filter:drop-shadow(0 1px 2px #0004)}
 .row .plate{width:96px;height:50px}
 .row div{flex:1;min-width:0;font-size:12px;color:var(--mute)}
@@ -75,6 +76,7 @@ h1{font-size:40px;line-height:1.05;letter-spacing:-.5px}
  .screen{gap:6px;padding:4px 0 6px}
  .card{padding:8px 10px}.card .art{height:72px}.card .flag{width:88px;height:58px}.card .plate{width:144px;height:72px}
  .card h2{margin-top:4px;font-size:21px}.nick{font-size:13px}
+ .facts{margin-top:3px;padding-top:3px;font-size:12px;line-height:1.3}.facts span{font-size:11.5px}
  .big{padding:12px}
 }
 @media (max-width:400px){.verdict{gap:8px}.verdict img{width:36px}.verdict .plate{width:56px;height:28px}.verdict button{padding:12px}}
