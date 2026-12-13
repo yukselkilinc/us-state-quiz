@@ -83,7 +83,8 @@ button.row:disabled{color:inherit;opacity:.55;cursor:default}button.row:disabled
 html.at-home{background:#101a3f}html.at-home body{background:#0c1d33}html.at-home #scene{display:block}
 #app{position:relative;z-index:1}
 .screen.home{animation:none;justify-content:flex-end;padding:0 0 8px}
-.menu{display:flex;flex-direction:column;gap:12px;max-height:100%;overflow-y:auto;animation:rise .35s ease-out;font-family:Overpass,system-ui,sans-serif}
+.menu{flex:none;display:flex;flex-direction:column;gap:12px;animation:rise .35s ease-out;font-family:Overpass,system-ui,sans-serif;touch-action:none;cursor:grab}
+.menu button{touch-action:none}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}}
 /* highway sign: the two map games */
 .sign{background:#00664f;border-radius:18px;padding:5px;box-shadow:0 8px 22px #0007;flex:none}

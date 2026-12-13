@@ -190,10 +190,37 @@ function home(){
 <section class="postcard" aria-label="Guess the state"><div><h2>Greetings from…</h2><p>Guess the state from one clue</p>
 <div class="stamps">${Object.keys(QUIZ).map(stamp).join('')}</div></div></section>
 <p class="hint" id="dl"></p>${standalone?'':'<p class="hint">iPhone: in Safari tap Share, then “Add to Home Screen”.</p>'}</div>`);
-  progress();fitScene();
+  progress();fitScene();dragMenu($('.menu'));
   $('#m1').onclick=()=>{const g=savedRound();g?find(g):start1(shuffle(STATES.map(s=>s.a)))};
   $('#m2').onclick=()=>list();
   app.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>quiz(b.dataset.q));
+}
+
+/* The menu can be dragged up and down and stays where it is left. Nothing clips it. */
+let menuShift=0;
+function dragMenu(menu){
+  const gap=8,safeTop=parseFloat(getComputedStyle(app).paddingTop)+gap;
+  // Limits keep the whole menu on screen; on very short screens they let the hidden part be pulled into view.
+  const limits=()=>{
+    const top=menu.offsetTop,bottom=top+menu.offsetHeight;
+    const up=safeTop-top,down=innerHeight-gap-bottom;
+    return [Math.min(up,down,0),Math.max(up,down,0)];
+  };
+  const place=y=>{const [lo,hi]=limits();menuShift=Math.min(hi,Math.max(lo,y));menu.style.translate=`0 ${menuShift}px`};
+  place(menuShift);
+  let id=null,startY=0,from=0,moved=false;
+  menu.addEventListener('pointerdown',e=>{if(!e.isPrimary)return;id=e.pointerId;startY=e.clientY;from=menuShift;moved=false});
+  menu.addEventListener('pointermove',e=>{
+    if(e.pointerId!==id)return;
+    const d=e.clientY-startY;
+    if(!moved&&Math.abs(d)<8)return;          // small wobbles are still taps
+    if(!moved){moved=true;menu.setPointerCapture(id)}
+    place(from+d);
+  });
+  const end=e=>{if(e.pointerId===id)id=null};
+  menu.addEventListener('pointerup',end);menu.addEventListener('pointercancel',end);
+  // letting go after a drag must not open a game
+  menu.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
 }
 
 /* clue quizzes: nickname, flag or capital → state name */
