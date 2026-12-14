@@ -32,9 +32,11 @@ function progress(){
   if(el)el.textContent=PICS.ready<PICS.total?`Loading pictures ${PICS.ready}/${PICS.total}…`:'';
 }
 
-const flag=(s,secret)=>`<img class="flag" data-zoom="${s.a}" data-kind="flag"${secret?' data-secret="1"':''} src="${flagSrc(s.a,secret)}" alt="${secret?'Mystery flag':s.n+' flag'}" draggable="false">`;
-const plate=s=>`<img class="plate" data-zoom="${s.a}" data-kind="plate" src="${pic('plate',s.a)}" alt="${s.n} license plate" draggable="false">`;
-const card=s=>`<section class="card"><div class="art">${flag(s)}${plate(s)}</div>
+// On a computer the big pictures use the full-size files (the small ones look soft when stretched).
+const sharp=(small,full,big)=>big&&DESKTOP?`src="${full}" onerror="this.onerror=null;this.src='${small}'"`:`src="${small}"`;
+const flag=(s,secret,big)=>`<img class="flag" data-zoom="${s.a}" data-kind="flag"${secret?' data-secret="1"':''} ${sharp(flagSrc(s.a,secret),flagSrc(s.a,secret,true),big)} alt="${secret?'Mystery flag':s.n+' flag'}" draggable="false">`;
+const plate=(s,big)=>`<img class="plate" data-zoom="${s.a}" data-kind="plate" ${sharp(pic('plate',s.a),pic('plate',s.a,true),big)} alt="${s.n} license plate" draggable="false">`;
+const card=s=>`<section class="card"><div class="art">${flag(s,false,true)}${plate(s,true)}</div>
 <h2>${s.n}<span class="abbr">${s.a}</span><span class="nick">${s.nick}</span></h2>
 <p class="facts">Capital <b>${s.cap}</b> · State since <b>${s.joined}</b><span>${s.land}</span></p></section>`;
 const row=(s,extra='',cls='',tag='button',off=false)=>`<${tag} class="row ${cls}" data-a="${s.a}"${off?' disabled':''}><span class="art">${flag(s)}${plate(s)}</span>
@@ -76,7 +78,7 @@ function createMap(host,onPick){
   let W=975,vh=Math.max(610,Math.round(975*box.height/box.width)),k,I;
   if(DESKTOP){
     // Close-up sits beside the map at the north east, never on top of it.
-    k=1.7;vh=610;I={W:NE.w*k,H:NE.h*k,x:985,y:2};W=Math.ceil(I.x+I.W+2);
+    k=2.4;vh=610;I={W:NE.w*k,H:NE.h*k,x:985,y:2};W=Math.ceil(I.x+I.W+2);
   }else{
     // Close-up sits under the main map; on short screens it overlaps the lower right (ocean side).
     k=Math.min(3.1,Math.max(2.4,(vh-606)/NE.h));
@@ -184,7 +186,7 @@ const savedRound=()=>{const g=store.get('g1');return g?.results?g:null};
 
 const QUIZ={
   nick:{title:'Nickname',ask:'Which state has this nickname?',clue:s=>`<p class="clue-text">${s.nick}</p>`},
-  flag:{title:'Flag',ask:'Whose flag is this?',clue:s=>flag(s,true)},
+  flag:{title:'Flag',ask:'Whose flag is this?',clue:s=>flag(s,true,true)},
   cap:{title:'Capital',ask:'Which state has this capital?',clue:s=>`<p class="clue-text">${s.cap}</p>`}
 };
 const ICON={
