@@ -32,8 +32,9 @@ function progress(){
   if(el)el.textContent=PICS.ready<PICS.total?`Loading pictures ${PICS.ready}/${PICS.total}…`:'';
 }
 
-// On a computer the big pictures use the full-size files (the small ones look soft when stretched).
-const sharp=(small,full,big)=>big&&DESKTOP?`src="${full}" onerror="this.onerror=null;this.src='${small}'"`:`src="${small}"`;
+// Big pictures use the full-size files (the small ones look soft when stretched): on a computer, and
+// for the mystery flag on every device.
+const sharp=(small,full,big)=>big&&(DESKTOP||big==='always')?`src="${full}" onerror="this.onerror=null;this.src='${small}'"`:`src="${small}"`;
 const flag=(s,secret,big)=>`<img class="flag" data-zoom="${s.a}" data-kind="flag"${secret?' data-secret="1"':''} ${sharp(flagSrc(s.a,secret),flagSrc(s.a,secret,true),big)} alt="${secret?'Mystery flag':s.n+' flag'}" draggable="false">`;
 const plate=(s,big)=>`<img class="plate" data-zoom="${s.a}" data-kind="plate" ${sharp(pic('plate',s.a),pic('plate',s.a,true),big)} alt="${s.n} license plate" draggable="false">`;
 const card=s=>`<section class="card"><div class="art">${flag(s,false,true)}${plate(s,true)}</div>
@@ -186,7 +187,7 @@ const savedRound=()=>{const g=store.get('g1');return g?.results?g:null};
 
 const QUIZ={
   nick:{title:'Nickname',ask:'Which state has this nickname?',clue:s=>`<p class="clue-text">${s.nick}</p>`},
-  flag:{title:'Flag',ask:'Whose flag is this?',clue:s=>flag(s,true,true)},
+  flag:{title:'Flag',ask:'Whose flag is this?',clue:s=>flag(s,true,'always')},
   cap:{title:'Capital',ask:'Which state has this capital?',clue:s=>`<p class="clue-text">${s.cap}</p>`}
 };
 const ICON={

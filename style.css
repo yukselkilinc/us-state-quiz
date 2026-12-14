@@ -23,7 +23,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:8px;min
 .art{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%}
 .art .flag{width:46%;min-width:0;object-fit:contain;filter:drop-shadow(0 1px 3px #0005)}
 .art .plate{width:52%;min-width:0;object-fit:contain;filter:drop-shadow(0 1px 3px #0006);border-radius:5px}
-.card .art img{height:clamp(84px,14.5vh,128px)}
+.card .art img{--h:clamp(84px,14.5vh,128px);height:var(--h)}
 .card h2{font-size:clamp(20px,6vw,26px);margin-top:6px;display:flex;flex-wrap:wrap;align-items:center;column-gap:8px;line-height:1.1}
 .abbr{font-size:13px;font-weight:800;letter-spacing:1px;background:var(--ink);color:#fff;border-radius:6px;padding:2px 6px;flex:none}
 .nick{color:var(--mute);font-size:13px;font-weight:600}
@@ -64,7 +64,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:8px;min
 .verdict b{font-size:15px;display:block}
 .verdict button{background:#fff;color:var(--ink);font-weight:800;border-radius:12px;padding:12px;flex:none}
 .row{display:block;width:100%;text-align:left;background:var(--card);border-radius:16px;padding:10px;margin-bottom:9px;content-visibility:auto;contain-intrinsic-size:auto 160px}
-.row .art img{height:94px}
+.row .art img{--h:94px;height:var(--h)}
 .row .info{display:block;margin-top:6px;font-size:13px;line-height:1.35;color:var(--mute)}
 .row b{font-size:17px;color:var(--ink);margin-right:6px}
 .row .abbr{font-size:11px;padding:1px 5px}
@@ -112,7 +112,7 @@ html.at-home{background:#101a3f}html.at-home body{background:#0c1d33}html.at-hom
 .clue{text-align:center;padding:16px 12px}
 .ask{color:var(--mute);font-weight:700;font-size:14px;margin-bottom:10px}
 .clue-text{font-size:clamp(28px,8.5vw,40px);font-weight:900;line-height:1.12;color:var(--green);padding:14px 0}
-.card.clue .flag{display:block;width:100%;height:clamp(140px,28vh,240px);object-fit:contain;filter:drop-shadow(0 2px 5px #0005)}
+.card.clue .flag{display:block;width:100%;height:clamp(140px,28vh,240px);object-fit:contain}
 .choices{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .choice{background:var(--card);border:3px solid transparent;border-radius:14px;min-height:60px;padding:8px;font-weight:800;font-size:17px;box-shadow:0 2px 8px #0001}
 .choice.on{border-color:var(--pick);background:#fff6e3}
@@ -120,7 +120,7 @@ html.at-home{background:#101a3f}html.at-home body{background:#0c1d33}html.at-hom
 .sub{margin-bottom:8px}
 @media (max-height:700px){
  .screen{gap:6px;padding:4px 0 6px}
- .card{padding:7px 9px}.card .art img{height:76px}.card h2{margin-top:3px;font-size:19px}.nick{font-size:12px}
+ .card{padding:7px 9px}.card .art img{--h:76px;height:var(--h)}.card h2{margin-top:3px;font-size:19px}.nick{font-size:12px}
  .facts{margin-top:2px;font-size:12px}.facts span{font-size:11px}
  .big{padding:11px}.dock{height:56px}.track{padding:4px 12px;font-size:13px}
  .screen.home{padding:0 0 4px}.menu{gap:8px}.exit{min-height:66px}.sign h2{font-size:16px;padding:4px 8px 2px}
@@ -134,7 +134,7 @@ html.at-home{background:#101a3f}html.at-home body{background:#0c1d33}html.at-hom
  .play>header,.play>.card,.play>.track,.play>.dock{grid-column:1}
  .play>.mapwrap{grid-column:2;grid-row:1/6}
  .play>.bar{display:none}
- .play .card .art img{height:62px}
+ .play .card .art img{--h:62px;height:var(--h)}
  .screen.home{justify-content:center}.menu{width:360px}
  #scene{left:auto;right:max(24px,env(safe-area-inset-right));width:65vh}
  html.at-home body{background:#101a3f}
@@ -164,7 +164,7 @@ html.at-home{background:#101a3f}html.at-home body{background:#0c1d33}html.at-hom
  .play:not(.quiz)>.track{grid-column:2;grid-row:4;justify-self:center;width:min(440px,100%)}
  .play:not(.quiz)>.dock{grid-column:2;grid-row:5;justify-self:center;width:min(760px,100%);height:104px}
  .play .card:not(.clue) .art{flex-direction:column}
- .play .card:not(.clue) .art img{width:100%;height:min(224px,25.4vh)}
+ .play .card:not(.clue) .art img{width:100%;--h:min(224px,25.4vh);height:var(--h)}
  .card h2{font-size:clamp(34px,5.9vh,46px);column-gap:12px;margin-top:10px}
  .card .abbr{font-size:23px;padding:3px 10px;border-radius:9px}
  .nick{font-size:clamp(21px,3vh,23px)}
@@ -186,7 +186,19 @@ html.at-home{background:#101a3f}html.at-home body{background:#0c1d33}html.at-hom
  .list .scroll>.sub,.list .scroll>.big{grid-column:1/-1}
  .list .scroll>.sub{margin:0;font-size:22px}
  .row{margin:0;padding:14px;contain-intrinsic-size:auto 320px}
- .row .art img{height:165px}
+ .row .art img{--h:165px;height:var(--h)}
  .row .info{font-size:22px;margin-top:10px}.row b{font-size:30px}.row .abbr{font-size:19px;padding:2px 8px}
  #viewer img{width:min(100%,1300px);max-height:74%}
 }
+/* ---------- license plates are three quarters of their former size; flags keep theirs ---------- */
+.screen .card .art img.plate,.screen .row .art img.plate{width:39%;height:calc(var(--h)*.75)}
+.screen .art{justify-content:space-evenly}
+.screen .verdict .plate{width:54px;height:29px}
+@media (max-width:400px){.screen .verdict .plate{width:44px}}
+@media (hover:hover) and (pointer:fine) and (min-width:900px) and (min-height:521px){
+ .screen.play:not(.quiz) .card .art img.plate{width:75%}
+ .screen .verdict .plate{width:99px;height:51px}
+}
+/* flag quiz without shadows: a soft backdrop keeps white flags visible instead */
+.card.clue.flag,.screen.answer .card{background:#dde6e0}
+.screen.answer .card .art .flag{filter:none}
