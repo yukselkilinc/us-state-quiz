@@ -196,7 +196,8 @@ html.at-home{background:#101a3f}html.at-home body{background:#0c1d33}html.at-hom
 .screen .verdict .plate{width:54px;height:29px}
 @media (max-width:400px){.screen .verdict .plate{width:44px}}
 @media (hover:hover) and (pointer:fine) and (min-width:900px) and (min-height:521px){
- .screen.play:not(.quiz) .card .art img.plate{width:75%}
+ .screen.play:not(.quiz) .card .art{flex-direction:column-reverse}     /* map screens: plate on top, flag below */
+ .screen.play:not(.quiz) .card .art img.plate{width:37.5%;height:calc(var(--h)*.375)}
  .screen .verdict .plate{width:99px;height:51px}
 }
 /* flag quiz without shadows: a soft backdrop keeps white flags visible instead */
