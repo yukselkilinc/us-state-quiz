@@ -88,12 +88,18 @@ function createMap(host,onPick){
   const shapes=STATES.map(s=>`<path class="st" data-a="${s.a}" d="${s.d}"/>`).join('')+`<path class="dc" d="${DC_PATH}"/>`;
   const dots=r=>STATES.map(s=>`<circle class="cap-dot" data-a="${s.a}" cx="${s.cp[0]}" cy="${s.cp[1]}" r="${r}"/>`).join('');
   host.innerHTML=`<svg id="map" viewBox="0 0 ${W} ${vh}" preserveAspectRatio="xMid${DESKTOP?'YMid':'YMin'} meet" aria-label="United States map">
-<defs><clipPath id="clip"><rect x="${NE.sx}" y="${NE.sy}" width="${NE.w}" height="${NE.h}"/></clipPath>${STATES.map(s=>`<pattern id="fl-${s.a}" patternContentUnits="objectBoundingBox" width="1" height="1"><image href="${pic('flag',s.a)}" width="1" height="1" preserveAspectRatio="xMidYMid slice"/></pattern>`).join('')}</defs>
+<defs><clipPath id="clip"><rect x="${NE.sx}" y="${NE.sy}" width="${NE.w}" height="${NE.h}"/></clipPath>${STATES.map(s=>`<pattern id="fl-${s.a}" patternUnits="userSpaceOnUse" x="0" y="0" width="1" height="1"><image href="${pic('flag',s.a)}" x="0" y="0" width="1" height="1" preserveAspectRatio="xMidYMid slice"/></pattern>`).join('')}</defs>
 <g id="world"><g class="main">${shapes}${dots(5)}<g class="labels"></g></g>
 <g id="inset" display="none"><rect class="sea" x="${I.x}" y="${I.y}" width="${I.W}" height="${I.H}" rx="16"/>
 <g transform="translate(${I.x-NE.sx*k} ${I.y-NE.sy*k}) scale(${k})"><g clip-path="url(#clip)">${shapes}${dots(2.3)}</g></g>
 <rect class="frame" x="${I.x}" y="${I.y}" width="${I.W}" height="${I.H}" rx="16"/><g class="labels"></g></g></g></svg>`;
   const svg=$('#map',host),inset=$('#inset',svg);
+  // Size each flag pattern to its state's bounding box; "slice" then scales it evenly (no stretching) and crops the overflow.
+  svg.querySelectorAll('.main>.st').forEach(e=>{
+    const b=e.getBBox(),pt=svg.querySelector(`#fl-${e.dataset.a}`);
+    pt.setAttribute('x',b.x);pt.setAttribute('y',b.y);   // the image inside starts at 0,0 of its tile
+    for(const n of [pt,pt.firstChild]){n.setAttribute('width',b.width);n.setAttribute('height',b.height)}
+  });
   const main=[...svg.querySelectorAll('.main>.st')];
   const lens=document.createElementNS(NS,'svg');lens.innerHTML='<use href="#world"/>';loupe.replaceChildren(lens);
   let locked=false,down=false,current=null,blocked=new Set();
@@ -168,14 +174,19 @@ function createMap(host,onPick){
       }
       if(current&&blocked.has(current))select(null);
     },
-    reveal(target,picked){
+    reveal(target,picked,flags=false){
       locked=true;end();paint(picked,'sel',false);
       paint(target,'done-ok',false);paint(target,'done-bad',false);
       svg.querySelectorAll(`.st[data-a="${target}"]`).forEach(e=>e.style.fill='');
       svg.querySelectorAll(`.cap-dot[data-a="${target}"]`).forEach(e=>e.style.display='');
       const have=a=>[...mainLabels.children].some(t=>t.textContent===a);
       if(picked!==target){paint(picked,'bad');have(picked)||label(picked)}
-      paint(target,'ok');have(target)||label(target);
+      paint(target,'ok');
+      if(flags){   // the flag appears the moment the answer is confirmed
+        svg.querySelectorAll(`.st[data-a="${target}"]`).forEach(e=>e.style.fill=`url(#fl-${target})`);
+        svg.querySelectorAll(`.cap-dot[data-a="${target}"]`).forEach(e=>e.style.display='none');
+        [...mainLabels.children,...insetLabels.children].forEach(t=>{if(t.textContent===target)t.remove()});
+      }else have(target)||label(target);
       const [x,y]=BY[target].c;
       if(x>=NE_TOUCH.x&&y<=NE_TOUCH.y+NE_TOUCH.h)showInset(true);
     },
@@ -357,7 +368,7 @@ function find(g){
   go.onclick=()=>{
     if(!picked)return;
     const ok=picked===target.a,p=BY[picked],last=g.i===g.order.length-1;
-    answered=true;map.reveal(target.a,picked);
+    answered=true;map.reveal(target.a,picked,flags);
     g.results[target.a]=ok;
     if(ok){g.score++;g.streak++;confetti(g.streak>4?160:70)}else{g.streak=0;g.missed.push(target.a)}
     head();
@@ -417,15 +428,18 @@ function place(target){
   const g=game2();
   if(target.a in g.done)return list();
   const el=screen('play',`<header><button class="pill" id="back">‹ List</button><span>Where is it?</span><span class="pill">${Object.keys(g.done).length}/50</span></header>
-${card(target)}<div class="mapwrap"></div><div class="dock"><button class="big" id="go" disabled>${GO_IDLE}</button></div>`);
-  const go=$('#go');let picked=null;
+${card(target)}<div class="tracks"><button class="track" id="flagsw" role="switch"><span>Show flags</span><i></i></button></div><div class="mapwrap"></div><div class="dock"><button class="big" id="go" disabled>${GO_IDLE}</button></div>`);
+  const go=$('#go');let picked=null,flags=store.get('flags',false);
   const map=createMap($('.mapwrap',el),a=>{picked=a;go.disabled=!a;go.textContent=a?'Confirm':GO_IDLE});
-  map.setDone(g.done);
+  const fsw=$('#flagsw');fsw.setAttribute('aria-checked',flags);
+  const showDone=()=>map.setDone(g.done,flags);
+  fsw.onclick=()=>{flags=!flags;store.set('flags',flags);fsw.setAttribute('aria-checked',flags);if(go.hidden)return;showDone()};
+  showDone();
   $('#back').onclick=list;
   go.onclick=()=>{
     if(!picked)return;
     const ok=picked===target.a,p=BY[picked];
-    map.reveal(target.a,picked);
+    map.reveal(target.a,picked,flags);
     g.done[target.a]=ok;store.set('g2',g);
     if(ok)confetti();
     const finished=Object.keys(g.done).length===50;
