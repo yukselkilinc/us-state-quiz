@@ -240,7 +240,7 @@ function home(){
 <button class="exit" id="m2"><b>Pick &amp; place</b><em>${status2}</em></button></div></section>
 <section class="postcard" aria-label="Guess the state"><div><h2>Greetings from…</h2><p>Guess the state from one clue</p>
 <div class="stamps">${Object.keys(QUIZ).map(stamp).join('')}</div></div></section>
-<div class="foot"><button class="dcb" id="mdc" aria-label="Washington, D.C."><svg viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="dcd"><path d="M20 2 38 20 20 38 2 20Z"/></clipPath></defs><path d="M20 2 38 20 20 38 2 20Z" fill="#fff"/><g clip-path="url(#dcd)" fill="#c8323c"><rect y="21" width="40" height="5"/><rect y="29" width="40" height="5"/>${[12.5,20,27.5].map(x=>`<polygon points="${star(x,15,3.6)}"/>`).join('')}</g><path d="M20 2 38 20 20 38 2 20Z" fill="none" stroke="#26322b" stroke-width="2.6" stroke-linejoin="round"/></svg>D.C.</button>
+<div class="foot"><button class="cline dcb" id="mdc" aria-label="Washington, D.C."><svg viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="dcd"><path d="M20 2 38 20 20 38 2 20Z"/></clipPath></defs><path d="M20 2 38 20 20 38 2 20Z" fill="#fff"/><g clip-path="url(#dcd)" fill="#c8323c"><rect y="21" width="40" height="5"/><rect y="29" width="40" height="5"/>${[12.5,20,27.5].map(x=>`<polygon points="${star(x,15,3.6)}"/>`).join('')}</g><path d="M20 2 38 20 20 38 2 20Z" fill="none" stroke="#26322b" stroke-width="2.6" stroke-linejoin="round"/></svg><span>D.C.</span></button>
 <button class="cline" id="mc" aria-label="Cities and counties by population"><i></i>Cities &amp; counties<b>›</b></button></div>
 <p class="hint" id="dl"></p>${standalone?'':'<p class="hint install">iPhone: in Safari tap Share, then “Add to Home Screen”.</p>'}</div>`);
   progress();fitScene();dragMenu($('.menu'));
@@ -352,11 +352,7 @@ function quizResult(mode,g){
 /* Washington, D.C. */
 // Standard plate, redrawn as an illustration (the Census/plate photo collections have no photo of it).
 const dcPlate=cls=>`<svg class="plate ${cls||''}" data-zoom="DC" data-kind="plate" viewBox="0 0 600 300" role="img" aria-label="D.C. standard license plate (illustration)"><rect x="4" y="4" width="592" height="292" rx="28" fill="#fff" stroke="#8f98a3" stroke-width="5"/><rect x="20" y="20" width="560" height="260" rx="16" fill="none" stroke="#1d3b8f" stroke-width="3"/><circle cx="48" cy="48" r="7" fill="#c5ccd4"/><circle cx="552" cy="48" r="7" fill="#c5ccd4"/><text x="300" y="82" text-anchor="middle" font-family="Overpass,system-ui,sans-serif" font-weight="900" font-size="46" letter-spacing="4" fill="#1d3b8f">WASHINGTON, DC</text><text x="300" y="203" text-anchor="middle" font-family="Overpass,system-ui,sans-serif" font-weight="900" font-size="118" fill="#1d3b8f" textLength="470" lengthAdjust="spacingAndGlyphs">AB 1234</text><text x="300" y="253" text-anchor="middle" font-family="Overpass,system-ui,sans-serif" font-weight="900" font-size="25" fill="#c8102e" textLength="510" lengthAdjust="spacingAndGlyphs">END TAXATION WITHOUT REPRESENTATION</text></svg>`;
-const DC_NICKS=[
-  ['The District','What people who live and work there call it.'],
-  ['The (Nation’s) Capital','The seat of the U.S. government.'],
-  ['Chocolate City','D.C. became the first major U.S. city with a Black majority, in 1957. The name was made famous by Parliament’s 1975 album Chocolate City.'],
-  ['DC','Short for District of Columbia. Everyone just says DC.']];
+const DC_NICKS=['The District','The (Nation’s) Capital','Chocolate City','DC'];
 const DC_HISTORY=[
   ['1790','The Residence Act (July 16) lets Congress pick a federal district on the Potomac “not exceeding ten miles square”. George Washington chooses the exact spot.'],
   ['1791–92','Land from Maryland and Virginia is surveyed into a 100-square-mile diamond. Pierre L’Enfant draws the plan of the city.'],
@@ -371,10 +367,10 @@ const DC_HISTORY=[
   ['2020–21','The U.S. House twice passes a bill to make D.C. a state. It does not pass the Senate.']];
 function dcpage(){
   const pop=COUNTIES.DC.list[0][1].toLocaleString('en-US');
-  const el=screen('dcp',`<header><button class="pill" id="back">‹ Home</button><span>Washington, D.C.</span><span class="pill">D.C.</span></header>
+  const el=screen('dcp',`<header><button class="pill" id="back">‹ Home</button><span>Washington, D.C.</span><span class="pill" aria-hidden="true" style="visibility:hidden">‹ Home</span></header>
 <div class="scroll dcs">
 <section class="dchero"><img class="dcflag" data-zoom="DC" data-kind="flag" src="dc/flag.svg" alt="Flag of the District of Columbia" draggable="false"><h2>District of Columbia</h2><p>Flag adopted in 1938. Its three stars and two bars come from the coat of arms of George Washington’s family.</p></section>
-<section class="dccard"><h3>Nicknames</h3><div class="nicks">${DC_NICKS.map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>`).join('')}</div></section>
+<section class="dccard"><h3>Nicknames</h3><div class="nicks">${DC_NICKS.map(n=>`<b>${n}</b>`).join('')}</div></section>
 <section class="dccard"><h3>At a glance</h3><dl class="facts">
 <dt>Status</dt><dd>Federal district, not a state</dd>
 <dt>Motto</dt><dd><i>Justitia Omnibus</i>, “Justice for all”</dd>
@@ -385,10 +381,8 @@ function dcpage(){
 <section class="dccard"><h3>License plate</h3>${dcPlate()}
 <p>Since 2017 the standard plate reads “End Taxation Without Representation”. Earlier plates said “Taxation Without Representation”. D.C. residents pay federal taxes but have no voting member of Congress.</p><small>Tap to enlarge. This is an illustration with approximate colors, not a photo.</small></section>
 <section class="dccard"><h3>History</h3><ol class="hist">${DC_HISTORY.map(([y,t])=>`<li><b>${y}</b><span>${t}</span></li>`).join('')}</ol></section>
-<button class="big" id="dcl">D.C. cities &amp; counties ›</button>
 </div>`);
   $('#back',el).onclick=home;
-  $('#dcl',el).onclick=()=>{store.set('cstate','DC');store.set('ctab','cities');places()};
 }
 
 /* cities and counties of one state, biggest first; the capital is marked. D.C. is listed too. */
