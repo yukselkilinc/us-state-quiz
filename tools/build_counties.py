@@ -2,7 +2,7 @@
 """Builds counties.js from the Census Bureau's county estimates (Vintage 2025, file co-est2025-alldata.csv).
 Usage: python3 tools/build_counties.py path/to/co-est2025-alldata.csv > counties.js
 Counties are sorted by population, largest first. The Census Bureau now publishes Connecticut as 9 planning
-regions instead of 8 counties, and the list follows that. D.C. is left out (50 states only)."""
+regions instead of 8 counties, and the list follows that. D.C. is included as its single county-equivalent."""
 import csv, json, re, sys
 from collections import defaultdict
 
@@ -17,15 +17,16 @@ CAP = {
  'NM':'Santa Fe County','NY':'Albany County','NC':'Wake County','ND':'Burleigh County','OH':'Franklin County',
  'OK':'Oklahoma County','OR':'Marion County','PA':'Dauphin County','RI':'Providence County','SC':'Richland County',
  'SD':'Hughes County','TN':'Davidson County','TX':'Travis County','UT':'Salt Lake County','VT':'Washington County',
- 'VA':'Richmond city','WA':'Thurston County','WV':'Kanawha County','WI':'Dane County','WY':'Laramie County'}
+ 'VA':'Richmond city','DC':'District of Columbia','WA':'Thurston County','WV':'Kanawha County','WI':'Dane County','WY':'Laramie County'}
 
 data = open('data.js', encoding='utf-8').read()
 names = {n: a for a, n in re.findall(r'"a":"(\w\w)","n":"([^"]+)"', data)}
+names['District of Columbia'] = 'DC'
 by = defaultdict(list)
 for r in csv.DictReader(open(sys.argv[1], encoding='latin-1')):
     if r['SUMLEV'] == '050' and r['STNAME'] in names:
         by[names[r['STNAME']]].append((r['CTYNAME'], int(r['POPESTIMATE2025'])))
-assert len(by) == 50 and set(by) == set(CAP)
+assert len(by) == 51 and set(by) == set(CAP)
 out = {}
 for a in sorted(by):
     lst = sorted(by[a], key=lambda c: (-c[1], c[0]))

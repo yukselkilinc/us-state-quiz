@@ -74,6 +74,12 @@ const NE={sx:778,sy:98,w:176,h:190};           // area shown in the northeast cl
 const NE_TOUCH={x:775,y:20,w:215,h:280};       // touching here on the main map opens it
 const LOUPE_SIZE=150,LOUPE_ZOOM=1.45;          // mild zoom: neighbouring states stay visible
 const NS='http://www.w3.org/2000/svg';
+const DCP=[827.8,267.6],DCL=[893,316];           // D.C. is too small to label in place: a circle here, its name out in the ocean
+// D.C. marker: leader line and "D.C." label sit in plain (unscaled) map units so they stay the same size in the close-up.
+function dcMark(k,ox,oy,r,at=DCL){
+  const x=ox+DCP[0]*k,y=oy+DCP[1]*k,lx=ox+at[0]*k,ly=oy+at[1]*k;
+  return `<g class="dcm"><line class="dc-line" x1="${x}" y1="${y}" x2="${lx-3}" y2="${ly}"/><circle class="dc-dot" cx="${x}" cy="${y}" r="${r}"/><text class="dc-lbl" x="${lx}" y="${ly}">D.C.</text></g>`;
+}
 function createMap(host,onPick){
   const box=host.getBoundingClientRect();
   let W=975,vh=Math.max(610,Math.round(975*box.height/box.width)),k,I;
@@ -89,10 +95,10 @@ function createMap(host,onPick){
   const dots=r=>STATES.map(s=>`<circle class="cap-dot" data-a="${s.a}" cx="${s.cp[0]}" cy="${s.cp[1]}" r="${r}"/>`).join('');
   host.innerHTML=`<svg id="map" viewBox="0 0 ${W} ${vh}" preserveAspectRatio="xMid${DESKTOP?'YMid':'YMin'} meet" aria-label="United States map">
 <defs><clipPath id="clip"><rect x="${NE.sx}" y="${NE.sy}" width="${NE.w}" height="${NE.h}"/></clipPath>${STATES.map(s=>`<pattern id="fl-${s.a}" patternUnits="userSpaceOnUse" x="0" y="0" width="1" height="1"><image href="${pic('flag',s.a)}" x="0" y="0" width="1" height="1" preserveAspectRatio="xMidYMid slice"/></pattern>`).join('')}</defs>
-<g id="world"><g class="main">${shapes}${dots(5)}<g class="labels"></g></g>
+<g id="world"><g class="main">${shapes}${dots(5)}<g class="labels"></g>${dcMark(1,0,0,9)}</g>
 <g id="inset" display="none"><rect class="sea" x="${I.x}" y="${I.y}" width="${I.W}" height="${I.H}" rx="16"/>
 <g transform="translate(${I.x-NE.sx*k} ${I.y-NE.sy*k}) scale(${k})"><g clip-path="url(#clip)">${shapes}${dots(2.3)}</g></g>
-<rect class="frame" x="${I.x}" y="${I.y}" width="${I.W}" height="${I.H}" rx="16"/><g class="labels"></g></g></g></svg>`;
+${dcMark(k,I.x-NE.sx*k,I.y-NE.sy*k,11,[900,277])}<rect class="frame" x="${I.x}" y="${I.y}" width="${I.W}" height="${I.H}" rx="16"/><g class="labels"></g></g></g></svg>`;
   const svg=$('#map',host),inset=$('#inset',svg);
   // Size each flag pattern to its state's bounding box; "slice" then scales it evenly (no stretching) and crops the overflow.
   svg.querySelectorAll('.main>.st').forEach(e=>{
@@ -229,12 +235,12 @@ function home(){
 <button class="exit" id="m2"><b>Pick &amp; place</b><em>${status2}</em></button></div></section>
 <section class="postcard" aria-label="Guess the state"><div><h2>Greetings from…</h2><p>Guess the state from one clue</p>
 <div class="stamps">${Object.keys(QUIZ).map(stamp).join('')}</div></div></section>
-<button class="cline" id="mc" aria-label="Counties by population"><i></i>County line<b>›</b></button>
+<button class="cline" id="mc" aria-label="Cities and counties by population"><i></i>Cities &amp; counties<b>›</b></button>
 <p class="hint" id="dl"></p>${standalone?'':'<p class="hint install">iPhone: in Safari tap Share, then “Add to Home Screen”.</p>'}</div>`);
   progress();fitScene();dragMenu($('.menu'));
   $('#m1').onclick=()=>{const g=savedRound();g?find(g):start1(shuffle(STATES.map(s=>s.a)))};
   $('#m2').onclick=()=>list();
-  $('#mc').onclick=()=>counties();
+  $('#mc').onclick=()=>places();
   app.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>quiz(b.dataset.q));
 }
 
@@ -336,25 +342,54 @@ function quizResult(mode,g){
   if(g.score>=40)confetti(180);
 }
 
-/* counties of one state, biggest first; the county holding the capital is marked */
-const KIND={AK:'boroughs & census areas',LA:'parishes',CT:'planning regions',VA:'counties & cities'};
-function counties(){
-  const saved=store.get('cstate','AL'),start=BY[saved]?saved:'AL';
-  const el=screen('cty',`<header><button class="pill" id="back">‹ Home</button><span>Counties</span><span class="pill">${Object.values(COUNTIES).reduce((n,c)=>n+c.list.length,0).toLocaleString('en-US')}</span></header>
-<select id="cst" aria-label="State">${STATES.map(s=>`<option value="${s.a}"${s.a===start?' selected':''}>${s.n}</option>`).join('')}</select>
+/* cities and counties of one state, biggest first; the capital is marked. D.C. is listed too. */
+const DC={a:'DC',n:'District of Columbia',cap:'Washington'};
+const star=(cx,cy,r)=>Array.from({length:10},(_,i)=>{const t=i*Math.PI/5-Math.PI/2,q=i%2?r*.4:r;return `${(cx+q*Math.cos(t)).toFixed(1)},${(cy+q*Math.sin(t)).toFixed(1)}`}).join(' ');
+const DC_FLAG=`<svg class="flag" viewBox="0 0 60 34" style="aspect-ratio:60/34" role="img" aria-label="Flag of D.C."><rect width="60" height="34" fill="#fff"/>${[14,30,46].map(x=>`<polygon points="${star(x,9.5,6)}" fill="#c8323c"/>`).join('')}<rect y="19" width="60" height="5" fill="#c8323c"/><rect y="27" width="60" height="5" fill="#c8323c"/></svg>`;
+const KIND={AK:'boroughs & census areas',LA:'parishes',CT:'planning regions',VA:'counties & cities',DC:'county equivalent'};
+const SUBDIV='Towns and townships that the Census Bureau counts as county subdivisions are not listed.';
+const CITY_NOTE={HI:'Hawaii has no incorporated cities, so Honolulu is listed as a Census-designated place.',
+  ...Object.fromEntries('CT MA ME NH RI VT NJ PA NY MI WI'.split(' ').map(a=>[a,SUBDIV]))};
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const loadCities=()=>typeof CITIES!=='undefined'?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='cities.js';s.onload=ok;s.onerror=no;document.head.append(s)});
+function places(){
+  let tab=store.get('ctab','cities'),a=store.get('cstate','AL');
+  if(tab!=='counties')tab='cities';
+  if(a!=='DC'&&!BY[a])a='AL';
+  const states=[...STATES,DC].sort((x,y)=>x.n.localeCompare(y.n));
+  const el=screen('cty',`<header><button class="pill" id="back">‹ Home</button><span id="ct"></span><span class="pill" id="cn"></span></header>
+<div class="seg"><button data-t="cities">Cities</button><button data-t="counties">Counties</button></div>
+<select id="cst" aria-label="State">${states.map(s=>`<option value="${s.a}">${s.n}</option>`).join('')}</select>
 <div class="csum"></div><div class="scroll"></div>`);
-  const sel=$('#cst',el),sum=$('.csum',el),sc=$('.scroll',el);
-  function show(a){
-    const s=BY[a],{cap,list}=COUNTIES[a],top=list[0][1],total=list.reduce((n,c)=>n+c[1],0);
-    store.set('cstate',a);
-    sum.innerHTML=`${flag(s)}<span><b>${s.n}</b>${list.length} ${KIND[a]||'counties'} · ${total.toLocaleString('en-US')} people${a==='CT'?'<small>The Census Bureau now counts Connecticut by planning region, not county.</small>':''}</span>`;
-    sc.innerHTML=list.map(([name,pop],i)=>{const isCap=name===cap;
-      return `<div class="crow${isCap?' cap':''}" style="--w:${(pop/top*100).toFixed(1)}%"><span class="rk">${i+1}</span><span class="cn">${name}${isCap?`<small>★ Capital: ${s.cap}</small>`:''}</span><span class="cp">${pop.toLocaleString('en-US')}</span></div>`}).join('');
+  const sel=$('#cst',el),sum=$('.csum',el),sc=$('.scroll',el),pill=$('#cn',el);
+  sel.value=a;
+  const total=(all)=>Object.values(all).reduce((n,c)=>n+c.list.length,0).toLocaleString('en-US');
+  async function show(){
+    store.set('ctab',tab);store.set('cstate',a);
+    el.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+    $('#ct',el).textContent=tab==='cities'?'Cities':'Counties';
+    const s=a==='DC'?DC:BY[a],mine=tab+a;
     sc.scrollTop=0;
+    if(tab==='cities'&&typeof CITIES==='undefined'){
+      sc.innerHTML='<p class="sub center">Loading cities…</p>';sum.innerHTML='';pill.textContent='…';
+      try{await loadCities()}catch{if(mine===tab+a)sc.innerHTML='<p class="sub center">Couldn’t load the city list. Check your connection and try again.</p>';return}
+      if(mine!==tab+a)return;                       // the person switched while it loaded
+    }
+    const d=tab==='cities'?CITIES[a]:COUNTIES[a],list=d.list,top=list[0][1],sumPop=list.reduce((n,c)=>n+c[1],0);
+    const capIdx=tab==='cities'?d.cap:list.findIndex(c=>c[0]===d.cap);
+    const capTag=a==='DC'?'U.S. capital':'State capital';
+    pill.textContent=total(tab==='cities'?CITIES:COUNTIES);
+    const kind=tab==='cities'?(list.length===1?'place':'incorporated places'):KIND[a]||'counties',note=tab==='cities'?CITY_NOTE[a]:a==='CT'?'The Census Bureau now counts Connecticut by planning region, not county.':'';
+    sum.innerHTML=`${a==='DC'?DC_FLAG:flag(s)}<span><b>${s.n}</b>${list.length.toLocaleString('en-US')} ${kind} · ${sumPop.toLocaleString('en-US')} people${note?`<small>${note}</small>`:''}</span>`;
+    sc.innerHTML=list.map((c,i)=>{
+      const isCap=i===capIdx,ty=tab==='cities'&&c[2]>=0?`<i class="ty">${CITY_TYPES[c[2]]}</i>`:'';
+      const tag=isCap?`<small>★ ${tab==='cities'?capTag:`${capTag==='U.S. capital'?'U.S. capital':'Capital'}: ${s.cap}`}</small>`:'';
+      return `<div class="crow${isCap?' cap':''}" style="--w:${(c[1]/top*100).toFixed(1)}%"><span class="rk">${i+1}</span><span class="cn">${esc(c[0])}${ty}${tag}</span><span class="cp">${c[1].toLocaleString('en-US')}</span></div>`}).join('');
   }
-  sel.onchange=()=>show(sel.value);
+  sel.onchange=()=>{a=sel.value;show()};
+  el.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;show()});
   $('#back').onclick=home;
-  show(start);
+  show();
 }
 
 /* mode 1 */
