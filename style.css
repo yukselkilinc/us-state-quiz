@@ -47,7 +47,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:8px;min
 .st.ok{fill:var(--ok);animation:pulse .7s ease-in-out 3}
 .st.bad{fill:var(--bad)}
 @keyframes pulse{50%{fill-opacity:.45}}
-.dc{fill:#d5ddd7;stroke:none}
+.dc{fill:#d5ddd7;stroke:var(--line);stroke-width:.8px;vector-effect:non-scaling-stroke}
 .sea{fill:#dcebf3}
 .frame{fill:none;stroke:#7b9aab;stroke-width:1px;stroke-dasharray:5 4;vector-effect:non-scaling-stroke}
 .lbl{font-weight:800;font-size:19px;text-anchor:middle;dominant-baseline:central;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:4px;pointer-events:none}
@@ -225,9 +225,9 @@ html.at-home{background:#101a3f}html.at-home body{background:#0c1d33}html.at-hom
  .cty select{font-size:19px}.csum{font-size:17px}.csum b{font-size:22px}.csum .flag{height:46px}
  .crow{padding:12px 16px}.crow .cn,.crow .cp{font-size:19px}.crow small{font-size:13px}.crow .rk{font-size:15px}
 }
-.dc-dot{fill:#7c3aed;stroke:#fff;stroke-width:1.6px;vector-effect:non-scaling-stroke;pointer-events:none}
-.dc-line{stroke:#5b21b6;stroke-width:1.2px;vector-effect:non-scaling-stroke;pointer-events:none}
-.dc-lbl{font-weight:800;font-size:27px;dominant-baseline:central;fill:#5b21b6;paint-order:stroke;stroke:#fff;stroke-width:4px;pointer-events:none}
+.dc-line{stroke:#111;stroke-width:1px;vector-effect:non-scaling-stroke;pointer-events:none}
+.dc-arrow{fill:#111;pointer-events:none}
+.dc-lbl{font-weight:800;font-size:16px;dominant-baseline:central;fill:#111;paint-order:stroke;stroke:#fff;stroke-width:3px;pointer-events:none}
 .cty .seg{flex:none}
 .crow .ty{margin-left:6px;font-style:normal;font-weight:600;font-size:11px;color:var(--mute)}
 .crow .cn{overflow-wrap:anywhere}

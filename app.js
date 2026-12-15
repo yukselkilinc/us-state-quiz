@@ -79,11 +79,12 @@ const NE={sx:778,sy:98,w:176,h:190};           // area shown in the northeast cl
 const NE_TOUCH={x:775,y:20,w:215,h:280};       // touching here on the main map opens it
 const LOUPE_SIZE=150,LOUPE_ZOOM=1.45;          // mild zoom: neighbouring states stay visible
 const NS='http://www.w3.org/2000/svg';
-const DCP=[827.8,267.6],DCL=[893,316];           // D.C. is too small to label in place: a circle here, its name out in the ocean
-// D.C. marker: leader line and "D.C." label sit in plain (unscaled) map units so they stay the same size in the close-up.
-function dcMark(k,ox,oy,r,at=DCL){
-  const x=ox+DCP[0]*k,y=oy+DCP[1]*k,lx=ox+at[0]*k,ly=oy+at[1]*k;
-  return `<g class="dcm"><line class="dc-line" x1="${x}" y1="${y}" x2="${lx-3}" y2="${ly}"/><circle class="dc-dot" cx="${x}" cy="${y}" r="${r}"/><text class="dc-lbl" x="${lx}" y="${ly}">D.C.</text></g>`;
+const DCP=[827.8,267.6],DCL=[881,308];           // D.C. is too small to label in place: a small arrow points to it from out in the ocean
+function dcMark(k,ox,oy,at=DCL){
+  const x=ox+DCP[0]*k,y=oy+DCP[1]*k,lx=ox+at[0]*k,ly=oy+at[1]*k,tx=lx-3,ty=ly;
+  const L=Math.hypot(tx-x,ty-y),vx=(tx-x)/L,vy=(ty-y)/L,gap=3*k,len=9,wd=3.2;     // the tip stops just short of D.C. so the district itself stays visible
+  const p=[x+vx*gap,y+vy*gap],q=[p[0]+vx*len,p[1]+vy*len];
+  return `<g class="dcm"><line class="dc-line" x1="${q[0].toFixed(2)}" y1="${q[1].toFixed(2)}" x2="${tx}" y2="${ty}"/><polygon class="dc-arrow" points="${p[0].toFixed(2)},${p[1].toFixed(2)} ${(q[0]-vy*wd).toFixed(2)},${(q[1]+vx*wd).toFixed(2)} ${(q[0]+vy*wd).toFixed(2)},${(q[1]-vx*wd).toFixed(2)}"/><text class="dc-lbl" x="${lx}" y="${ly}">D.C.</text></g>`;
 }
 function createMap(host,onPick){
   const box=host.getBoundingClientRect();
@@ -100,10 +101,10 @@ function createMap(host,onPick){
   const dots=r=>STATES.map(s=>`<circle class="cap-dot" data-a="${s.a}" cx="${s.cp[0]}" cy="${s.cp[1]}" r="${r}"/>`).join('');
   host.innerHTML=`<svg id="map" viewBox="0 0 ${W} ${vh}" preserveAspectRatio="xMid${DESKTOP?'YMid':'YMin'} meet" aria-label="United States map">
 <defs><clipPath id="clip"><rect x="${NE.sx}" y="${NE.sy}" width="${NE.w}" height="${NE.h}"/></clipPath>${STATES.map(s=>`<pattern id="fl-${s.a}" patternUnits="userSpaceOnUse" x="0" y="0" width="1" height="1"><image href="${pic('flag',s.a)}" x="0" y="0" width="1" height="1" preserveAspectRatio="xMidYMid slice"/></pattern>`).join('')}</defs>
-<g id="world"><g class="main">${shapes}${dots(5)}<g class="labels"></g>${dcMark(1,0,0,9)}</g>
+<g id="world"><g class="main">${shapes}${dots(5)}<g class="labels"></g>${dcMark(1,0,0)}</g>
 <g id="inset" display="none"><rect class="sea" x="${I.x}" y="${I.y}" width="${I.W}" height="${I.H}" rx="16"/>
 <g transform="translate(${I.x-NE.sx*k} ${I.y-NE.sy*k}) scale(${k})"><g clip-path="url(#clip)">${shapes}${dots(2.3)}</g></g>
-${dcMark(k,I.x-NE.sx*k,I.y-NE.sy*k,11,[900,277])}<rect class="frame" x="${I.x}" y="${I.y}" width="${I.W}" height="${I.H}" rx="16"/><g class="labels"></g></g></g></svg>`;
+${dcMark(k,I.x-NE.sx*k,I.y-NE.sy*k,[900,277])}<rect class="frame" x="${I.x}" y="${I.y}" width="${I.W}" height="${I.H}" rx="16"/><g class="labels"></g></g></g></svg>`;
   const svg=$('#map',host),inset=$('#inset',svg);
   // Size each flag pattern to its state's bounding box; "slice" then scales it evenly (no stretching) and crops the overflow.
   svg.querySelectorAll('.main>.st').forEach(e=>{
