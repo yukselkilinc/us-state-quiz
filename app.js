@@ -395,6 +395,28 @@ const CITY_NOTE={HI:'Hawaii has no incorporated cities, so Honolulu is listed as
   ...Object.fromEntries('CT MA ME NH RI VT NJ PA NY MI WI'.split(' ').map(a=>[a,SUBDIV]))};
 const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const loadCities=()=>typeof CITIES!=='undefined'?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='cities.js';s.onload=ok;s.onerror=no;document.head.append(s)});
+// Search across every state: exact names first, then names that start with the text, then words, then anything that contains it.
+const norm=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[.’'`]/g,'').replace(/\bsaint\b/g,'st').replace(/\s+/g,' ').trim();
+const COUNTY_SUFFIX=/ (county|parish|borough|census area|city and borough|municipality|city)$/;
+const SEARCH={};
+function searchIndex(tab){
+  if(SEARCH[tab])return SEARCH[tab];
+  const src=tab==='cities'?CITIES:COUNTIES,out=[];
+  for(const a in src){const d=src[a];d.list.forEach((c,i)=>{const n=norm(c[0]);
+    out.push({a,i,c,n,base:tab==='counties'?n.replace(COUNTY_SUFFIX,''):n,cap:tab==='cities'?i===d.cap:c[0]===d.cap})})}
+  return SEARCH[tab]=out;
+}
+function searchFor(tab,q){
+  const qn=norm(q);if(!qn)return null;
+  const hits=[];
+  for(const e of searchIndex(tab)){
+    const g=e.base===qn||e.n===qn?0:e.n.startsWith(qn)||e.base.startsWith(qn)?1:(' '+e.n).includes(' '+qn)?2:e.n.includes(qn)?3:-1;
+    if(g>=0)hits.push([g,e]);
+  }
+  hits.sort((x,y)=>x[0]-y[0]||y[1].c[1]-x[1].c[1]||x[1].a.localeCompare(y[1].a));
+  return hits;
+}
+const PAGE=250;
 function places(){
   let tab=store.get('ctab','cities'),a=store.get('cstate','AL');
   if(tab!=='counties')tab='cities';
@@ -402,22 +424,27 @@ function places(){
   const states=[...STATES,DC].sort((x,y)=>x.n.localeCompare(y.n));
   const el=screen('cty',`<header><button class="pill" id="back">‹ Home</button><span id="ct"></span><span class="pill" id="cn"></span></header>
 <div class="seg"><button data-t="cities">Cities</button><button data-t="counties">Counties</button></div>
+<div class="srch"><input id="q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Search all states"><button id="qx" aria-label="Clear search" hidden>×</button></div>
 <select id="cst" aria-label="State">${states.map(s=>`<option value="${s.a}">${s.n}</option>`).join('')}</select>
 <div class="csum"></div><div class="scroll"></div>`);
-  const sel=$('#cst',el),sum=$('.csum',el),sc=$('.scroll',el),pill=$('#cn',el);
+  const sel=$('#cst',el),sum=$('.csum',el),sc=$('.scroll',el),pill=$('#cn',el),inp=$('#q',el),qx=$('#qx',el);
+  let q='',shown=PAGE,hits=null;
   sel.value=a;
   const total=(all)=>Object.values(all).reduce((n,c)=>n+c.list.length,0).toLocaleString('en-US');
   async function show(){
     store.set('ctab',tab);store.set('cstate',a);
     el.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
     $('#ct',el).textContent=tab==='cities'?'Cities':'Counties';
-    const s=a==='DC'?DC:BY[a],mine=tab+a;
+    const s=a==='DC'?DC:BY[a],mine=tab+a+q;
+    inp.placeholder=tab==='cities'?'Search cities in all states':'Search counties in all states';
+    qx.hidden=!inp.value;el.classList.toggle('searching',!!norm(q));
     sc.scrollTop=0;
     if(tab==='cities'&&typeof CITIES==='undefined'){
       sc.innerHTML='<p class="sub center">Loading cities…</p>';sum.innerHTML='';pill.textContent='…';
-      try{await loadCities()}catch{if(mine===tab+a)sc.innerHTML='<p class="sub center">Couldn’t load the city list. Check your connection and try again.</p>';return}
-      if(mine!==tab+a)return;                       // the person switched while it loaded
+      try{await loadCities()}catch{if(mine===tab+a+q)sc.innerHTML='<p class="sub center">Couldn’t load the city list. Check your connection and try again.</p>';return}
+      if(mine!==tab+a+q)return;                     // the person switched while it loaded
     }
+    if(norm(q)){hits=searchFor(tab,q);pill.textContent=total(tab==='cities'?CITIES:COUNTIES);return renderHits()}
     const d=tab==='cities'?CITIES[a]:COUNTIES[a],list=d.list,top=list[0][1],sumPop=list.reduce((n,c)=>n+c[1],0);
     const capIdx=tab==='cities'?d.cap:list.findIndex(c=>c[0]===d.cap);
     const capTag=a==='DC'?'U.S. capital':'State capital';
@@ -427,8 +454,32 @@ function places(){
     sc.innerHTML=list.map((c,i)=>{
       const isCap=i===capIdx,ty=tab==='cities'&&c[2]>=0?`<i class="ty">${CITY_TYPES[c[2]]}</i>`:'';
       const tag=isCap?`<small>★ ${tab==='cities'?capTag:`${capTag==='U.S. capital'?'U.S. capital':'Capital'}: ${s.cap}`}</small>`:'';
-      return `<div class="crow${isCap?' cap':''}" style="--w:${(c[1]/top*100).toFixed(1)}%"><span class="rk">${i+1}</span><span class="cn">${esc(c[0])}${ty}${tag}</span><span class="cp">${c[1].toLocaleString('en-US')}</span></div>`}).join('');
+      return `<div class="crow${isCap?' cap':''}" data-i="${i}" style="--w:${(c[1]/top*100).toFixed(1)}%"><span class="rk">${i+1}</span><span class="cn">${esc(c[0])}${ty}${tag}</span><span class="cp">${c[1].toLocaleString('en-US')}</span></div>`}).join('');
   }
+  function renderHits(){
+    const n=hits.length,exact=hits.filter(h=>h[0]===0),states=new Set(hits.map(h=>h[1].a)).size,exStates=new Set(exact.map(h=>h[1].a)).size;
+    const what=tab==='cities'?['place','places']:['county','counties'];
+    sum.innerHTML=n?`<span><b>“${esc(q.trim())}”</b>${exact.length?`${exact.length} named exactly this, in ${exStates} ${exStates===1?'state':'states'}${n>exact.length?`<small>${(n-exact.length).toLocaleString('en-US')} more ${n-exact.length===1?'name contains':'names contain'} it, ${states} ${states===1?'state':'states'} in all</small>`:''}`:`${n.toLocaleString('en-US')} ${n===1?what[0]:what[1]} in ${states} ${states===1?'state':'states'}`}</span>`:`<span><b>“${esc(q.trim())}”</b>No ${tab} match.</span>`;
+    const top=Math.max(1,...hits.slice(0,shown).map(h=>h[1].c[1]));
+    sc.innerHTML=hits.slice(0,shown).map(([,e],i)=>{
+      const st=e.a==='DC'?DC:BY[e.a],ty=tab==='cities'&&e.c[2]>=0?`<i class="ty">${CITY_TYPES[e.c[2]]}</i>`:'';
+      return `<button class="crow res${e.cap?' cap':''}" data-a="${e.a}" data-i="${e.i}" style="--w:${(e.c[1]/top*100).toFixed(1)}%"><span class="rk">${i+1}</span><span class="cn">${esc(e.c[0])}${ty}<small class="sn">${st.n}${e.cap?` · <em>★ ${e.a==='DC'?'U.S.':'State'} capital</em>`:''}</small></span><span class="cp">${e.c[1].toLocaleString('en-US')}</span></button>`}).join('')
+      +(n>shown?`<button class="more">Show ${Math.min(PAGE,n-shown)} more of ${(n-shown).toLocaleString('en-US')}</button>`:'');
+  }
+  async function jump(st,i){          // open that state's own list, scrolled to the tapped row
+    q='';inp.value='';a=st;sel.value=a;await show();
+    const row=sc.querySelector(`.crow[data-i="${i}"]`);if(!row)return;
+    row.scrollIntoView({block:'center'});setTimeout(()=>row.scrollIntoView({block:'center'}),60);
+    row.classList.add('flash');
+  }
+  sc.onclick=e=>{
+    const r=e.target.closest('.res');if(r)return jump(r.dataset.a,+r.dataset.i);
+    if(e.target.closest('.more')){shown+=PAGE;renderHits()}
+  };
+  sc.addEventListener('touchstart',()=>{if(document.activeElement===inp)inp.blur()},{passive:true});
+  let timer;
+  inp.oninput=()=>{clearTimeout(timer);qx.hidden=!inp.value;timer=setTimeout(()=>{q=inp.value;shown=PAGE;show()},120)};
+  qx.onclick=()=>{inp.value='';q='';shown=PAGE;show();inp.focus()};
   sel.onchange=()=>{a=sel.value;show()};
   el.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;show()});
   $('#back').onclick=home;

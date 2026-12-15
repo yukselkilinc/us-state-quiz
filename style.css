@@ -251,3 +251,19 @@ html.at-home{background:#101a3f}html.at-home body{background:#0c1d33}html.at-hom
 .hist li{position:relative;padding-left:12px}.hist li::before{content:"";position:absolute;left:-23px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--pick);border:2px solid var(--card)}
 .hist b{display:block;font-size:15px}.hist span{display:block;font-size:13.5px;line-height:1.45;color:#34453c}
 @media (hover:hover) and (pointer:fine) and (min-width:900px){.dcs{max-width:640px;margin:0 auto;width:100%}.hist span,.dccard p{font-size:16px}.facts{font-size:16px}}
+
+/* ---------- search ---------- */
+.srch{flex:none;position:relative}
+.srch input{width:100%;appearance:none;-webkit-appearance:none;border:0;border-radius:14px;padding:12px 44px 12px 44px;font-family:inherit;font-weight:700;font-size:16px;color:var(--ink);box-shadow:0 1px 3px #0002;-webkit-user-select:auto;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Ccircle cx='7.5' cy='7.5' r='5.6' fill='none' stroke='%2358695f' stroke-width='2.2'/%3E%3Cpath d='m11.8 11.8 4.4 4.4' stroke='%2358695f' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 15px center}
+.srch input::placeholder{color:#7b8b82;font-weight:600}
+.srch input::-webkit-search-cancel-button,.srch input::-webkit-search-decoration{-webkit-appearance:none;display:none}
+.srch button{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;font-size:22px;line-height:1;color:var(--mute)}
+.cty.searching #cst{display:none}
+button.crow{display:flex;width:100%;text-align:left;font:inherit;color:inherit;border:0;cursor:pointer}
+.crow .sn{font-weight:700;color:var(--mute)}.crow .sn em{font-style:normal;font-weight:800;color:#8a5a00}
+.crow.flash{animation:flash 1.8s ease-out}
+@keyframes flash{0%,55%{box-shadow:inset 0 0 0 3px #2563eb}100%{box-shadow:inset 0 0 0 0 #2563eb00}}
+.crow.cap.flash{animation-name:flash2}@keyframes flash2{0%,55%{box-shadow:inset 0 0 0 3px #2563eb}100%{box-shadow:inset 0 0 0 2px var(--pick)}}
+.more{width:100%;padding:13px;margin:4px 0 8px;border-radius:12px;background:var(--card);font-weight:800;font-size:15px;box-shadow:0 1px 3px #0002}
+@media (hover:hover) and (pointer:fine) and (min-width:900px){.srch input{font-size:19px}}
+.srch input:focus{outline:none;box-shadow:0 0 0 3px #2563eb66,0 1px 3px #0002}
