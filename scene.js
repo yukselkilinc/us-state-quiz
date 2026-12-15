@@ -35,6 +35,29 @@ const SCENE=(()=>{
 <path d="M-800 350V326L-680 306L-560 332L-430 296L-320 330L-198 330V350Z" fill="#776955"/>${morePines}<path d="M-800 322H-190V384H-800Z" fill="#163a2b"/>
 <path d="M470 384Q540 352 610 362T760 340T900 358T1200 336V384Z" fill="#4f4a72" opacity=".75"/></g>`;
   const wideBridge=`<g class="wide" stroke="#c4432b" stroke-width="7" fill="none"><path d="M-800 380H-8M418 380H1200"/></g>`;
+
+  // A U.S. flag on a pole at the top of the mountain, drawn to the official proportions
+  // (hoist 1, fly 1.9, 13 stripes, canton 0.76 x 7/13, 50 stars in 9 rows of 6 and 5). It is cut into
+  // vertical slices that wave in waveFlag() below, with shading that follows the folds.
+  const FLAG={x:268.4,y:97,h:46,slices:38};
+  FLAG.w=FLAG.h*1.9;
+  const usFlat=(()=>{
+    const H=FLAG.h,W=H*1.9,c=H*7/13,d=H*.76,E=c/10,G=d/12,r=H*.0616/2;
+    const star=(cx,cy)=>Array.from({length:10},(_,i)=>{const a=i*Math.PI/5-Math.PI/2,q=i%2?r*.382:r;return `${(cx+q*Math.cos(a)).toFixed(2)},${(cy+q*Math.sin(a)).toFixed(2)}`}).join(' ');
+    let st='';
+    for(let row=0;row<9;row++){
+      const six=row%2===0,n=six?6:5;
+      for(let j=0;j<n;j++)st+=`<polygon points="${star(G*(six?2*j+1:2*j+2),E*(row+1))}"/>`;
+    }
+    return `<g id="usf"><rect width="${W}" height="${H}" fill="#fff"/>${Array.from({length:7},(_,i)=>`<rect y="${(i*2*H/13).toFixed(3)}" width="${W}" height="${(H/13).toFixed(3)}" fill="#b22234"/>`).join('')}<rect width="${d}" height="${c}" fill="#3c3b6e"/><g fill="#fff">${st}</g></g>`;
+  })();
+  const flagSlices=Array.from({length:FLAG.slices},(_,i)=>{
+    const dx=FLAG.w/FLAG.slices;
+    return `<clipPath id="fc${i}"><rect x="${(i*dx-.25).toFixed(3)}" y="-30" width="${(dx+.5).toFixed(3)}" height="${FLAG.h+60}"/></clipPath><g class="fs"><g clip-path="url(#fc${i})"><use href="#usf"/><rect x="${(i*dx-.25).toFixed(3)}" y="0" width="${(dx+.5).toFixed(3)}" height="${FLAG.h}" fill="#000" opacity="0"/></g></g>`;
+  }).join('');
+  const usFlag=`<g id="usflag" role="img" aria-label="United States flag"><defs>${usFlat}<linearGradient id="pole" x1="0" x2="1"><stop offset="0" stop-color="#f4f1e6"/><stop offset=".55" stop-color="#b8b4a8"/><stop offset="1" stop-color="#6f6c64"/></linearGradient></defs>
+<path d="M265.6 ${FLAG.y-1.5}h2.2V228h-2.2Z" fill="url(#pole)"/><circle cx="266.7" cy="${FLAG.y-3}" r="2.6" fill="#e9c35b"/><circle cx="266" cy="${FLAG.y-3.7}" r=".9" fill="#fff" opacity=".7"/>
+<g id="usfcloth" data-h="${FLAG.h}" transform="translate(${FLAG.x} ${FLAG.y})">${flagSlices}</g></g>`;
   return `<svg class="scene" viewBox="0 0 400 800" preserveAspectRatio="xMidYMin slice" role="img" aria-label="Mount Rushmore, the Statue of Liberty and the Golden Gate Bridge at sunset">
 <defs><linearGradient id="sky" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="390"><stop offset="0" stop-color="#101a3f"/><stop offset=".42" stop-color="#4b3b78"/><stop offset=".72" stop-color="#e8745a"/><stop offset="1" stop-color="#ffc56e"/></linearGradient>
 <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d5f8c"/><stop offset="1" stop-color="#0c1d33"/></linearGradient></defs>
@@ -46,9 +69,37 @@ ${washington}${jefferson}${roosevelt}${lincoln}
 <path d="M-200 350V330L-80 320L-10 350 30 288 70 300 112 276 150 312 196 298 236 316 272 290 310 350Z" fill="#776955"/>
 ${pines}<path d="M-200 322H-10Q80 312 150 330T300 330L340 384H-200Z" fill="#163a2b"/></g>
 <rect x="-800" y="340" width="2000" height="500" fill="url(#sea)"/>${wideBridge}${bridge}${island}${liberty}
-<path d="M24 420h60M118 446h90M40 480h78M230 500h96" stroke="#ffc56e" stroke-width="3" stroke-linecap="round" opacity=".35"/></svg>`;
+${usFlag}<path d="M24 420h60M118 446h90M40 480h78M230 500h96" stroke="#ffc56e" stroke-width="3" stroke-linecap="round" opacity=".35"/></svg>`;
 })();
 document.getElementById('scene').innerHTML=SCENE;
+// Wave the flag: every slice is moved up or down along a travelling sine wave that grows from the pole to the
+// free end, slices are pulled together where the cloth tilts, and the slope darkens or lightens each slice.
+(function waveFlag(){
+  const cloth=document.getElementById('usfcloth');if(!cloth)return;
+  const sl=[...cloth.querySelectorAll('.fs')],N=sl.length,uses=sl.map(g=>g.querySelector('use')),shade=sl.map(g=>g.querySelector('rect'));
+  const H=+cloth.dataset.h,dx=H*1.9/N,AMP=H*.095,dy=new Array(N);
+  function draw(t){
+    for(let i=0;i<N;i++){const u=i/(N-1);dy[i]=AMP*Math.pow(u,.85)*Math.sin(2*Math.PI*1.1*u-t*2.6)+AMP*.5*Math.pow(u,1.4)*Math.sin(2*Math.PI*.55*u-t*1.7)+u*u*H*.033}
+    let pull=0;
+    for(let i=0;i<N;i++){
+      const slope=((dy[Math.min(N-1,i+1)]-dy[Math.max(0,i-1)])/(dx*(i===0||i===N-1?1:2)));
+      if(i)pull+=dx*(1-1/Math.sqrt(1+slope*slope));
+      sl[i].setAttribute('transform',`translate(${(-pull).toFixed(3)} 0)`);
+      uses[i].setAttribute('transform',`translate(0 ${dy[i].toFixed(3)})`);
+      shade[i].setAttribute('transform',`translate(0 ${dy[i].toFixed(3)})`);
+      shade[i].setAttribute('fill',slope>0?'#0a0a30':'#fff');
+      shade[i].setAttribute('opacity',Math.min(.34,Math.abs(slope)*(slope>0?.55:.4)).toFixed(3));
+    }
+  }
+  const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  draw(1.1);if(still)return;
+  let last=0;
+  (function frame(now){
+    requestAnimationFrame(frame);
+    if(document.hidden||!document.documentElement.classList.contains('at-home')||now-last<33)return;
+    last=now;draw(now/1000);
+  })(0);
+})();
 // Scale the artwork so Liberty's island always sits just above the menu.
 function fitScene(){
   const svg=document.querySelector('.scene'),menu=document.querySelector('.menu');

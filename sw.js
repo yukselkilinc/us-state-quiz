@@ -1,7 +1,7 @@
 // Offline cache. Bump VERSION whenever any file changes; bump IMAGES only when pictures change.
-const VERSION='state-quiz-v15',IMAGES='state-quiz-img-2';
+const VERSION='state-quiz-v16',IMAGES='state-quiz-img-2';
 const ABBR='AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split(' ');
-const SHELL=['./','index.html','style.css','app.js','data.js','counties.js','cities.js','scene.js','fonts/overpass-latin-700-normal.woff2','fonts/overpass-latin-900-normal.woff2','fonts/pacifico-latin-400-normal.woff2','manifest.webmanifest','icons/icon-180-v2.png','icons/icon-192-v2.png','icons/icon-512-v2.png'];
+const SHELL=['./','index.html','style.css','app.js','data.js','counties.js','cities.js','dc/flag.svg','scene.js','fonts/overpass-latin-700-normal.woff2','fonts/overpass-latin-900-normal.woff2','fonts/pacifico-latin-400-normal.woff2','manifest.webmanifest','icons/icon-180-v2.png','icons/icon-192-v2.png','icons/icon-512-v2.png'];
 // flags with a blacked-out copy for the Flag quiz (same list as NAMED_FLAGS in app.js)
 const NAMED='AR CA FL IA ID IL IN KS KY ME MT NC ND NE NH NV OK OR SD VA VT WA WI WV WY'.split(' ');
 const SMALL=[...ABBR.flatMap(a=>[`flags/${a}.webp`,`plates/${a}.webp`]),...NAMED.map(a=>`flags/quiz/${a}.webp`)];

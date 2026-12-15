@@ -17,6 +17,10 @@ CAP_NAME = {'Saint Paul': 'St. Paul', 'Boise': 'Boise City', 'Honolulu': 'Urban 
 CONSOL = {'Athens-Clarke County unified government', 'Augusta-Richmond County consolidated government', 'Indianapolis city',
           'Louisville/Jefferson County metro government', 'Butte-Silver Bow', 'Nashville-Davidson metropolitan government'}
 
+# The file stores the "g with dot" of Utqiagvik as a control character (and the app's font has no such letter),
+# so the city is listed by its old name, with the current one in parentheses.
+RENAME = {'Utqiag\x1avik': 'Barrow (Utqiagvik)'}
+
 data = open('data.js', encoding='utf-8').read()
 abbr = {n: a for a, n in re.findall(r'"a":"(\w\w)","n":"([^"]+)"', data)}
 abbr['District of Columbia'] = 'DC'
@@ -40,6 +44,8 @@ for r in csv.DictReader(open(sys.argv[1], encoding='latin-1')):
     m = SUFFIX.search(base)
     if m:
         typ, base = m.group(1), base[:m.start()]
+    base = RENAME.get(base, base)
+    assert not re.search(r'[\x00-\x1f]', base), base        # a broken character would draw as a box
     by[st].append((base, int(r['POPESTIMATE2025']), typ))
 
 assert len(by) == 51, len(by)

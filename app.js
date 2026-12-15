@@ -48,6 +48,11 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#viewer'))return $('#viewer').remove();
   const img=e.target.closest('[data-zoom]');
   if(!img||img.closest('button.row'))return;
+  if(img.dataset.zoom==='DC'){
+    const plateK=img.dataset.kind==='plate';
+    document.body.insertAdjacentHTML('beforeend',`<div id="viewer" role="dialog" aria-label="${plateK?'D.C. license plate':'Flag of D.C.'}">${plateK?dcPlate('dcz'):'<img class="flag" src="dc/flag.svg" alt="Flag of D.C.">'}<b>District of Columbia</b><span>${plateK?'Standard license plate (illustration)':'D.C. flag'}</span><em>Tap to close</em></div>`);
+    return;
+  }
   const s=BY[img.dataset.zoom],kind=img.dataset.kind,p=s.photo;
   const secret=img.dataset.secret,what=secret?'Mystery flag':kind==='flag'?`Flag of ${s.n}`:`${s.n} license plate`;
   document.body.insertAdjacentHTML('beforeend',`<div id="viewer" role="dialog" aria-label="${what}">
@@ -235,12 +240,14 @@ function home(){
 <button class="exit" id="m2"><b>Pick &amp; place</b><em>${status2}</em></button></div></section>
 <section class="postcard" aria-label="Guess the state"><div><h2>Greetings from…</h2><p>Guess the state from one clue</p>
 <div class="stamps">${Object.keys(QUIZ).map(stamp).join('')}</div></div></section>
-<button class="cline" id="mc" aria-label="Cities and counties by population"><i></i>Cities &amp; counties<b>›</b></button>
+<div class="foot"><button class="dcb" id="mdc" aria-label="Washington, D.C."><svg viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="dcd"><path d="M20 2 38 20 20 38 2 20Z"/></clipPath></defs><path d="M20 2 38 20 20 38 2 20Z" fill="#fff"/><g clip-path="url(#dcd)" fill="#c8323c"><rect y="21" width="40" height="5"/><rect y="29" width="40" height="5"/>${[12.5,20,27.5].map(x=>`<polygon points="${star(x,15,3.6)}"/>`).join('')}</g><path d="M20 2 38 20 20 38 2 20Z" fill="none" stroke="#26322b" stroke-width="2.6" stroke-linejoin="round"/></svg>D.C.</button>
+<button class="cline" id="mc" aria-label="Cities and counties by population"><i></i>Cities &amp; counties<b>›</b></button></div>
 <p class="hint" id="dl"></p>${standalone?'':'<p class="hint install">iPhone: in Safari tap Share, then “Add to Home Screen”.</p>'}</div>`);
   progress();fitScene();dragMenu($('.menu'));
   $('#m1').onclick=()=>{const g=savedRound();g?find(g):start1(shuffle(STATES.map(s=>s.a)))};
   $('#m2').onclick=()=>list();
   $('#mc').onclick=()=>places();
+  $('#mdc').onclick=()=>dcpage();
   app.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>quiz(b.dataset.q));
 }
 
@@ -342,10 +349,52 @@ function quizResult(mode,g){
   if(g.score>=40)confetti(180);
 }
 
+/* Washington, D.C. */
+// Standard plate, redrawn as an illustration (the Census/plate photo collections have no photo of it).
+const dcPlate=cls=>`<svg class="plate ${cls||''}" data-zoom="DC" data-kind="plate" viewBox="0 0 600 300" role="img" aria-label="D.C. standard license plate (illustration)"><rect x="4" y="4" width="592" height="292" rx="28" fill="#fff" stroke="#8f98a3" stroke-width="5"/><rect x="20" y="20" width="560" height="260" rx="16" fill="none" stroke="#1d3b8f" stroke-width="3"/><circle cx="48" cy="48" r="7" fill="#c5ccd4"/><circle cx="552" cy="48" r="7" fill="#c5ccd4"/><text x="300" y="82" text-anchor="middle" font-family="Overpass,system-ui,sans-serif" font-weight="900" font-size="46" letter-spacing="4" fill="#1d3b8f">WASHINGTON, DC</text><text x="300" y="203" text-anchor="middle" font-family="Overpass,system-ui,sans-serif" font-weight="900" font-size="118" fill="#1d3b8f" textLength="470" lengthAdjust="spacingAndGlyphs">AB 1234</text><text x="300" y="253" text-anchor="middle" font-family="Overpass,system-ui,sans-serif" font-weight="900" font-size="25" fill="#c8102e" textLength="510" lengthAdjust="spacingAndGlyphs">END TAXATION WITHOUT REPRESENTATION</text></svg>`;
+const DC_NICKS=[
+  ['The District','What people who live and work there call it.'],
+  ['The (Nation’s) Capital','The seat of the U.S. government.'],
+  ['Chocolate City','D.C. became the first major U.S. city with a Black majority, in 1957. The name was made famous by Parliament’s 1975 album Chocolate City.'],
+  ['DC','Short for District of Columbia. Everyone just says DC.']];
+const DC_HISTORY=[
+  ['1790','The Residence Act (July 16) lets Congress pick a federal district on the Potomac “not exceeding ten miles square”. George Washington chooses the exact spot.'],
+  ['1791–92','Land from Maryland and Virginia is surveyed into a 100-square-mile diamond. Pierre L’Enfant draws the plan of the city.'],
+  ['1800','The federal government moves in from Philadelphia.'],
+  ['1814','British troops burn the Capitol and the White House in August.'],
+  ['1846','Congress gives the Virginia side (about 39 square miles) back to Virginia. That is why D.C. is no longer a full diamond.'],
+  ['1862','On April 16 slavery ends in D.C., months before the Emancipation Proclamation. April 16 is still a D.C. holiday, Emancipation Day.'],
+  ['1871','The separate city governments of Washington and Georgetown are replaced by a single government for the whole District.'],
+  ['1957','Washington becomes the first major U.S. city with a majority-Black population.'],
+  ['1961','The 23rd Amendment gives D.C. three electoral votes in presidential elections.'],
+  ['1973','The Home Rule Act lets residents elect their own mayor and council. Walter Washington is elected the first mayor in 1974.'],
+  ['2020–21','The U.S. House twice passes a bill to make D.C. a state. It does not pass the Senate.']];
+function dcpage(){
+  const pop=COUNTIES.DC.list[0][1].toLocaleString('en-US');
+  const el=screen('dcp',`<header><button class="pill" id="back">‹ Home</button><span>Washington, D.C.</span><span class="pill">D.C.</span></header>
+<div class="scroll dcs">
+<section class="dchero"><img class="dcflag" data-zoom="DC" data-kind="flag" src="dc/flag.svg" alt="Flag of the District of Columbia" draggable="false"><h2>District of Columbia</h2><p>Flag adopted in 1938. Its three stars and two bars come from the coat of arms of George Washington’s family.</p></section>
+<section class="dccard"><h3>Nicknames</h3><div class="nicks">${DC_NICKS.map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>`).join('')}</div></section>
+<section class="dccard"><h3>At a glance</h3><dl class="facts">
+<dt>Status</dt><dd>Federal district, not a state</dd>
+<dt>Motto</dt><dd><i>Justitia Omnibus</i>, “Justice for all”</dd>
+<dt>Population</dt><dd>${pop} (2025 estimate)</dd>
+<dt>Area</dt><dd>About 68 square miles</dd>
+<dt>In Congress</dt><dd>One delegate who cannot vote, no senators</dd>
+<dt>Presidential votes</dt><dd>3 electoral votes since 1961</dd></dl></section>
+<section class="dccard"><h3>License plate</h3>${dcPlate()}
+<p>Since 2017 the standard plate reads “End Taxation Without Representation”. Earlier plates said “Taxation Without Representation”. D.C. residents pay federal taxes but have no voting member of Congress.</p><small>Tap to enlarge. This is an illustration with approximate colors, not a photo.</small></section>
+<section class="dccard"><h3>History</h3><ol class="hist">${DC_HISTORY.map(([y,t])=>`<li><b>${y}</b><span>${t}</span></li>`).join('')}</ol></section>
+<button class="big" id="dcl">D.C. cities &amp; counties ›</button>
+</div>`);
+  $('#back',el).onclick=home;
+  $('#dcl',el).onclick=()=>{store.set('cstate','DC');store.set('ctab','cities');places()};
+}
+
 /* cities and counties of one state, biggest first; the capital is marked. D.C. is listed too. */
 const DC={a:'DC',n:'District of Columbia',cap:'Washington'};
 const star=(cx,cy,r)=>Array.from({length:10},(_,i)=>{const t=i*Math.PI/5-Math.PI/2,q=i%2?r*.4:r;return `${(cx+q*Math.cos(t)).toFixed(1)},${(cy+q*Math.sin(t)).toFixed(1)}`}).join(' ');
-const DC_FLAG=`<svg class="flag" viewBox="0 0 60 34" style="aspect-ratio:60/34" role="img" aria-label="Flag of D.C."><rect width="60" height="34" fill="#fff"/>${[14,30,46].map(x=>`<polygon points="${star(x,9.5,6)}" fill="#c8323c"/>`).join('')}<rect y="19" width="60" height="5" fill="#c8323c"/><rect y="27" width="60" height="5" fill="#c8323c"/></svg>`;
+const DC_FLAG='<img class="flag" src="dc/flag.svg" alt="Flag of D.C." draggable="false">';
 const KIND={AK:'boroughs & census areas',LA:'parishes',CT:'planning regions',VA:'counties & cities',DC:'county equivalent'};
 const SUBDIV='Towns and townships that the Census Bureau counts as county subdivisions are not listed.';
 const CITY_NOTE={HI:'Hawaii has no incorporated cities, so Honolulu is listed as a Census-designated place.',

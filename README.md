@@ -10,6 +10,9 @@ A US state map quiz built as an installable, offline-capable web app for iPhone.
 
 In the Flag quiz, lettering that names the state is blacked out (`tools/redact_flags.py` makes those copies). Colorado's big C is left as is. The Nickname quiz never offers Oregon and Wisconsin together.
 
+
+**Main menu extras**: a waving U.S. flag on the mountain top (official proportions, drawn in `scene.js`; it stands still if the device asks for reduced motion), and a small D.C. diamond at the bottom left that opens a page about Washington, D.C.: flag, nicknames, license plate, facts and history. The plate there is an illustration, because no photo of it is in the plate collections used here.
+
 **County line** (a tiny road sign at the bottom of the main menu): every county of a state, biggest first, with the one holding the capital marked. Data: U.S. Census Bureau, Vintage 2025, rebuilt with `tools/build_counties.py`. Connecticut is listed by the Census Bureau's new planning regions.
 
 On a desktop computer the layout is wider, with a larger map and larger pictures, and no magnifier.
@@ -32,7 +35,7 @@ Each state shows its capital, the date it joined the Union (ratification for the
 - Fonts: Overpass and Pacifico, SIL Open Font License (see `fonts/`).
 - Population: U.S. Census Bureau, Vintage 2025 estimates (July 1, 2025).
 - Map shapes: [us-atlas](https://github.com/topojson/us-atlas) (ISC), from U.S. Census cartographic boundaries.
-- Flags: [noto-emoji region-flags](https://github.com/googlefonts/noto-emoji/tree/main/third_party/region-flags) (public domain / exempt); Minnesota, Mississippi and Utah current designs from [us-state-flags](https://www.npmjs.com/package/us-state-flags) (ISC).
+- Flags: [noto-emoji region-flags](https://github.com/googlefonts/noto-emoji/tree/main/third_party/region-flags) (public domain / exempt; this includes the D.C. flag in `dc/flag.svg`); Minnesota, Mississippi and Utah current designs from [us-state-flags](https://www.npmjs.com/package/us-state-flags) (ISC).
 - License plates: real images, see [PLATES.md](PLATES.md). Most are openly licensed Wikimedia Commons photos; eight are official state sample images with no stated license. Arkansas, Idaho, Kansas, Ohio, Oklahoma, Pennsylvania, South Carolina and Wyoming still show older designs. 
 
 50 states only: no D.C. or territories yet.
