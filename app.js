@@ -86,9 +86,9 @@ function createMap(host,onPick){
     I={W:NE.w*k,H:NE.h*k};I.x=975-I.W-4;I.y=Math.max(305,Math.min(606,vh-I.H-4));
   }
   const shapes=STATES.map(s=>`<path class="st" data-a="${s.a}" d="${s.d}"/>`).join('')+`<path class="dc" d="${DC_PATH}"/>`;
-  const dots=r=>STATES.map(s=>`<circle class="cap-dot" cx="${s.cp[0]}" cy="${s.cp[1]}" r="${r}"/>`).join('');
+  const dots=r=>STATES.map(s=>`<circle class="cap-dot" data-a="${s.a}" cx="${s.cp[0]}" cy="${s.cp[1]}" r="${r}"/>`).join('');
   host.innerHTML=`<svg id="map" viewBox="0 0 ${W} ${vh}" preserveAspectRatio="xMid${DESKTOP?'YMid':'YMin'} meet" aria-label="United States map">
-<defs><clipPath id="clip"><rect x="${NE.sx}" y="${NE.sy}" width="${NE.w}" height="${NE.h}"/></clipPath></defs>
+<defs><clipPath id="clip"><rect x="${NE.sx}" y="${NE.sy}" width="${NE.w}" height="${NE.h}"/></clipPath>${STATES.map(s=>`<pattern id="fl-${s.a}" patternContentUnits="objectBoundingBox" width="1" height="1"><image href="${pic('flag',s.a)}" width="1" height="1" preserveAspectRatio="xMidYMid slice"/></pattern>`).join('')}</defs>
 <g id="world"><g class="main">${shapes}${dots(5)}<g class="labels"></g></g>
 <g id="inset" display="none"><rect class="sea" x="${I.x}" y="${I.y}" width="${I.W}" height="${I.H}" rx="16"/>
 <g transform="translate(${I.x-NE.sx*k} ${I.y-NE.sy*k}) scale(${k})"><g clip-path="url(#clip)">${shapes}${dots(2.3)}</g></g>
@@ -154,16 +154,25 @@ function createMap(host,onPick){
   svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
   return {
     // Show states already used; they are tinted, labelled and cannot be picked again.
-    setDone(done){
-      svg.querySelectorAll('.st').forEach(e=>e.classList.remove('done-ok','done-bad'));
+    // With flags on, a used state shows its flag and loses its capital dot and abbreviation.
+    setDone(done,flags=false){
+      svg.querySelectorAll('.st').forEach(e=>{e.classList.remove('done-ok','done-bad');e.style.fill=''});
+      svg.querySelectorAll('.cap-dot').forEach(e=>e.style.display='');
       mainLabels.innerHTML=insetLabels.innerHTML='';
       blocked=new Set(Object.keys(done));
-      for(const [a,ok] of Object.entries(done)){paint(a,ok?'done-ok':'done-bad');label(a)}
+      for(const [a,ok] of Object.entries(done)){
+        if(flags){
+          svg.querySelectorAll(`.st[data-a="${a}"]`).forEach(e=>e.style.fill=`url(#fl-${a})`);
+          svg.querySelectorAll(`.cap-dot[data-a="${a}"]`).forEach(e=>e.style.display='none');
+        }else{paint(a,ok?'done-ok':'done-bad');label(a)}
+      }
       if(current&&blocked.has(current))select(null);
     },
     reveal(target,picked){
       locked=true;end();paint(picked,'sel',false);
       paint(target,'done-ok',false);paint(target,'done-bad',false);
+      svg.querySelectorAll(`.st[data-a="${target}"]`).forEach(e=>e.style.fill='');
+      svg.querySelectorAll(`.cap-dot[data-a="${target}"]`).forEach(e=>e.style.display='');
       const have=a=>[...mainLabels.children].some(t=>t.textContent===a);
       if(picked!==target){paint(picked,'bad');have(picked)||label(picked)}
       paint(target,'ok');have(target)||label(target);
@@ -172,7 +181,8 @@ function createMap(host,onPick){
     },
     reset(){
       locked=false;current=null;showInset(false);
-      svg.querySelectorAll('.st').forEach(e=>e.classList.remove('sel','ok','bad','done-ok','done-bad'));
+      svg.querySelectorAll('.st').forEach(e=>{e.classList.remove('sel','ok','bad','done-ok','done-bad');e.style.fill=''});
+      svg.querySelectorAll('.cap-dot').forEach(e=>e.style.display='');
       mainLabels.innerHTML=insetLabels.innerHTML='';blocked=new Set();
     }
   };
@@ -319,11 +329,12 @@ function find(g){
   store.set('g1',g);
   const el=screen('play',`<header><button class="pill" id="back">‹ Home</button><span id="count"></span><span><button class="pill" id="re" aria-label="Start over">↺</button> <span class="pill" id="score"></span></span></header>
 <div class="bar"><i></i></div><section class="card"></section>
-<button class="track" id="track" role="switch"><span>Mark states already asked</span><i></i></button>
+<div class="tracks"><button class="track" id="track" role="switch"><span>Mark asked</span><i></i></button>
+<button class="track" id="flagsw" role="switch"><span>Show flags</span><i></i></button></div>
 <div class="mapwrap"></div><div class="dock"><button class="big" id="go" disabled></button></div>`);
-  let picked=null,target,map,answered=false,track=store.get('track',true);
+  let picked=null,target,map,answered=false,track=store.get('track',true),flags=store.get('flags',false);
   const go=$('#go');
-  const showTracked=()=>{if(!answered)map.setDone(track?g.results:{})};
+  const showTracked=()=>{if(!answered)map.setDone(track?g.results:{},flags)};
   function ask(){
     target=BY[g.order[g.i]];picked=null;answered=false;
     $('.card',el).outerHTML=card(target);
@@ -339,6 +350,8 @@ function find(g){
   }
   const sw=$('#track');sw.setAttribute('aria-checked',track);
   sw.onclick=()=>{track=!track;store.set('track',track);sw.setAttribute('aria-checked',track);showTracked()};
+  const fsw=$('#flagsw');fsw.setAttribute('aria-checked',flags);
+  fsw.onclick=()=>{flags=!flags;store.set('flags',flags);fsw.setAttribute('aria-checked',flags);showTracked()};
   $('#back').onclick=home;
   $('#re').onclick=()=>{if(confirm('Start this round again?'))start1(shuffle(STATES.map(s=>s.a)))};
   go.onclick=()=>{

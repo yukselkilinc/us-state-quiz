@@ -3,7 +3,7 @@
 A US state map quiz built as an installable, offline-capable web app for iPhone. No build step, no dependencies.
 
 ## Modes
-- **Find it**: all 50 states in random order. Slide on the map (on phones a magnifier follows your finger), then confirm. A switch marks the states already asked.
+- **Find it**: all 50 states in random order. Slide on the map (on phones a magnifier follows your finger), then confirm. Two switches: one marks the states already asked (tint, abbreviation and capital dot), the other fills those states with their flag and removes the dot.
 - **Pick & place**: all 50 states, sorted by population, A to Z or statehood date (oldest first). Pick one, place it on the map, confirm. Placed states cannot be picked again.
 
 - **Nickname / Flag / Capital**: guess the state from one clue (four choices, confirm). A correct answer reveals everything about the state, including where it is.

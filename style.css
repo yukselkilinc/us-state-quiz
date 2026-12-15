@@ -32,7 +32,8 @@ header{display:flex;align-items:center;justify-content:space-between;gap:8px;min
 #viewer img{width:min(100%,900px);max-height:68%;object-fit:contain;margin-bottom:12px}
 #viewer b{font-size:24px}#viewer small{color:#9fb3a9}#viewer em{margin-top:14px;font-size:13px;color:#9fb3a9}
 #viewer .old{background:#f59e0b;color:#1a1200;border-radius:99px;padding:3px 12px;font-weight:800;font-size:13px}
-.track{flex:none;display:flex;align-items:center;justify-content:space-between;background:var(--card);border-radius:12px;padding:7px 12px;font-size:14px;font-weight:700}
+.tracks{flex:none;display:flex;gap:8px}
+.track{flex:1;gap:8px;display:flex;align-items:center;justify-content:space-between;background:var(--card);border-radius:12px;padding:7px 12px;font-size:14px;font-weight:700}
 .track i{width:42px;height:24px;border-radius:99px;background:#c3cfc7;position:relative;transition:background .2s}
 .track i::after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;top:2px;left:2px;transition:left .2s;box-shadow:0 1px 3px #0004}
 .track[aria-checked=true] i{background:var(--green)}.track[aria-checked=true] i::after{left:20px}
@@ -131,7 +132,7 @@ html.at-home{background:#101a3f}html.at-home body{background:#0c1d33}html.at-hom
 @media (orientation:landscape) and (max-height:520px){
  #app{max-width:none}
  .play{display:grid;grid-template-columns:310px 1fr;grid-template-rows:auto auto auto auto 1fr}
- .play>header,.play>.card,.play>.track,.play>.dock{grid-column:1}
+ .play>header,.play>.card,.play>.tracks,.play>.dock{grid-column:1}
  .play>.mapwrap{grid-column:2;grid-row:1/6}
  .play>.bar{display:none}
  .play .card .art img{--h:62px;height:var(--h)}
@@ -161,7 +162,7 @@ html.at-home{background:#101a3f}html.at-home body{background:#0c1d33}html.at-hom
  .play:not(.quiz)>header,.play:not(.quiz)>.bar{grid-column:1/-1}
  .play:not(.quiz)>.card{grid-column:1;grid-row:3/6;align-self:start;max-height:100%;overflow-y:auto;padding:14px}
  .play:not(.quiz)>.mapwrap{grid-column:2;grid-row:3}
- .play:not(.quiz)>.track{grid-column:2;grid-row:4;justify-self:center;width:min(440px,100%)}
+ .play:not(.quiz)>.tracks{grid-column:2;grid-row:4;justify-self:center;width:min(440px,100%)}
  .play:not(.quiz)>.dock{grid-column:2;grid-row:5;justify-self:center;width:min(760px,100%);height:104px}
  .play .card:not(.clue) .art{flex-direction:column}
  .play .card:not(.clue) .art img{width:100%;--h:min(224px,25.4vh);height:var(--h)}
