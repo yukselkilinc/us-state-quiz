@@ -229,10 +229,12 @@ function home(){
 <button class="exit" id="m2"><b>Pick &amp; place</b><em>${status2}</em></button></div></section>
 <section class="postcard" aria-label="Guess the state"><div><h2>Greetings from…</h2><p>Guess the state from one clue</p>
 <div class="stamps">${Object.keys(QUIZ).map(stamp).join('')}</div></div></section>
+<button class="cline" id="mc" aria-label="Counties by population"><i></i>County line<b>›</b></button>
 <p class="hint" id="dl"></p>${standalone?'':'<p class="hint install">iPhone: in Safari tap Share, then “Add to Home Screen”.</p>'}</div>`);
   progress();fitScene();dragMenu($('.menu'));
   $('#m1').onclick=()=>{const g=savedRound();g?find(g):start1(shuffle(STATES.map(s=>s.a)))};
   $('#m2').onclick=()=>list();
+  $('#mc').onclick=()=>counties();
   app.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>quiz(b.dataset.q));
 }
 
@@ -332,6 +334,27 @@ function quizResult(mode,g){
 <p class="center">${QUIZ[mode].title} round: right on the first try.${record?' New best! 🎉':''}</p><button class="big" id="again">Play again</button>`);
   $('#back').onclick=home;$('#again').onclick=()=>quiz(mode,newQuiz());
   if(g.score>=40)confetti(180);
+}
+
+/* counties of one state, biggest first; the county holding the capital is marked */
+const KIND={AK:'boroughs & census areas',LA:'parishes',CT:'planning regions',VA:'counties & cities'};
+function counties(){
+  const saved=store.get('cstate','AL'),start=BY[saved]?saved:'AL';
+  const el=screen('cty',`<header><button class="pill" id="back">‹ Home</button><span>Counties</span><span class="pill">${Object.values(COUNTIES).reduce((n,c)=>n+c.list.length,0).toLocaleString('en-US')}</span></header>
+<select id="cst" aria-label="State">${STATES.map(s=>`<option value="${s.a}"${s.a===start?' selected':''}>${s.n}</option>`).join('')}</select>
+<div class="csum"></div><div class="scroll"></div>`);
+  const sel=$('#cst',el),sum=$('.csum',el),sc=$('.scroll',el);
+  function show(a){
+    const s=BY[a],{cap,list}=COUNTIES[a],top=list[0][1],total=list.reduce((n,c)=>n+c[1],0);
+    store.set('cstate',a);
+    sum.innerHTML=`${flag(s)}<span><b>${s.n}</b>${list.length} ${KIND[a]||'counties'} · ${total.toLocaleString('en-US')} people${a==='CT'?'<small>The Census Bureau now counts Connecticut by planning region, not county.</small>':''}</span>`;
+    sc.innerHTML=list.map(([name,pop],i)=>{const isCap=name===cap;
+      return `<div class="crow${isCap?' cap':''}" style="--w:${(pop/top*100).toFixed(1)}%"><span class="rk">${i+1}</span><span class="cn">${name}${isCap?`<small>★ Capital: ${s.cap}</small>`:''}</span><span class="cp">${pop.toLocaleString('en-US')}</span></div>`}).join('');
+    sc.scrollTop=0;
+  }
+  sel.onchange=()=>show(sel.value);
+  $('#back').onclick=home;
+  show(start);
 }
 
 /* mode 1 */

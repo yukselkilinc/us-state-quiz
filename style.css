@@ -107,6 +107,9 @@ html.at-home{background:#101a3f}html.at-home body{background:#0c1d33}html.at-hom
 .stamp{display:flex;flex-direction:column;align-items:center;gap:1px;padding:9px 2px 8px;color:#1b2a4a;background:#fff;border:2px dashed #b9a57c;border-radius:6px;box-shadow:0 2px 5px #0003}
 .stamp:nth-child(2){transform:rotate(1.5deg)}.stamp:nth-child(1){transform:rotate(-1.5deg)}
 .stamp svg{width:42px;height:34px}.stamp b{font-weight:900;font-size:15px}
+.cline{align-self:flex-end;display:flex;align-items:center;gap:5px;margin-top:-2px;background:#f4f1e6;color:#26322b;border:2px solid #26322b;border-radius:4px;padding:2px 7px 2px 5px;font-weight:800;font-size:10px;letter-spacing:1.3px;text-transform:uppercase;opacity:.7;box-shadow:0 2px 0 #0006;transition:opacity .2s}
+.cline:hover,.cline:active{opacity:1}
+.cline i{width:12px;height:8px;border-top:2px dashed #26322b;border-bottom:2px dashed #26322b}.cline b{font-size:12px;line-height:1}
 .hint{color:#fff;text-align:center;font-size:12px;text-shadow:0 1px 3px #000}.hint:empty{display:none}
 /* clue quizzes */
 .quiz .body{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;justify-content:center;gap:14px}
@@ -204,3 +207,20 @@ html.at-home{background:#101a3f}html.at-home body{background:#0c1d33}html.at-hom
 /* flag quiz without shadows: a soft backdrop keeps white flags visible instead */
 .card.clue.flag,.screen.answer .card{background:#dde6e0}
 .screen.answer .card .art .flag{filter:none}
+
+/* ---------- counties ---------- */
+.cty select{flex:none;width:100%;appearance:none;-webkit-appearance:none;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='m1 1 6 6 6-6' fill='none' stroke='%2317261f' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 16px center;border-radius:14px;padding:12px 40px 12px 16px;border:0;font-family:inherit;font-weight:800;font-size:17px;color:var(--ink);box-shadow:0 1px 3px #0002;-webkit-user-select:auto}
+.csum{flex:none;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute);line-height:1.3}
+.csum .flag{height:34px;width:auto;border-radius:3px;box-shadow:0 1px 3px #0004;flex:none}
+.csum b{display:block;font-size:17px;color:var(--ink)}.csum small{display:block;font-size:11px}
+.crow{display:flex;align-items:center;gap:10px;padding:9px 12px;margin-bottom:6px;border-radius:12px;background:linear-gradient(90deg,#d9efe1 var(--w),var(--card) var(--w));content-visibility:auto;contain-intrinsic-size:auto 46px}
+.crow .rk{flex:none;min-width:26px;font-size:12px;font-weight:800;color:var(--mute);text-align:right}
+.crow .cn{flex:1;min-width:0;font-weight:700;font-size:15px;line-height:1.2}
+.crow .cp{flex:none;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}
+.crow small{display:block;margin-top:1px;font-size:11px;font-weight:800;color:#8a5a00}
+.crow.cap{box-shadow:inset 4px 0 0 var(--pick);background:linear-gradient(90deg,#fde5b0 var(--w),#fff7e3 var(--w))}
+@media (hover:hover) and (pointer:fine) and (min-width:900px) and (min-height:521px){
+ .menu .cline{grid-column:1/-1;justify-self:end}
+ .cty select{font-size:19px}.csum{font-size:17px}.csum b{font-size:22px}.csum .flag{height:46px}
+ .crow{padding:12px 16px}.crow .cn,.crow .cp{font-size:19px}.crow small{font-size:13px}.crow .rk{font-size:15px}
+}

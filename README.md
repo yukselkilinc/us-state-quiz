@@ -10,6 +10,8 @@ A US state map quiz built as an installable, offline-capable web app for iPhone.
 
 In the Flag quiz, lettering that names the state is blacked out (`tools/redact_flags.py` makes those copies). Colorado's big C is left as is. The Nickname quiz never offers Oregon and Wisconsin together.
 
+**County line** (a tiny road sign at the bottom of the main menu): every county of a state, biggest first, with the one holding the capital marked. Data: U.S. Census Bureau, Vintage 2025, rebuilt with `tools/build_counties.py`. Connecticut is listed by the Census Bureau's new planning regions.
+
 On a desktop computer the layout is wider, with a larger map and larger pictures, and no magnifier.
 
 Capitals are dots on the map. Touching the northeast opens a close-up. Tap a flag or license plate to enlarge it.
