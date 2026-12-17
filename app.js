@@ -38,8 +38,9 @@ const sharp=(small,full,big)=>big&&(DESKTOP||big==='always')?`src="${full}" oner
 const flag=(s,secret,big)=>`<img class="flag" data-zoom="${s.a}" data-kind="flag"${secret?' data-secret="1"':''} ${sharp(flagSrc(s.a,secret),flagSrc(s.a,secret,true),big)} alt="${secret?'Mystery flag':s.n+' flag'}" draggable="false">`;
 const plate=(s,big)=>`<img class="plate" data-zoom="${s.a}" data-kind="plate" ${sharp(pic('plate',s.a),pic('plate',s.a,true),big)} alt="${s.n} license plate" draggable="false">`;
 const card=s=>`<section class="card"><div class="art">${flag(s,false,true)}${plate(s,true)}</div>
-<h2>${s.n}<span class="abbr">${s.a}</span><span class="nick">${s.nick}</span></h2>
-<p class="facts">Capital <b>${s.cap}</b> · State since <b>${s.joined}</b><span>${s.land}</span></p></section>`;
+<div class="guide"><h2>${s.n}<span class="abbr">${s.a}</span></h2><p class="nick">${s.nick}</p></div>
+<dl class="vitals"><div><dt>Capital</dt><dd>${s.cap}</dd></div><div><dt>State since</dt><dd>${s.joined}</dd></div></dl>
+<p class="land">${s.land}</p></section>`;
 const row=(s,extra='',cls='',tag='button',off=false)=>`<${tag} class="row ${cls}" data-a="${s.a}"${off?' disabled':''}><span class="art">${flag(s)}${plate(s)}</span>
 <span class="info"><b>${s.n}</b><span class="abbr">${s.a}</span> ${s.nick}<br>Capital ${s.cap} · ${s.joined.slice(-4)}${extra}</span></${tag}>`;
 
@@ -120,6 +121,8 @@ ${dcMark(k,I.x-NE.sx*k,I.y-NE.sy*k,[900,277])}<rect class="frame" x="${I.x}" y="
   const open=()=>inset.getAttribute('display')!=='none';
   const showInset=on=>inset.setAttribute('display',on?'inline':'none');
   const inInset=p=>open()&&p.x>=I.x&&p.x<=I.x+I.W&&p.y>=I.y&&p.y<=I.y+I.H;
+  const inNE=({x,y})=>x>=NE_TOUCH.x&&x<=NE_TOUCH.x+NE_TOUCH.w&&y>=NE_TOUCH.y&&y<=NE_TOUCH.y+NE_TOUCH.h;
+  const closeAway=p=>{if(!inNE(p)&&!inInset(p))showInset(false)};     // otherwise it keeps covering the southeast
   function hitAt(p){
     let q=p;
     if(inInset(p))q=new DOMPoint(NE.sx+(p.x-I.x)/k,NE.sy+(p.y-I.y)/k);
@@ -149,8 +152,7 @@ ${dcMark(k,I.x-NE.sx*k,I.y-NE.sy*k,[900,277])}<rect class="frame" x="${I.x}" y="
     current=a;onPick(a);
   }
   function openNear(p){
-    const t=NE_TOUCH;
-    if(!open()&&p.x>=t.x&&p.x<=t.x+t.w&&p.y>=t.y&&p.y<=t.y+t.h)showInset(true);
+    if(!open()&&inNE(p))showInset(true);
   }
   function move(e){
     let p=toSvg(e.clientX,e.clientY);
@@ -164,12 +166,20 @@ ${dcMark(k,I.x-NE.sx*k,I.y-NE.sy*k,[900,277])}<rect class="frame" x="${I.x}" y="
     loupe.style.top=top+'px';loupe.style.left=Math.min(innerWidth-size-6,Math.max(6,left))+'px';
   }
   const end=()=>{down=false;loupe.hidden=true};
-  svg.addEventListener('pointerdown',e=>{if(locked||!e.isPrimary)return;e.preventDefault();down=true;svg.setPointerCapture(e.pointerId);loupe.hidden=DESKTOP;move(e)});
+  svg.addEventListener('pointerdown',e=>{
+    if(!e.isPrimary)return;
+    const p=toSvg(e.clientX,e.clientY);
+    closeAway(p);                              // before picking, so the state underneath can be hit
+    if(locked)return openNear(p);
+    e.preventDefault();down=true;svg.setPointerCapture(e.pointerId);loupe.hidden=DESKTOP;move(e);
+  });
   svg.addEventListener('pointermove',e=>{
     if(down&&e.isPrimary)move(e);
     else if(DESKTOP&&!locked)openNear(toSvg(e.clientX,e.clientY));    // hovering the northeast is enough
   });
-  svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
+  // A slide that ends away from the northeast closes it too (not during the slide: the way down to it must stay open).
+  svg.addEventListener('pointerup',e=>{if(down)closeAway(toSvg(e.clientX,e.clientY));end()});
+  svg.addEventListener('pointercancel',end);
   return {
     // Show states already used; they are tinted, labelled and cannot be picked again.
     // With flags on, a used state shows its flag and loses its capital dot and abbreviation.
@@ -200,7 +210,7 @@ ${dcMark(k,I.x-NE.sx*k,I.y-NE.sy*k,[900,277])}<rect class="frame" x="${I.x}" y="
         [...mainLabels.children,...insetLabels.children].forEach(t=>{if(t.textContent===target)t.remove()});
       }else have(target)||label(target);
       const [x,y]=BY[target].c;
-      if(x>=NE_TOUCH.x&&y<=NE_TOUCH.y+NE_TOUCH.h)showInset(true);
+      showInset(x>=NE_TOUCH.x&&y<=NE_TOUCH.y+NE_TOUCH.h);   // closed otherwise, so it never hides the answer
     },
     reset(){
       locked=false;current=null;showInset(false);
@@ -210,6 +220,9 @@ ${dcMark(k,I.x-NE.sx*k,I.y-NE.sy*k,[900,277])}<rect class="frame" x="${I.x}" y="
     }
   };
 }
+
+// Tapping outside the map also closes the close-up. The bottom button is left alone.
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#map,#viewer,.dock'))$('#inset')?.setAttribute('display','none')});
 
 /* ---------- screens ---------- */
 function screen(cls,html){loupe.hidden=true;$('#viewer')?.remove();document.documentElement.classList.toggle('at-home',cls==='home');app.innerHTML=`<div class="screen ${cls}">${html}</div>`;return app.firstChild}
@@ -372,7 +385,7 @@ function dcpage(){
 <div class="scroll dcs">
 <section class="dchero"><img class="dcflag" data-zoom="DC" data-kind="flag" src="dc/flag.svg" alt="Flag of the District of Columbia" draggable="false"><h2>District of Columbia</h2><p>Flag adopted in 1938. Its three stars and two bars come from the coat of arms of George Washington’s family.</p></section>
 <section class="dccard"><h3>Nicknames</h3><div class="nicks">${DC_NICKS.map(n=>`<b>${n}</b>`).join('')}</div></section>
-<section class="dccard"><h3>At a glance</h3><dl class="facts">
+<section class="dccard"><h3>At a glance</h3><dl class="dcfacts">
 <dt>Status</dt><dd>Federal district, not a state</dd>
 <dt>Motto</dt><dd><i>Justitia Omnibus</i>, “Justice for all”</dd>
 <dt>Population</dt><dd>${pop} (2025 estimate)</dd>
