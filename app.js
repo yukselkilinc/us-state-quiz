@@ -217,7 +217,10 @@ ${dcMark(k,I.x-NE.sx*k,I.y-NE.sy*k,[900,277])}<rect class="frame" x="${I.x}" y="
       svg.querySelectorAll('.st').forEach(e=>{e.classList.remove('sel','ok','bad','done-ok','done-bad');e.style.fill=''});
       svg.querySelectorAll('.cap-dot').forEach(e=>e.style.display='');
       mainLabels.innerHTML=insetLabels.innerHTML='';blocked=new Set();
-    }
+    },
+    lock(){locked=true},                                   // look only: no picking (touching the northeast still opens the close-up)
+    point(a){const [x,y]=BY[a].c,p=new DOMPoint(x,y).matrixTransform(svg.getScreenCTM());return [p.x,p.y]},   // where a state's label sits on screen
+    flash(a){paint(a,'ok');setTimeout(()=>paint(a,'ok',false),700)}
   };
 }
 
@@ -247,11 +250,13 @@ function home(){
   const standalone=navigator.standalone||matchMedia('(display-mode:standalone)').matches;
   const status1=g1?`Resume ${g1.i+1}/${g1.order.length}`:best[50]!=null?`Best ${best[50]}/50`:'Random state';
   const status2=n2&&n2<50?`${n2}/50 placed`:best.all!=null?`Best ${best.all}/50`:'From the list';
+  const status3=best.type?`Best ${best.type.n}/50 · ${clock(best.type.t)}`:'Against the clock';
   const stamp=m=>{const g=store.get('q.'+m);return `<button class="stamp" data-q="${m}">${ICON[m]}<b>${QUIZ[m].title}</b><em>${g?`${g.i+1}/50`:best[m]!=null?`Best ${best[m]}`:'Play'}</em></button>`};
   screen('home',`<div class="menu">
 <section class="sign" aria-label="Map games"><h2><i>50</i>Map Road Trip</h2><div>
 <button class="exit" id="m1"><b>Find it</b><em>${status1}</em></button>
-<button class="exit" id="m2"><b>Pick &amp; place</b><em>${status2}</em></button></div></section>
+<button class="exit" id="m2"><b>Pick &amp; place</b><em>${status2}</em></button>
+<button class="exit wide" id="m3"><b>Type it</b><em>${status3}</em></button></div></section>
 <section class="postcard" aria-label="Guess the state"><div><h2>Greetings from…</h2><p>Guess the state from one clue</p>
 <div class="stamps">${Object.keys(QUIZ).map(stamp).join('')}</div></div></section>
 <div class="foot"><button class="cline dcb" id="mdc" aria-label="Washington, D.C."><svg viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="dcd"><path d="M20 2 38 20 20 38 2 20Z"/></clipPath></defs><path d="M20 2 38 20 20 38 2 20Z" fill="#fff"/><g clip-path="url(#dcd)" fill="#c8323c"><rect y="21" width="40" height="5"/><rect y="29" width="40" height="5"/>${[12.5,20,27.5].map(x=>`<polygon points="${star(x,15,3.6)}"/>`).join('')}</g><path d="M20 2 38 20 20 38 2 20Z" fill="none" stroke="#26322b" stroke-width="2.6" stroke-linejoin="round"/></svg><span>D.C.</span></button>
@@ -260,6 +265,7 @@ function home(){
   progress();fitScene();dragMenu($('.menu'));
   $('#m1').onclick=()=>{const g=savedRound();g?find(g):start1(shuffle(STATES.map(s=>s.a)))};
   $('#m2').onclick=()=>list();
+  $('#m3').onclick=()=>typing();
   $('#mc').onclick=()=>places();
   $('#mdc').onclick=()=>dcpage();
   app.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>quiz(b.dataset.q));
@@ -619,6 +625,90 @@ ${card(target)}<div class="tracks"><button class="track" id="flagsw" role="switc
       $('#h').onclick=home;confetti(200);
     };
   };
+}
+
+/* mode 3: type all 50 state names against the clock */
+const NAME_KEY=t=>t.toLowerCase().replace(/[^a-z]/g,'');                 // "New York", "new  york" and "newyork" are the same
+const BY_NAME=Object.fromEntries(STATES.map(s=>[NAME_KEY(s.n),s]));
+const clock=ms=>{const t=Math.floor(ms/100),m=Math.floor(t/600);return `${m}:${((t%600)/10).toFixed(1).padStart(4,'0')}`};
+const beats=(a,b)=>!b||a.n>b.n||(a.n===b.n&&a.t<b.t);                    // more states first, then the faster time
+const clearFlies=()=>document.querySelectorAll('.fly').forEach(f=>f.remove());
+function typing(){
+  const found={},landed={};                      // typed so far / already shown on the map
+  let count=0,started=false,run=false,since=0,acc=0,last=0,over=false;
+  const now=()=>acc+(run?performance.now()-since:0);
+  const resume=()=>{if(!run){run=true;since=performance.now()}};
+  const pause=()=>{acc=now();run=false};
+  const el=screen('tg',`<header><button class="pill" id="back">‹ Home</button><span class="pill clock" id="clock">0:00.0</span><span class="pill" id="score">0 / 50</span></header>
+<div class="bar"><i></i></div>
+<div class="typebox"><input id="ty" type="text" enterkeyhint="done" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type to start the clock" aria-label="Type a state name"><button class="pill" id="quit">Give up</button></div>
+<div class="mapwrap"></div>`);
+  const inp=$('#ty',el),clockEl=$('#clock',el);
+  const map=createMap($('.mapwrap',el),()=>{});map.lock();
+  const tick=setInterval(()=>{if(!el.isConnected)return clearInterval(tick);if(run)clockEl.textContent=clock(now())},100);
+  document.addEventListener('visibilitychange',function vis(){     // the clock waits while the app is in the background
+    if(!el.isConnected||over)return document.removeEventListener('visibilitychange',vis);
+    if(started)document.hidden?pause():resume();
+  });
+
+  // The typed name lifts off from the textbox and flies to its state.
+  function fly(s,landing){
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches)return landing();
+    const cs=getComputedStyle(inp),r=inp.getBoundingClientRect();
+    const sx=r.left+parseFloat(cs.paddingLeft)+parseFloat(cs.borderLeftWidth),sy=r.top+r.height/2;
+    const [tx,ty]=map.point(s.a);
+    const f=document.createElement('span');f.className='fly';f.textContent=s.n;
+    Object.assign(f.style,{fontSize:cs.fontSize,fontWeight:cs.fontWeight,fontFamily:cs.fontFamily,letterSpacing:cs.letterSpacing});
+    document.body.append(f);
+    const at=(x,y,k)=>`translate(${x}px,${y}px) translate(-50%,-50%) scale(${k})`,from=at(sx+f.offsetWidth/2,sy,1);
+    f.style.transform=from;                      // already in place on its first frame
+    f.animate([{transform:from,opacity:1},{opacity:1,offset:.7},{transform:at(tx,ty,.45),opacity:0}],{duration:560,easing:'cubic-bezier(.45,0,.25,1)',fill:'forwards'})
+      .onfinish=()=>{f.remove();landing()};
+  }
+  function check(){
+    if(over)return;
+    const v=inp.value;
+    if(!v)return;
+    if(!started){started=true;resume()}
+    const s=BY_NAME[NAME_KEY(v)];
+    if(!s)return;
+    inp.value='';                                // emptied inside the input event, before the browser draws: the last letter is never seen
+    if(found[s.a]){                              // typed twice: nudge the box and pulse the state
+      inp.classList.remove('shake');void inp.offsetWidth;inp.classList.add('shake');
+      if(landed[s.a])map.flash(s.a);
+      return;
+    }
+    found[s.a]=true;count++;last=now();
+    $('#score',el).textContent=`${count} / 50`;$('.bar i',el).style.width=count*2+'%';
+    if(count===50){over=true;pause();clearInterval(tick);clockEl.textContent=clock(last);inp.disabled=true;inp.blur()}
+    fly(s,()=>{
+      if(!el.isConnected)return;
+      landed[s.a]=true;map.setDone(landed);map.flash(s.a);
+      if(count===50&&Object.keys(landed).length===50)setTimeout(()=>el.isConnected&&finish(),800);
+    });
+  }
+  function finish(){
+    const total=over&&count===50?last:now();
+    over=true;pause();clearInterval(tick);clearFlies();
+    const n=count,t=n?last:0,best=store.get('best',{}),record=n>0&&beats({n,t},best.type);
+    if(record){best.type={n,t};store.set('best',best)}
+    const missed=STATES.filter(s=>!found[s.a]).sort((a,b)=>a.n.localeCompare(b.n));
+    screen('list',`<header><button class="pill" id="back">‹ Home</button></header><div class="score">${n}/50</div>
+<p class="center">${n===50?`All 50 in <b>${clock(t)}</b> 🏆`:n?`Last one found at <b>${clock(t)}</b> · stopped at ${clock(total)}`:'No states found this time.'}</p>
+<p class="center sub">${record?'New best! 🎉':best.type?`Best: ${best.type.n}/50 · ${clock(best.type.t)}`:''}</p>
+<div class="scroll">${missed.length?'<p class="sub">Missed</p>'+missed.map(s=>row(s,'','no','div')).join(''):''}</div>
+${missed.length?'<button class="big alt" id="prac">Find the missed ones on the map</button>':''}<button class="big" id="again">Play again</button>`);
+    $('#back').onclick=home;
+    $('#again').onclick=typing;
+    if(missed.length)$('#prac').onclick=()=>start1(shuffle(missed.map(s=>s.a)),true);
+    if(n>=40)confetti(n===50?200:150);
+  }
+  inp.addEventListener('input',check);
+  inp.addEventListener('compositionend',check);   // phone keyboards that compose words
+  $('.mapwrap',el).addEventListener('click',()=>{if(!over)inp.focus()});
+  $('#back').onclick=()=>{if(!started||over||!count||confirm('Leave this round? Your progress will be lost.')){clearInterval(tick);clearFlies();home()}};
+  $('#quit').onclick=()=>{if(!started)return home();if(over||confirm('Stop here and see what you missed?'))finish()};
+  inp.focus();
 }
 
 home();

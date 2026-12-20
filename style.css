@@ -280,3 +280,27 @@ button.crow{display:flex;width:100%;text-align:left;font:inherit;color:inherit;b
 .more{width:100%;padding:13px;margin:4px 0 8px;border-radius:12px;background:var(--card);font-weight:800;font-size:15px;box-shadow:0 1px 3px #0002}
 @media (hover:hover) and (pointer:fine) and (min-width:900px){.srch input{font-size:19px}}
 .srch input:focus{outline:none;box-shadow:0 0 0 3px #2563eb66,0 1px 3px #0002}
+
+/* ---------- Type it ---------- */
+.exit.wide{grid-column:1/-1;flex-direction:row;gap:10px;min-height:54px}
+.tg .clock{min-width:96px;text-align:center;font-variant-numeric:tabular-nums}
+.typebox{flex:none;display:flex;gap:8px}
+.typebox input{flex:1;min-width:0;appearance:none;-webkit-appearance:none;border:0;border-radius:14px;padding:12px 16px;font-family:inherit;font-weight:800;font-size:20px;text-transform:capitalize;color:var(--ink);background:var(--card);box-shadow:0 1px 3px #0002;-webkit-user-select:auto;user-select:auto}
+.typebox input::placeholder{text-transform:none;font-weight:600;font-size:14px;color:#7b8b82}
+.typebox input:focus{outline:none;box-shadow:0 0 0 3px #2563eb66,0 1px 3px #0002}
+.typebox input.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+/* the typed name, in flight from the textbox to its state */
+.fly{position:fixed;left:0;top:0;z-index:7;pointer-events:none;white-space:nowrap;color:var(--ink);text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 6px #fff;will-change:transform,opacity}
+@media (orientation:landscape) and (max-height:520px){
+ .tg{display:grid;grid-template-columns:310px 1fr;grid-template-rows:auto auto 1fr}
+ .tg>header,.tg>.typebox{grid-column:1}
+ .tg>.bar{display:none}
+ .tg>.mapwrap{grid-column:2;grid-row:1/4}
+}
+@media (hover:hover) and (pointer:fine) and (min-width:900px) and (min-height:521px){
+ .screen.tg{max-width:1500px}
+ .tg .typebox{width:min(720px,100%);align-self:center}
+ .typebox input{font-size:26px;padding:14px 20px}.typebox input::placeholder{font-size:17px}
+ .tg .clock{min-width:130px}
+}
