@@ -10,20 +10,24 @@ const pic=(kind,a,full)=>`${kind==='flag'?'flags':'plates'}/${full?'full/':''}${
 // Flags with the state's name (or initials) on them have a blacked-out copy for the Flag quiz (tools/redact_flags.py).
 const NAMED_FLAGS='AR CA FL IA ID IL IN KS KY ME MT NC ND NE NH NV OK OR SD VA VT WA WI WV WY'.split(' ');
 const flagSrc=(a,secret,full)=>secret&&NAMED_FLAGS.includes(a)?`flags/quiz/${full?'full/':''}${a}.webp`:pic('flag',a,full);
-const PICS={ready:0,total:STATES.length*2+NAMED_FLAGS.length,keep:[]};
+// Capitals with an official, current city flag (tools/build_city_flags.py). Raleigh's has two sides: NC and NC2.
+const CITY_FLAGS='AL AZ AR CA CO CT GA ID IL IN IA KS KY LA ME MD MA MI MN MS MO NE NV NH NJ NM NY NC ND OH OR PA RI SC TN TX UT VT VA WI'.split(' ');
+const cityPics=a=>a==='NC'?['NC','NC2']:[a];
+const cityFlags=s=>CITY_FLAGS.includes(s.a)?`<div class="cityflags">${cityPics(s.a).map(c=>`<img class="cityflag" ${DESKTOP?`src="flags/city/full/${c}.webp" onerror="this.onerror=null;this.src='flags/city/${c}.webp'"`:`src="flags/city/${c}.webp"`} alt="Flag of ${s.cap}" draggable="false">`).join('')}</div>`:'';
+const PICS={ready:0,total:STATES.length*2+NAMED_FLAGS.length+CITY_FLAGS.length+1,keep:[]};
 function load(url){
   return new Promise(done=>{const i=new Image();i.onload=i.onerror=()=>done(i);i.src=url});
 }
 async function warm(){
   const run=async(urls,each)=>{let n=0;await Promise.all(Array.from({length:8},async()=>{while(n<urls.length)await each(urls[n++])}))};
-  const list=full=>[...STATES.flatMap(s=>[pic('flag',s.a,full),pic('plate',s.a,full)]),...NAMED_FLAGS.map(a=>flagSrc(a,true,full))];
+  const list=full=>[...STATES.flatMap(s=>[pic('flag',s.a,full),pic('plate',s.a,full)]),...NAMED_FLAGS.map(a=>flagSrc(a,true,full)),...CITY_FLAGS.flatMap(cityPics).map(c=>`flags/city/${full?'full/':''}${c}.webp`)];
   // Small pictures first, kept in memory so they appear instantly.
   await run(list(false),async u=>{PICS.keep.push(await load(u));PICS.ready++;progress()});
   // Then quietly store the large ones for offline use.
   if(!('caches' in window))return;
   try{
     await navigator.serviceWorker?.ready;
-    const c=await caches.open('state-quiz-img-2');
+    const c=await caches.open('state-quiz-img-3');
     await run(list(true),async u=>{if(!await c.match(u))await c.add(u).catch(()=>{})});
   }catch{}
 }
@@ -237,7 +241,7 @@ const savedRound=()=>{const g=store.get('g1');return g?.results?g:null};
 const QUIZ={
   nick:{title:'Nickname',ask:'Which state has this nickname?',clue:s=>`<p class="clue-text">${s.nick}</p>`},
   flag:{title:'Flag',ask:'Whose flag is this?',clue:s=>flag(s,true,'always')},
-  cap:{title:'Capital',ask:'Which state has this capital?',clue:s=>`<p class="clue-text">${s.cap}</p>`}
+  cap:{title:'Capital',ask:'Which state has this capital?',clue:s=>`<p class="clue-text">${s.cap}</p>${cityFlags(s)}`}
 };
 const ICON={
   nick:'<svg viewBox="0 0 40 32"><path d="M4 3h32a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3H18l-9 7v-7H4a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Z" fill="#c8323c"/><path d="m20 6 2.3 5 5.5.6-4.1 3.7 1.2 5.4-4.9-2.8-4.9 2.8 1.2-5.4-4.1-3.7 5.5-.6Z" fill="#fff"/></svg>',

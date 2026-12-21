@@ -127,6 +127,9 @@ html.at-home{background:#101a3f}html.at-home body{background:#0c1d33}html.at-hom
 .ask{color:var(--mute);font-weight:700;font-size:14px;margin-bottom:10px}
 .clue-text{font-size:clamp(28px,8.5vw,40px);font-weight:900;line-height:1.12;color:var(--green);padding:14px 0}
 .card.clue .flag{display:block;width:100%;height:clamp(140px,28vh,240px);object-fit:contain}
+.cityflags{display:flex;justify-content:center;gap:12px;padding:2px 0 8px}
+.cityflag{display:block;width:auto;height:auto;max-width:100%;max-height:clamp(84px,15vh,140px);border-radius:3px;box-shadow:0 0 0 1px #0003,0 2px 6px #0002}
+.cityflags .cityflag:not(:only-child){max-width:calc(50% - 6px)}
 .choices{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .choice{background:var(--card);border:3px solid transparent;border-radius:14px;min-height:60px;padding:8px;font-weight:800;font-size:17px;box-shadow:0 2px 8px #0001}
 .choice.on{border-color:var(--pick);background:#fff6e3}
@@ -140,7 +143,7 @@ html.at-home{background:#101a3f}html.at-home body{background:#0c1d33}html.at-hom
  .big{padding:11px}.dock{height:56px}.track{padding:4px 12px;font-size:13px}
  .screen.home{padding:0 0 4px}.menu{gap:8px}.exit{min-height:66px}.sign h2{font-size:16px;padding:4px 8px 2px}
  .postcard h2{font-size:21px}.postcard p{display:none}.postcard>div{padding:2px 8px 8px}.stamp{padding:5px 2px}.stamp svg{height:26px}
- .choice{min-height:50px}.clue{padding:10px}.card.clue .flag{height:130px}.clue-text{padding:6px 0}
+ .choice{min-height:50px}.clue{padding:10px}.card.clue .flag{height:130px}.clue-text{padding:6px 0}.cityflags{padding:0 0 4px}.cityflag{max-height:70px}
 }
 @media (max-width:400px){.verdict{gap:6px}.verdict .flag{width:40px}.verdict .plate{width:58px}.verdict button{padding:11px 10px}}
 @media (orientation:landscape) and (max-height:520px){
@@ -195,6 +198,7 @@ html.at-home{background:#101a3f}html.at-home body{background:#0c1d33}html.at-hom
  .screen.play.quiz{max-width:960px}
  .ask{font-size:24px}.clue-text{font-size:clamp(48px,9vh,72px)}
  .card.clue .flag{height:min(420px,44vh)}
+ .cityflag{max-height:min(230px,22vh)}
  .choice{font-size:26px;min-height:84px}
  /* lists: two columns where they fit, everything larger */
  .screen.list{max-width:1500px}
