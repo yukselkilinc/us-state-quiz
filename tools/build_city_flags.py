@@ -24,6 +24,16 @@ SOURCES = {
     'KS': 'Flag_of_Topeka,_Kansas.svg.webp',
     'KY': 'Flag_of_Frankfort,_Kentucky.svg.webp',
     'LA': 'Flag_of_Baton_Rouge,_Louisiana.svg.webp',
+    'AK': 'Flag_of_Juneau__Alaska.svg.webp',
+    'DE': 'Flag_of_Dover__Delaware.gif',
+    'FL': 'Flag_of_Tallahassee__Florida.svg.webp',
+    'HI': 'Flag_of_Honolulu__Hawaii.svg.webp',
+    'MT': 'Flag_of_Helena__Montana.gif',
+    'OK': 'Flag_of_Oklahoma_City__Oklahoma.png',
+    'SD': 'Flag_of_Pierre__South_Dakota.png',
+    'WA': 'Flag_of_Olympia__Washington.jpeg',
+    'WV': 'Flag_of_Charleston__West_Virginia.svg.webp',
+    'WY': 'Flag_of_Cheyenne__Wyoming.svg.webp',
     'ME': 'AugustaMeflag.png',
     'MD': 'Flag_of_Annapolis,_Maryland.svg.webp',
     'MA': 'Flag_of_Boston.svg.webp',
@@ -65,6 +75,10 @@ def ring(cx, cy, inner, outer, start=0, end=360):   # degrees clockwise from 3 o
     return ('poly', [at(outer, a) for a in steps] + [at(inner, a) for a in reversed(steps)])
 
 COVER = {
+    'AK': [box(495, 424, 748, 478)],                                 # ALASKA'S
+    'DE': [ring(473, 283, 87, 112, 50, 130), box(418, 346, 534, 367)],   # Delaware, CAPITAL OF THE FIRST STATE
+    'HI': [ring(600, 400, 220, 274, 36, 146)],                       # STATE OF HAWAII
+    'WY': [ring(600, 358, 127, 161, 208, 332), ring(600, 358, 127, 161, 58, 118)],   # THE EQUALITY STATE, WYOMING
     'AR': [ring(425, 372, 162, 208, 46, 134)],                       # ARKANSAS (with its two dots)
     'CT': [ring(597, 340, 187, 247, 40, 142)],                       # CONNECTICUT
     'GA': [ring(596, 353, 163, 213, 47, 72)],                        # the GA in ATLANTA GA

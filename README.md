@@ -9,7 +9,7 @@ A US state map quiz built as an installable, offline-capable web app for iPhone.
 - **Type it**: type all 50 state names against the clock. The name leaves the box the moment its last letter is typed and flies to its state on the map. The clock starts with your first letter. Best is the most states, then the fastest time (time of the last state found). Give up shows what you missed.
 - **Nickname / Flag / Capital**: guess the state from one clue (four choices, confirm). A correct answer reveals everything about the state, including where it is.
 
-In the Capital quiz, a capital that has an official, current city flag shows it under the city name (Raleigh shows both sides). Capitals without one show nothing. `tools/build_city_flags.py` makes those pictures (`flags/city`) from the source files, blacking out lettering that names the state, as below. Santa Fe's is the yellow one from its ordinance, Salt Lake City's is the 2020 sego flag, and Montgomery's is the one that took effect on Oct 1, 2026.
+In the Capital quiz, every capital shows its official, current city flag under the city name (Raleigh shows both sides). `tools/build_city_flags.py` makes those pictures (`flags/city`) from the source files, blacking out lettering that names the state, as below. Santa Fe's is the yellow one from its ordinance, Salt Lake City's is the 2020 sego flag, and Montgomery's is the one that took effect on Oct 1, 2026.
 
 In the Flag quiz, lettering that names the state is blacked out (`tools/redact_flags.py` makes those copies). Colorado's big C is left as is. The Nickname quiz never offers Oregon and Wisconsin together.
 

@@ -11,7 +11,7 @@ const pic=(kind,a,full)=>`${kind==='flag'?'flags':'plates'}/${full?'full/':''}${
 const NAMED_FLAGS='AR CA FL IA ID IL IN KS KY ME MT NC ND NE NH NV OK OR SD VA VT WA WI WV WY'.split(' ');
 const flagSrc=(a,secret,full)=>secret&&NAMED_FLAGS.includes(a)?`flags/quiz/${full?'full/':''}${a}.webp`:pic('flag',a,full);
 // Capitals with an official, current city flag (tools/build_city_flags.py). Raleigh's has two sides: NC and NC2.
-const CITY_FLAGS='AL AZ AR CA CO CT GA ID IL IN IA KS KY LA ME MD MA MI MN MS MO NE NV NH NJ NM NY NC ND OH OR PA RI SC TN TX UT VT VA WI'.split(' ');
+const CITY_FLAGS=STATES.map(s=>s.a);
 const cityPics=a=>a==='NC'?['NC','NC2']:[a];
 const cityFlags=s=>CITY_FLAGS.includes(s.a)?`<div class="cityflags">${cityPics(s.a).map(c=>`<img class="cityflag" ${DESKTOP?`src="flags/city/full/${c}.webp" onerror="this.onerror=null;this.src='flags/city/${c}.webp'"`:`src="flags/city/${c}.webp"`} alt="Flag of ${s.cap}" draggable="false">`).join('')}</div>`:'';
 const PICS={ready:0,total:STATES.length*2+NAMED_FLAGS.length+CITY_FLAGS.length+1,keep:[]};
@@ -27,7 +27,7 @@ async function warm(){
   if(!('caches' in window))return;
   try{
     await navigator.serviceWorker?.ready;
-    const c=await caches.open('state-quiz-img-3');
+    const c=await caches.open('state-quiz-img-4');
     await run(list(true),async u=>{if(!await c.match(u))await c.add(u).catch(()=>{})});
   }catch{}
 }
