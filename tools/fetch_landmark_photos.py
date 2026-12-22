@@ -115,6 +115,12 @@ def resolve(name, city, state):
                 return p
     return None
 
+def other_photo(images, name):
+    """For an article that opens with a logo or map: a photo on it whose file name has the landmark's words."""
+    skip = re.compile(r'logo|map|seal|sign|plan|poster|ticket|stamp|postcard|drawing|diagram|portrait', re.I)
+    fits = [t[5:] for t in images if re.search(r'\.jpe?g$', t, re.I) and words(name) <= words(t[5:]) and not skip.search(t)]
+    return sorted(fits)[0].replace(' ', '_') if fits else None
+
 def credits(files):
     """{file: (thumbnail url, author, licence, source page)} for the freely licensed ones."""
     info = by_title(['File:' + f for f in files], 40, prop='imageinfo', iiprop='url|extmetadata', iiurlwidth=500)
@@ -189,6 +195,18 @@ def main(searching):
             left.append((st, name, city, key))
         else:
             print('no match', key, flush=True)
+    # 1b. the article is there but has no usable lead picture
+    lost = {}
+    for st, name, city, key in need:
+        p = exact.get(overrides.get(key) or short_name(name))
+        if key not in matches and p and not p.get('missing') and (overrides.get(key) or names[st] in p.get('extract', '')):
+            lost[key] = (name, p['title'])
+    listed = by_title([t for _, t in lost.values()], 20, prop='images', imlimit='max', redirects=1)
+    for key, (name, title) in lost.items():
+        file = other_photo([i['title'] for i in listed.get(title, {}).get('images', [])], short_name(name))
+        if file:
+            matches[key] = [0, overrides.get(key) or title, file]
+            left = [t for t in left if t[3] != key]
     save_matches(matches)
     checkpoint()
     # 2. search for the rest, one at a time
