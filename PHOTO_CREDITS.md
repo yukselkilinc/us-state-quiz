@@ -162,7 +162,6 @@ From Wikimedia Commons, resized to 500 px wide and converted to WebP.
 - CA: Lombard Street: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Lombard_Street_2020.jpg), Christopher Michel
 - TN: Ryman Auditorium: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Ryman_Auditorium.jpg), Daniel Schwen
 - NM: Carlsbad Caverns National Park: [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Carlsbad_Interior_Formations.jpg), Eric Guinther, User:Marshman
-- HI: Dole Plantation: [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Dolejf2103.JPG), Ramon FVelasquez
 - CA: Redwood National and State Parks: [CC BY-SA 2.0](https://commons.wikimedia.org/wiki/File:Redwood_National_Park,_fog_in_the_forest.jpg), Michael Schweppe
 - AZ: Petrified Forest National Park: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Jasper_Forest_at_Petrified_Forest_NP_in_AZ_12.jpg), Jeffhollett
 - ID: Sun Valley Resort: [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Baldmountainid.jpg), Greg L. Wright - SnapJag
