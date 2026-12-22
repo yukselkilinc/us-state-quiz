@@ -5,7 +5,7 @@ Popularity = the article's Wikipedia page views over the last 60 days. An articl
 introduction names the state (or it is listed in tools/photo_overrides.json) and its title matches the landmark.
 Writes photos/<ST>/<slug>.webp, photos.js, PHOTO_CREDITS.md and tools/photo_report.json (what matched what).
 Run again at any time: pictures already downloaded are kept. Needs Pillow."""
-import html, io, json, os, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
+import html, io, json, os, re, subprocess, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
 from PIL import Image, ImageOps
 
 API = 'https://en.wikipedia.org/w/api.php'
@@ -107,6 +107,17 @@ def credit(file):
 def slug(t):
     return re.sub(r'[^a-z0-9]+', '-', plain(t)).strip('-')
 
+MATCHES = 'tools/photo_matches.json'    # which article each landmark matched, so a restart need not search again
+
+def checkpoint():
+    """In the GitHub Action, commit and push what there is so far."""
+    if os.environ.get('CHECKPOINT'):
+        subprocess.run(['bash', os.environ['CHECKPOINT']], check=False)
+
+def save_matches(matches):
+    with open(MATCHES, 'w', encoding='utf-8') as f:
+        json.dump(matches, f, ensure_ascii=False, indent=0, sort_keys=True)
+
 def write(done):
     order = sorted(done, key=lambda k: (-done[k]['views'], k))
     with open('photos.js', 'w', encoding='utf-8') as f:
@@ -128,10 +139,17 @@ def main():
     keys = {f'{st}|{name}' for st, name, _ in everything}
     done = {k: v for k, v in done.items() if k in keys and overrides.get(k, v['title']) == v['title']}
 
+    matches = json.load(open(MATCHES, encoding='utf-8')) if os.path.exists(MATCHES) else {}
+    matches = {k: v for k, v in matches.items() if k in keys and overrides.get(k, v[1]) == v[1]}
+
     print(f'Matching {len(everything) - len(done)} landmarks to articles', flush=True)
+    write(done)
     for st, name, city in everything:
         key = f'{st}|{name}'
         if key in done or overrides.get(key, '') is None:      # null in the overrides = no photo wanted
+            continue
+        if key in matches:
+            todo.append((matches[key][0], key, *matches[key][1:]))
             continue
         try:
             p = resolve(st, name, city, names[st], overrides.get(key))
@@ -143,6 +161,14 @@ def main():
             continue
         views = sum(v or 0 for v in p.get('pageviews', {}).values())
         todo.append((views, key, p['title'], p['pageimage']))
+        matches[key] = [views, p['title'], p['pageimage']]
+        if len(matches) % 100 == 0:
+            save_matches(matches)
+            checkpoint()
+            print(f'matched {len(matches)}', flush=True)
+
+    save_matches(matches)
+    checkpoint()
 
     todo.sort(key=lambda t: (-t[0], t[1]))
     print(f'Downloading {len(todo)} photos, most popular first', flush=True)
@@ -163,8 +189,9 @@ def main():
             print('ERROR', key, e, flush=True)
             continue
         done[key] = dict(file=path, title=title, views=views, author=author, licence=licence, source=source)
-        if n % 50 == 0:
+        if n % 100 == 0:
             write(done)
+            checkpoint()
             print(f'{n}/{len(todo)}', flush=True)
     write(done)
     print(f'{len(done)} of {len(everything)} landmarks have a photo')
