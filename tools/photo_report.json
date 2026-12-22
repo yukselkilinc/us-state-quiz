@@ -4639,6 +4639,14 @@
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Big_waves_on_Devils_Island_shoreline_(e99f5cd1-548c-439d-962d-0c03204c2bf8).jpg"
  },
+ "WA|Chihuly Garden and Glass": {
+  "file": "photos/WA/chihuly-garden-and-glass.webp",
+  "title": "Chihuly Garden and Glass",
+  "views": 1489,
+  "author": "Jllm06",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Chihuly_Garden_and_Glass_2014_09.JPG"
+ },
  "DE|Fort Delaware": {
   "file": "photos/DE/fort-delaware.webp",
   "title": "Fort Delaware",
@@ -4662,6 +4670,14 @@
   "author": "MatthewUND",
   "licence": "CC BY-SA 3.0",
   "source": "https://commons.wikimedia.org/wiki/File:CusterHouse.jpg"
+ },
+ "ME|Nubble Lighthouse": {
+  "file": "photos/ME/nubble-lighthouse.webp",
+  "title": "Cape Neddick Light",
+  "views": 1460,
+  "author": "Hidden Fox Photography",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cape_Neddick_Light_-_Nubble_Light.jpg"
  },
  "TX|Galveston Pleasure Pier": {
   "file": "photos/TX/galveston-pleasure-pier.webp",
@@ -4719,6 +4735,14 @@
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Rglenn05.jpg"
  },
+ "VT|Calvin Coolidge Homestead": {
+  "file": "photos/VT/calvin-coolidge-homestead.webp",
+  "title": "Calvin Coolidge Homestead District",
+  "views": 1397,
+  "author": "Unknown author",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Coolhouse.jpg"
+ },
  "NH|Castle in the Clouds": {
   "file": "photos/NH/castle-in-the-clouds.webp",
   "title": "Castle in the Clouds",
@@ -4759,6 +4783,14 @@
   "licence": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Centro_hist%C3%B3rico_de_Skagway,_Alaska,_Estados_Unidos,_2017-08-18,_DD_29.jpg"
  },
+ "IA|Bridges of Madison County": {
+  "file": "photos/IA/bridges-of-madison-county.webp",
+  "title": "Roseman Covered Bridge",
+  "views": 1359,
+  "author": "Lance larsen ( talk )",
+  "licence": "CC BY-SA 2.5",
+  "source": "https://commons.wikimedia.org/wiki/File:Roseman_Bridge.jpg"
+ },
  "IA|Fenelon Place Elevator": {
   "file": "photos/IA/fenelon-place-elevator.webp",
   "title": "Fenelon Place Elevator",
@@ -4783,6 +4815,14 @@
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Kasha-Katuwe_Tent_Rocks_National_Monument_2.jpg"
  },
+ "PA|Betsy Ross House": {
+  "file": "photos/PA/betsy-ross-house.webp",
+  "title": "Betsy Ross House",
+  "views": 1299,
+  "author": "ajay_suresh",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Betsy_Ross_House_(53572939795).jpg"
+ },
  "OR|Painted Hills": {
   "file": "photos/OR/painted-hills.webp",
   "title": "Painted Hills",
@@ -4798,6 +4838,14 @@
   "author": "Tamanoeconomico",
   "licence": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Minidoka_National_Historic_Site_(Entrance).jpg"
+ },
+ "GA|Forsyth Park Fountain": {
+  "file": "photos/GA/forsyth-park-fountain.webp",
+  "title": "Forsyth Park",
+  "views": 1274,
+  "author": "Seasider53",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Forsyth_fountain_2019.jpeg"
  },
  "NC|Fort Raleigh National Historic Site": {
   "file": "photos/NC/fort-raleigh-national-historic-site.webp",
@@ -4991,6 +5039,30 @@
   "licence": "CC BY 2.0",
   "source": "https://commons.wikimedia.org/wiki/File:Mississippi_River_at_Itasca.jpg"
  },
+ "HI|ʻAkaka Falls": {
+  "file": "photos/HI/akaka-falls.webp",
+  "title": "ʻAkaka Falls State Park",
+  "views": 1118,
+  "author": "Dllu",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Akaka_falls_dllu.jpg"
+ },
+ "NH|Franconia Notch and Flume Gorge": {
+  "file": "photos/NH/franconia-notch-and-flume-gorge.webp",
+  "title": "Franconia Notch",
+  "views": 1113,
+  "author": "BIYM at en.wikipedia",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Franconia_Notch.jpg"
+ },
+ "VA|Historic Jamestowne": {
+  "file": "photos/VA/historic-jamestowne.webp",
+  "title": "Historic Jamestowne",
+  "views": 1113,
+  "author": "NPS Photo",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:View_of_James_Town_Island,_Captain_John_Smith_Statue.jpg"
+ },
  "AL|Dexter Avenue King Memorial Baptist Church": {
   "file": "photos/AL/dexter-avenue-king-memorial-baptist-church.webp",
   "title": "Dexter Avenue Baptist Church",
@@ -5023,6 +5095,14 @@
   "licence": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Shelburne_Museum_Round_Barn_2019.jpg"
  },
+ "ME|Penobscot Narrows Observatory": {
+  "file": "photos/ME/penobscot-narrows-observatory.webp",
+  "title": "Penobscot Narrows Bridge and Observatory",
+  "views": 1067,
+  "author": "Quintin Soloviev",
+  "licence": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Penobscot_Narrows_Bridge_(2006).jpg"
+ },
  "TX|Padre Island National Seashore": {
   "file": "photos/TX/padre-island-national-seashore.webp",
   "title": "Padre Island National Seashore",
@@ -5030,6 +5110,14 @@
   "author": "William L. Farr",
   "licence": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Padre_Island_National_Seashore,_beach,_Kleberg_Co,_TX;_1_Nov_2022.jpg"
+ },
+ "MO|Old Courthouse": {
+  "file": "photos/MO/old-courthouse.webp",
+  "title": "Old Courthouse (St. Louis)",
+  "views": 1055,
+  "author": "Ajay Suresh from New York, NY, USA",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Downtown-STL-10_(33198159648).jpg"
  },
  "KY|Kentucky Horse Park": {
   "file": "photos/KY/kentucky-horse-park.webp",
@@ -5055,6 +5143,14 @@
   "licence": "CC0",
   "source": "https://commons.wikimedia.org/wiki/File:Bob_Kerrey_Pedestrian_Bridge_Best_view.jpg"
  },
+ "WI|Devil's Lake State Park": {
+  "file": "photos/WI/devil-s-lake-state-park.webp",
+  "title": "Devil's Lake State Park (Wisconsin)",
+  "views": 1009,
+  "author": "Joshua Mayer from Madison, WI, USA",
+  "licence": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:East_Bluff.jpg"
+ },
  "UT|Natural Bridges National Monument": {
   "file": "photos/UT/natural-bridges-national-monument.webp",
   "title": "Natural Bridges National Monument",
@@ -5062,6 +5158,14 @@
   "author": "Laban712 on en",
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Owachomo_laban.jpg"
+ },
+ "ME|Quoddy Head Lighthouse": {
+  "file": "photos/ME/quoddy-head-lighthouse.webp",
+  "title": "West Quoddy Head Light",
+  "views": 997,
+  "author": "Quintin Soloviev & Hayden Soloviev",
+  "licence": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:West_Quoddy_Head_Light_in_2026.jpg"
  },
  "NJ|High Point State Park": {
   "file": "photos/NJ/high-point-state-park.webp",
@@ -5078,6 +5182,14 @@
   "author": "Erik Anestad from USA",
   "licence": "CC BY 2.0",
   "source": "https://commons.wikimedia.org/wiki/File:Assateague_Island,_MD-04_(7001453353).jpg"
+ },
+ "OR|Thor's Well": {
+  "file": "photos/OR/thor-s-well.webp",
+  "title": "Cape Perpetua",
+  "views": 980,
+  "author": "U.S. Forest Service",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Cape_Perpetua_Whispering_Spruce_View_4.jpg"
  },
  "ND|Enchanted Highway": {
   "file": "photos/ND/enchanted-highway.webp",
@@ -5103,6 +5215,22 @@
   "licence": "CC BY-SA 3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Russell_Cave.JPG"
  },
+ "CO|16th Street (formerly the 16th Street Mall)": {
+  "file": "photos/CO/16th-street-formerly-the-16th-street-mall.webp",
+  "title": "16th Street (Denver)",
+  "views": 959,
+  "author": "The original uploader was MattWright at English Wikipedia .",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2006-04-23_-_16th_Street_Mall_from_D%26F_Tower.jpg"
+ },
+ "SC|Table Rock State Park": {
+  "file": "photos/SC/table-rock-state-park.webp",
+  "title": "Table Rock State Park (South Carolina)",
+  "views": 957,
+  "author": "Clemson3564",
+  "licence": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:TableRockMountain.jpg"
+ },
  "OH|National Underground Railroad Freedom Center": {
   "file": "photos/OH/national-underground-railroad-freedom-center.webp",
   "title": "National Underground Railroad Freedom Center",
@@ -5110,6 +5238,14 @@
   "author": "MamaGeek at English Wikipedia",
   "licence": "CC BY-SA 3.0",
   "source": "https://commons.wikimedia.org/wiki/File:NationalUndergroundRailroadFreedomCenter.jpg"
+ },
+ "NE|The Archway": {
+  "file": "photos/NE/the-archway.webp",
+  "title": "Great Platte River Road Archway Monument",
+  "views": 951,
+  "author": "Rochkind",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Archway_(Kearney_NE)_over_I-80.jpg"
  },
  "OR|Vista House": {
   "file": "photos/OR/vista-house.webp",
@@ -5151,6 +5287,14 @@
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Bellingrath2.jpg"
  },
+ "VA|Yorktown Battlefield": {
+  "file": "photos/VA/yorktown-battlefield.webp",
+  "title": "Colonial National Historical Park",
+  "views": 899,
+  "author": "No machine-readable author provided. Aude assumed (based on copyright claims).",
+  "licence": "CC BY-SA 2.5",
+  "source": "https://commons.wikimedia.org/wiki/File:Yorktown_monument1.jpg"
+ },
  "MA|Salem Witch Museum": {
   "file": "photos/MA/salem-witch-museum.webp",
   "title": "Salem Witch Museum",
@@ -5190,6 +5334,14 @@
   "author": "Unknown author",
   "licence": "CC-BY-SA-4.0",
   "source": "https://en.wikipedia.org/wiki/File:Keeperoftheplainsict.jpeg"
+ },
+ "MN|Mayo Clinic Plummer Building": {
+  "file": "photos/MN/mayo-clinic-plummer-building.webp",
+  "title": "Plummer Building",
+  "views": 817,
+  "author": "Jonathunder",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Plummer-building.jpg"
  },
  "CT|Dinosaur State Park": {
   "file": "photos/CT/dinosaur-state-park.webp",
@@ -5246,6 +5398,14 @@
   "author": "Barbmathers",
   "licence": "CC BY-SA 3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Train_Museum_2.JPG"
+ },
+ "WY|Flaming Gorge": {
+  "file": "photos/WY/flaming-gorge.webp",
+  "title": "Flaming Gorge National Recreation Area",
+  "views": 757,
+  "author": "DimiTalen",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Evening_view_of_Flaming_Gorge_from_Sheep_Creek_Overlook,_2009.jpg"
  },
  "WA|Fort Vancouver National Historic Site": {
   "file": "photos/WA/fort-vancouver-national-historic-site.webp",
@@ -5375,6 +5535,14 @@
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Delta_Blues_Museum_2.jpg"
  },
+ "DE|Dover Motor Speedway": {
+  "file": "photos/DE/dover-motor-speedway.webp",
+  "title": "Bally's Dover",
+  "views": 698,
+  "author": "The White House from Washington, DC",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:President_Trump%27s_First_100_Days-_13_(34252546461).jpg"
+ },
  "ND|World's Largest Buffalo": {
   "file": "photos/ND/world-s-largest-buffalo.webp",
   "title": "World's Largest Buffalo",
@@ -5398,6 +5566,14 @@
   "author": "Photolitherland ( talk ) Chris Litherland",
   "licence": "CC BY-SA 3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Fortsmithhist.jpg"
+ },
+ "ND|World's Largest Holstein Cow": {
+  "file": "photos/ND/world-s-largest-holstein-cow.webp",
+  "title": "Salem Sue",
+  "views": 681,
+  "author": "Richard N Horne",
+  "licence": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Salem_Sue,_a_giant_fiberglass_Holstein_cow_sculpture_located_in_New_Salem,_North_Dakota.jpg"
  },
  "DE|Bombay Hook National Wildlife Refuge": {
   "file": "photos/DE/bombay-hook-national-wildlife-refuge.webp",
@@ -5471,6 +5647,14 @@
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Bear_Paw_Battlefield.jpg"
  },
+ "TX|South Congress Avenue": {
+  "file": "photos/TX/south-congress-avenue.webp",
+  "title": "South Congress",
+  "views": 633,
+  "author": "Justin Jensen",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:SoCo.jpg"
+ },
  "VT|Church Street Marketplace": {
   "file": "photos/VT/church-street-marketplace.webp",
   "title": "Church Street Marketplace",
@@ -5518,6 +5702,14 @@
   "author": "TheWhitePelican",
   "licence": "CC BY 3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Will_Rogers_Museum.jpg"
+ },
+ "ND|Ronald Reagan Minuteman Missile Site": {
+  "file": "photos/ND/ronald-reagan-minuteman-missile-site.webp",
+  "title": "Ronald Reagan Minuteman Missile State Historic Site",
+  "views": 587,
+  "author": "Chad Kainz from Chicago, USA",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Oscar-Zero_Missile_Alert_Facility_Minuteman_ICBM_Launch_Control_20100410.jpg"
  },
  "KS|Fort Scott National Historic Site": {
   "file": "photos/KS/fort-scott-national-historic-site.webp",
@@ -5606,6 +5798,14 @@
   "author": "National Park Service",
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:George_Washington_Carver_National_Monument_-_Visitor_Center.jpg"
+ },
+ "IL|Art Institute of Chicago": {
+  "file": "photos/IL/art-institute-of-chicago.webp",
+  "title": "Illinois Institute of Art – Chicago",
+  "views": 537,
+  "author": "Jaysin Trevino from Evanston, IL, US",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:MDA_City_Apartments_76_(6541640163).jpg"
  },
  "NE|Toadstool Geologic Park": {
   "file": "photos/NE/toadstool-geologic-park.webp",
@@ -5743,6 +5943,14 @@
   "licence": "CC BY-SA 3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Woody_Guthrie_Center.jpg"
  },
+ "CT|Harriet Beecher Stowe Center": {
+  "file": "photos/CT/harriet-beecher-stowe-center.webp",
+  "title": "Harriet Beecher Stowe House (Hartford, Connecticut)",
+  "views": 438,
+  "author": "ajay_suresh",
+  "licence": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Stowe_Center_for_Literary_Activism_(55618577734).jpg"
+ },
  "DE|First State National Historical Park (New Castle Court House)": {
   "file": "photos/DE/first-state-national-historical-park-new-castle-court-house.webp",
   "title": "First State National Historical Park",
@@ -5750,6 +5958,14 @@
   "author": "Ataraxy22",
   "licence": "CC BY-SA 3.0",
   "source": "https://commons.wikimedia.org/wiki/File:New_Castle_Court_House_Museum.jpg"
+ },
+ "IA|National Mississippi River Museum": {
+  "file": "photos/IA/national-mississippi-river-museum.webp",
+  "title": "National Mississippi River Museum & Aquarium",
+  "views": 424,
+  "author": "Dirk Hansen",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:National_Mississippi_River_Museum.jpg"
  },
  "KS|Little Jerusalem Badlands State Park": {
   "file": "photos/KS/little-jerusalem-badlands-state-park.webp",
@@ -5887,6 +6103,14 @@
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Kent_Falls_State_Park_(15615230254).jpg"
  },
+ "OK|Great Salt Plains": {
+  "file": "photos/OK/great-salt-plains.webp",
+  "title": "Great Salt Plains State Park",
+  "views": 348,
+  "author": "Ra'ike (see also: de:Benutzer:Ra'ike )",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Gips_Sanduhr_-_Great_Salt_Plains,_Oklahoma,_USA.JPG"
+ },
  "AZ|Tombstone Historic District": {
   "file": "photos/AZ/tombstone-historic-district.webp",
   "title": "Tombstone Historic District",
@@ -5911,6 +6135,14 @@
   "licence": "CC BY-SA 3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Nathan_Hale_Homestead.JPG"
  },
+ "CT|Old State House": {
+  "file": "photos/CT/old-state-house.webp",
+  "title": "Old State House (Connecticut)",
+  "views": 318,
+  "author": "Kenneth C. Zirkel",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Old_State_House,_Hartford,_Connecticut_2011.jpg"
+ },
  "MS|Tishomingo State Park": {
   "file": "photos/MS/tishomingo-state-park.webp",
   "title": "Tishomingo State Park",
@@ -5926,6 +6158,14 @@
   "author": "Kenneth C. Zirkel",
   "licence": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Roger_Williams_National_Memorial_entrance_sign,_Providence_Rhode_Island.jpg"
+ },
+ "CT|The Glass House": {
+  "file": "photos/CT/the-glass-house.webp",
+  "title": "Urban Glass House",
+  "views": 295,
+  "author": "Ajay Suresh",
+  "licence": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Urban_Glass_House_(55381213065).jpg"
  },
  "NE|Niobrara National Scenic River": {
   "file": "photos/NE/niobrara-national-scenic-river.webp",
@@ -5999,6 +6239,14 @@
   "licence": "CC BY 3.0",
   "source": "https://commons.wikimedia.org/wiki/File:2009-0521-ND-Minot-ScanHerPark-StaveChurch.jpg"
  },
+ "IL|Field Museum": {
+  "file": "photos/IL/field-museum.webp",
+  "title": "Illinois Field",
+  "views": 228,
+  "author": "Bordwall",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Illinois_Field_Champaign_IL.jpg"
+ },
  "DE|Old State House": {
   "file": "photos/DE/old-state-house.webp",
   "title": "Old State House (Dover, Delaware)",
@@ -6031,6 +6279,14 @@
   "licence": "CC BY 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:ND-heritage-center.jpg"
  },
+ "CA|Manzanar National Historic Site": {
+  "file": "photos/CA/manzanar-national-historic-site.webp",
+  "title": "List of inmates of Manzanar",
+  "views": 159,
+  "author": "The original uploader was Gmatsuda at English Wikipedia .",
+  "licence": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:SueEmbrey.jpg"
+ },
  "WV|Beckley Exhibition Coal Mine": {
   "file": "photos/WV/beckley-exhibition-coal-mine.webp",
   "title": "Phillips-Sprague Mine",
@@ -6046,5 +6302,21 @@
   "author": "Unknown author Unknown author",
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Totem_Bight_Community_House,_Mud_Bight_Village,_North_Tongass_Highway,_Ketchikan_vicinity_(Ketchikan_Gateway_Borough,_Alaska).jpg"
+ },
+ "HI|Byodo-In Temple": {
+  "file": "photos/HI/byodo-in-temple.webp",
+  "title": "Hsu Yun Temple",
+  "views": 83,
+  "author": "Cliff from Arlington, Virginia, USA",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Hsu_Yun_Temple_(2854539040).jpg"
+ },
+ "IL|Buckingham Fountain": {
+  "file": "photos/IL/buckingham-fountain.webp",
+  "title": "Harris Bank Fountain",
+  "views": 26,
+  "author": "Another Believer",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Chicago,_Illinois_(2026)_-_536.jpg"
  }
 }

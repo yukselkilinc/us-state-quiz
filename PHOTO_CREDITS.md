@@ -582,9 +582,11 @@ From Wikimedia Commons, resized to 500 px wide and converted to WebP.
 - VA: Manassas National Battlefield Park: [CC BY 3.0](https://commons.wikimedia.org/wiki/File:Fence_at_Manassas_Battlefield,_VA_IMG_4330.JPG), Billy Hathorn
 - OK: Wichita Mountains Wildlife Refuge: [Public domain](https://commons.wikimedia.org/wiki/File:Coreopsis,_Wichita_Mountains_Wildlife_Refuge.jpg), U.S. Fish and Wildlife Service Headquarters
 - WI: Apostle Islands National Lakeshore: [Public domain](https://commons.wikimedia.org/wiki/File:Big_waves_on_Devils_Island_shoreline_(e99f5cd1-548c-439d-962d-0c03204c2bf8).jpg), NPS Photo
+- WA: Chihuly Garden and Glass: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Chihuly_Garden_and_Glass_2014_09.JPG), Jllm06
 - DE: Fort Delaware: [PD](https://en.wikipedia.org/wiki/File:Fort_Delaware.jpg), D. Auld
 - WY: Wyoming State Capitol: [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:DSCN5263_cheyennewyomingcapitolfront_e.jpg), Matthew Trump
 - ND: Fort Abraham Lincoln State Park: [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:CusterHouse.jpg), MatthewUND
+- ME: Nubble Lighthouse: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Cape_Neddick_Light_-_Nubble_Light.jpg), Hidden Fox Photography
 - TX: Galveston Pleasure Pier: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Pleasure_Pier_in_Galveston,_Texas_(cropped).jpg), Matthew T Rader
 - NC: Chimney Rock State Park: [Public domain](https://commons.wikimedia.org/wiki/File:Chimney_Rock_State_Park-20080811.jpeg), Jmturner
 - OH: James A. Garfield National Historic Site: [CC BY-SA 2.0](https://commons.wikimedia.org/wiki/File:House_front_-_James_A_Garfield_National_Historic_Site_(29552083810).jpg), Tim Evanson from Cleveland Heights, Ohio, USA
@@ -592,16 +594,20 @@ From Wikimedia Commons, resized to 500 px wide and converted to WebP.
 - OH: Perry's Victory and International Peace Memorial: [Public domain](https://commons.wikimedia.org/wiki/File:Memorial_and_Park_Grounds_(64dd534f-155d-4519-3eb9-a9e422020e08).jpg), NPS Photo
 - SC: Middleton Place: [CC BY 3.0](https://commons.wikimedia.org/wiki/File:Middleton-place-sc1.jpg), Brian Stansberry
 - PA: Ricketts Glen State Park: [Public domain](https://commons.wikimedia.org/wiki/File:Rglenn05.jpg), en:User:Msitler
+- VT: Calvin Coolidge Homestead: [Public domain](https://commons.wikimedia.org/wiki/File:Coolhouse.jpg), Unknown author
 - NH: Castle in the Clouds: [CC BY 4.0](https://commons.wikimedia.org/wiki/File:Castle_in_the_Clouds.jpg), Fletcher
 - KY: National Corvette Museum: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:National_Corvette_Museum_from_Above.jpg), RyanEichlerNCM
 - VT: Bennington Battle Monument: [CC BY 4.0](https://commons.wikimedia.org/wiki/File:Bennington_Battle_Monument_in_2026.jpg), Quintin Soloviev
 - MN: SPAM Museum: [CC BY 4.0](https://commons.wikimedia.org/wiki/File:Spam_Museum.jpg), Paul2520
 - AK: Klondike Gold Rush National Historical Park: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Centro_hist%C3%B3rico_de_Skagway,_Alaska,_Estados_Unidos,_2017-08-18,_DD_29.jpg), Diego Delso
+- IA: Bridges of Madison County: [CC BY-SA 2.5](https://commons.wikimedia.org/wiki/File:Roseman_Bridge.jpg), Lance larsen ( talk )
 - IA: Fenelon Place Elevator: [CC BY 2.0](https://commons.wikimedia.org/wiki/File:Dubuque_IA_-_4th_Street_Elevator.jpg), Dirk
 - FL: John Pennekamp Coral Reef State Park: [CC BY-SA 2.0](https://commons.wikimedia.org/wiki/File:Fish_and_corals_in_John_Pennekamp_Marine_Park_(2351507031).jpg), Matt Kieffer from London, United Kingdom
 - NM: Tent Rocks National Monument: [Public domain](https://commons.wikimedia.org/wiki/File:Kasha-Katuwe_Tent_Rocks_National_Monument_2.jpg), VitaleBaby at English Wikipedia
+- PA: Betsy Ross House: [CC BY 2.0](https://commons.wikimedia.org/wiki/File:Betsy_Ross_House_(53572939795).jpg), ajay_suresh
 - OR: Painted Hills: [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Painted_Hills_2009.08.13.11.08.52.jpg), MrX
 - ID: Minidoka National Historic Site: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Minidoka_National_Historic_Site_(Entrance).jpg), Tamanoeconomico
+- GA: Forsyth Park Fountain: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Forsyth_fountain_2019.jpeg), Seasider53
 - NC: Fort Raleigh National Historic Site: [Public domain](https://commons.wikimedia.org/wiki/File:Fort-Raleigh-fort.jpg), Historic American Buildings Survey
 - OR: Astoria Column: [CC BY 4.0](https://commons.wikimedia.org/wiki/File:Astoria_Column_2024.jpg), PortlandSaint
 - AK: Matanuska Glacier: [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Matanuska_Glacier_8859s.JPG), Walter Siegmund (talk)
@@ -626,31 +632,44 @@ From Wikimedia Commons, resized to 500 px wide and converted to WebP.
 - MS: B.B. King Museum: [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:BB_King_Museum_and_Delta_Interpretive_Center_in_Indianola,_Mississippi_showing_the_cotton_gin.jpg), Swampyank
 - IL: Ulysses S. Grant Home: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Ulysses_S._Grant_Home.jpg), Julien.scavini
 - MN: Itasca State Park (source of the Mississippi): [CC BY 2.0](https://commons.wikimedia.org/wiki/File:Mississippi_River_at_Itasca.jpg), Mark Evans from Orange City, USA
+- HI: ʻAkaka Falls: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Akaka_falls_dllu.jpg), Dllu
+- NH: Franconia Notch and Flume Gorge: [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Franconia_Notch.jpg), BIYM at en.wikipedia
+- VA: Historic Jamestowne: [Public domain](https://commons.wikimedia.org/wiki/File:View_of_James_Town_Island,_Captain_John_Smith_Statue.jpg), NPS Photo
 - AL: Dexter Avenue King Memorial Baptist Church: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Dexter_Avenue_Baptist_Church.jpg), Punkairwaves
 - AL: Little River Canyon National Preserve: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Little_River_Canyon_National_Park,Gaylesville,AL.jpg), Richard A. Weaver
 - NH: Hampton Beach: [CC BY 4.0](https://commons.wikimedia.org/wiki/File:Hampton_Beach,_New_Hampshire.jpg), Quintin Soloviev
 - VT: Shelburne Museum: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Shelburne_Museum_Round_Barn_2019.jpg), NRavenel
+- ME: Penobscot Narrows Observatory: [CC BY 4.0](https://commons.wikimedia.org/wiki/File:Penobscot_Narrows_Bridge_(2006).jpg), Quintin Soloviev
 - TX: Padre Island National Seashore: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Padre_Island_National_Seashore,_beach,_Kleberg_Co,_TX;_1_Nov_2022.jpg), William L. Farr
+- MO: Old Courthouse: [CC BY 2.0](https://commons.wikimedia.org/wiki/File:Downtown-STL-10_(33198159648).jpg), Ajay Suresh from New York, NY, USA
 - KY: Kentucky Horse Park: [CC BY-SA 2.5](https://commons.wikimedia.org/wiki/File:Khp.jpg), Wes Blevins
 - KS: Tallgrass Prairie National Preserve: [Public domain](https://commons.wikimedia.org/wiki/File:Sunset_falls_across_the_beautiful_Flint_Hills_(f0f6c731-1dd8-b71b-0b88-d326127c9973).jpg), NPS
 - NE: Bob Kerrey Pedestrian Bridge: [CC0](https://commons.wikimedia.org/wiki/File:Bob_Kerrey_Pedestrian_Bridge_Best_view.jpg), WiinterU
+- WI: Devil's Lake State Park: [CC BY-SA 2.0](https://commons.wikimedia.org/wiki/File:East_Bluff.jpg), Joshua Mayer from Madison, WI, USA
 - UT: Natural Bridges National Monument: [Public domain](https://commons.wikimedia.org/wiki/File:Owachomo_laban.jpg), Laban712 on en
+- ME: Quoddy Head Lighthouse: [CC BY 4.0](https://commons.wikimedia.org/wiki/File:West_Quoddy_Head_Light_in_2026.jpg), Quintin Soloviev & Hayden Soloviev
 - NJ: High Point State Park: [Public domain](https://commons.wikimedia.org/wiki/File:High_point_monument.jpg), AndyZ at en.wikipedia
 - MD: Assateague Island National Seashore: [CC BY 2.0](https://commons.wikimedia.org/wiki/File:Assateague_Island,_MD-04_(7001453353).jpg), Erik Anestad from USA
+- OR: Thor's Well: [Public domain](https://commons.wikimedia.org/wiki/File:Cape_Perpetua_Whispering_Spruce_View_4.jpg), U.S. Forest Service
 - ND: Enchanted Highway: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Geese_in_Flight_sculpture.jpg), Skvader
 - SC: Cowpens National Battlefield: [Public domain](https://commons.wikimedia.org/wiki/File:Cowpens_-_main_sign_2.JPG), The original uploader was Circuitloss at English Wikipedia .
 - AL: Russell Cave National Monument: [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Russell_Cave.JPG), Fredlyfish4
+- CO: 16th Street (formerly the 16th Street Mall): [CC BY 2.0](https://commons.wikimedia.org/wiki/File:2006-04-23_-_16th_Street_Mall_from_D%26F_Tower.jpg), The original uploader was MattWright at English Wikipedia .
+- SC: Table Rock State Park: [CC BY 3.0](https://commons.wikimedia.org/wiki/File:TableRockMountain.jpg), Clemson3564
 - OH: National Underground Railroad Freedom Center: [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:NationalUndergroundRailroadFreedomCenter.jpg), MamaGeek at English Wikipedia
+- NE: The Archway: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Archway_(Kearney_NE)_over_I-80.jpg), Rochkind
 - OR: Vista House: [CC BY-SA 2.0](https://commons.wikimedia.org/wiki/File:Crown_Point_Vista_House.jpg), Josh B
 - ND: Fort Union Trading Post: [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Fort_Union_Trading_Post_NHS.JPG), Xerxes2004 ( talk )
 - OK: Chickasaw National Recreation Area: [CC BY 3.0](https://commons.wikimedia.org/wiki/File:Travertine_creek_fall_evening.jpg), Jbrown84 at English Wikipedia
 - IA: Herbert Hoover National Historic Site: [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Herbert_Hoover_birthplace.jpg), Billwhittaker
 - AL: Bellingrath Gardens: [Public domain](https://commons.wikimedia.org/wiki/File:Bellingrath2.jpg), Altairisfar
+- VA: Yorktown Battlefield: [CC BY-SA 2.5](https://commons.wikimedia.org/wiki/File:Yorktown_monument1.jpg), No machine-readable author provided. Aude assumed (based on copyright claims).
 - MA: Salem Witch Museum: [CC BY 4.0](https://commons.wikimedia.org/wiki/File:Salem_Witch_Museum,_January_2021.jpg), Fletcher
 - VT: Quechee Gorge: [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Quechee_Gorge,_Vermont.jpg), EdwardEMeyer
 - SD: Dinosaur Park: [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Rapid_City,_SD,_USA_-_panoramio.jpg), Jana Taylor
 - ME: Victoria Mansion: [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Victoria_Mansion,_Portland,_Maine_USA.jpg), Staib at English Wikipedia
 - KS: Keeper of the Plains: [CC-BY-SA-4.0](https://en.wikipedia.org/wiki/File:Keeperoftheplainsict.jpeg), Unknown author
+- MN: Mayo Clinic Plummer Building: [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Plummer-building.jpg), Jonathunder
 - CT: Dinosaur State Park: [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Dinosaur_State_Park_(Rocky_Hill,_CT)_-_dome.JPG), Daderot
 - MO: Mark Twain Boyhood Home: [GFDL 1.2](https://commons.wikimedia.org/wiki/File:TwainBoyhoodHomeMuseum.jpg), Jonathunder
 - WV: Blackwater Falls: [CC BY-SA 2.5](https://commons.wikimedia.org/wiki/File:Blackwater_Falls.jpg), Tim Kiser ( w:User:Malepheasant )
@@ -658,6 +677,7 @@ From Wikimedia Commons, resized to 500 px wide and converted to WebP.
 - OH: Dayton Aviation Heritage National Historical Park: [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Wright_Cycle_Shop.JPG), Chris Light ( talk )
 - SC: Falls Park on the Reedy: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:2024-4-12-Falls_Park_Waterfall_Greenville_South_Carolina_by_Yousef_AbdulHusain.jpg), CantoV
 - NV: Nevada State Railroad Museum: [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Train_Museum_2.JPG), Barbmathers
+- WY: Flaming Gorge: [CC0](https://commons.wikimedia.org/wiki/File:Evening_view_of_Flaming_Gorge_from_Sheep_Creek_Overlook,_2009.jpg), DimiTalen
 - WA: Fort Vancouver National Historic Site: [Public domain](https://commons.wikimedia.org/wiki/File:Fort_Vancouver,_W.T._-_G._Sohon,_del._;_Sarony_Major_%26_Knapp,_Liths._LCCN2011647869_(cropped).jpg), Sarony, Major & Knapp Lith., lithographer; Sohon, Gustav, 1825-1903, artist
 - KS: Fort Larned National Historic Site: [Public domain](https://commons.wikimedia.org/wiki/File:Fort_Larned.jpg), Nathan King / National Park Service
 - OK: Turner Falls: [Public domain](https://commons.wikimedia.org/wiki/File:Turner_falls.jpg), USGS
@@ -674,9 +694,11 @@ From Wikimedia Commons, resized to 500 px wide and converted to WebP.
 - NJ: Morristown National Historical Park: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Ford_Mansion,_Morristown,_NJ_-_looking_north.jpg), Zeete
 - AL: Tuskegee Airmen National Historic Site: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Moton_Field_Hangar_2_and_control_tower.jpg), Lestocq
 - MS: Delta Blues Museum: [Public domain](https://commons.wikimedia.org/wiki/File:Delta_Blues_Museum_2.jpg), VitaleBaby at English Wikipedia
+- DE: Dover Motor Speedway: [Public domain](https://commons.wikimedia.org/wiki/File:President_Trump%27s_First_100_Days-_13_(34252546461).jpg), The White House from Washington, DC
 - ND: World's Largest Buffalo: [Public domain](https://commons.wikimedia.org/wiki/File:Buffalo_statue_jamestown_north_dakota.jpg), w:User:Either way (photograph)
 - IN: George Rogers Clark National Historical Park: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:George_Rogers_Clark_Memorial.JPG), Bubba73 (Jud McCranie)
 - AR: Fort Smith National Historic Site: [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Fortsmithhist.jpg), Photolitherland ( talk ) Chris Litherland
+- ND: World's Largest Holstein Cow: [CC BY 4.0](https://commons.wikimedia.org/wiki/File:Salem_Sue,_a_giant_fiberglass_Holstein_cow_sculpture_located_in_New_Salem,_North_Dakota.jpg), Richard N Horne
 - DE: Bombay Hook National Wildlife Refuge: [Public domain](https://commons.wikimedia.org/wiki/File:Bombay_Hook_NWR_-_birds.jpg), Jamie Richie
 - ID: Bruneau Dunes State Park: [CC BY 3.0](https://commons.wikimedia.org/wiki/File:Bruneau_sand_dunes.jpg), Steve Spring
 - NH: Franklin Pierce Homestead: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Pierce_Homestead.jpg), Midnightdreary
@@ -686,12 +708,14 @@ From Wikimedia Commons, resized to 500 px wide and converted to WebP.
 - NJ: Grover Cleveland Birthplace: [Public domain](https://commons.wikimedia.org/wiki/File:Grover_Cleveland_birthplace01.jpg), Davidt8
 - IN: Brown County State Park: [Public domain](https://commons.wikimedia.org/wiki/File:HesitationPoint1.JPG), MrGreenBean ( talk )
 - ID: Nez Perce National Historical Park: [Public domain](https://commons.wikimedia.org/wiki/File:Bear_Paw_Battlefield.jpg), NPS
+- TX: South Congress Avenue: [CC BY 2.0](https://commons.wikimedia.org/wiki/File:SoCo.jpg), Justin Jensen
 - VT: Church Street Marketplace: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Church_Street_Marketplace_Burlington_Vermont_looking_south_from_Bank_Street.jpg), Beyond My Ken
 - WY: Wyoming Territorial Prison: [Public domain](https://commons.wikimedia.org/wiki/File:Wyoming_Territorial_Penitentiary_HABS_WY1.jpg), unknown HABS photographer
 - NH: Saint-Gaudens National Historical Park: [CC0](https://commons.wikimedia.org/wiki/File:GAUDENS_O.jpg), BakedintheHole
 - SD: Falls Park: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Falls_Park,_Sioux_Falls,_South_Dakota.jpg), Richard N Horne
 - IA: Maquoketa Caves State Park: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Maquoketa_Caves_02.jpg), Gardner.glen
 - OK: Will Rogers Memorial Museum: [CC BY 3.0](https://commons.wikimedia.org/wiki/File:Will_Rogers_Museum.jpg), TheWhitePelican
+- ND: Ronald Reagan Minuteman Missile Site: [CC BY 2.0](https://commons.wikimedia.org/wiki/File:Oscar-Zero_Missile_Alert_Facility_Minuteman_ICBM_Launch_Control_20100410.jpg), Chad Kainz from Chicago, USA
 - KS: Fort Scott National Historic Site: [CC BY-SA 2.5](https://commons.wikimedia.org/wiki/File:Fortscottks.JPG), The original uploader was Nationalparks at English Wikipedia .
 - WI: EAA Aviation Museum: [CC BY-SA 2.5](https://commons.wikimedia.org/wiki/File:EAAAirAdventureMuseum.jpg), self
 - AL: Cheaha State Park: [Public domain](https://commons.wikimedia.org/wiki/File:Alabama4.jpg), Ryan Cragun
@@ -703,6 +727,7 @@ From Wikimedia Commons, resized to 500 px wide and converted to WebP.
 - MS: Biloxi Lighthouse: [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:BiloxiLightHouseandVisitorsCenter.jpg), Woodlot
 - AK: Alaska Native Heritage Center: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Alaska_Native_Heritage_Center_across_Lake_Tiulana.jpg), Skvader
 - MO: George Washington Carver National Monument: [Public domain](https://commons.wikimedia.org/wiki/File:George_Washington_Carver_National_Monument_-_Visitor_Center.jpg), National Park Service
+- IL: Art Institute of Chicago: [CC BY 2.0](https://commons.wikimedia.org/wiki/File:MDA_City_Apartments_76_(6541640163).jpg), Jaysin Trevino from Evanston, IL, US
 - NE: Toadstool Geologic Park: [Public domain](https://commons.wikimedia.org/wiki/File:Toadstool_Geologic_Park.jpg), Kahvc7 at English Wikipedia
 - NC: Andy Griffith Museum: [Public domain](https://commons.wikimedia.org/wiki/File:Andy_Griffith_Ron_Howard_Andy_Griffith_Show_1961.JPG), CBS Television
 - MT: Makoshika State Park: [CC BY 4.0](https://commons.wikimedia.org/wiki/File:Makoshika_rocks.jpg), Larry D. Moore
@@ -720,7 +745,9 @@ From Wikimedia Commons, resized to 500 px wide and converted to WebP.
 - VT: Smugglers' Notch: [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Smugglers-2004-0410b.jpg), Jrclark ( talk )
 - MT: Gates of the Mountains: [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Gates_of_the_Mountains3.JPG), Montanabw
 - OK: Woody Guthrie Center: [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Woody_Guthrie_Center.jpg), Peter Greenberg
+- CT: Harriet Beecher Stowe Center: [CC BY 4.0](https://commons.wikimedia.org/wiki/File:Stowe_Center_for_Literary_Activism_(55618577734).jpg), ajay_suresh
 - DE: First State National Historical Park (New Castle Court House): [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:New_Castle_Court_House_Museum.jpg), Ataraxy22
+- IA: National Mississippi River Museum: [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:National_Mississippi_River_Museum.jpg), Dirk Hansen
 - KS: Little Jerusalem Badlands State Park: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Little_Jerusalem_Badlands_Kansas.jpg), Mufasa2414
 - MS: Mississippi Civil Rights Museum: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Two_Mississippi_Museums_Logo.jpg), MDAH
 - MT: C. M. Russell Museum: [CC BY-SA 2.0](https://commons.wikimedia.org/wiki/File:Great_Falls_-_C._M._Russell_Museum.jpg), Roger Wollstadt
@@ -738,11 +765,14 @@ From Wikimedia Commons, resized to 500 px wide and converted to WebP.
 - MT: Giant Springs: [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Giant_Springs03.JPG), Montanabw
 - DE: Zwaanendael Museum: [CC BY 4.0](https://commons.wikimedia.org/wiki/File:The_Zwaanendael_Museum_in_Lewes,_Delaware.jpg), Harrison Keely
 - CT: Kent Falls State Park: [Public domain](https://commons.wikimedia.org/wiki/File:Kent_Falls_State_Park_(15615230254).jpg), U.S. Geological Survey from Reston, VA, USA
+- OK: Great Salt Plains: [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Gips_Sanduhr_-_Great_Salt_Plains,_Oklahoma,_USA.JPG), Ra'ike (see also: de:Benutzer:Ra'ike )
 - AZ: Tombstone Historic District: [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Allen_Street_Tombstone.jpg), Grombo
 - DE: John Dickinson Plantation: [Public domain](https://commons.wikimedia.org/wiki/File:John_Dickinson_Mansion,_Kitts_Hummock_Road,_off_State_Road_68,_0.3_mile_east_of_intersection_with_State_Route_113,_(Kent_County,_Delaware).jpg), Jack Boucher
 - CT: Nathan Hale Homestead: [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Nathan_Hale_Homestead.JPG), Sphilbrick
+- CT: Old State House: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Old_State_House,_Hartford,_Connecticut_2011.jpg), Kenneth C. Zirkel
 - MS: Tishomingo State Park: [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:TishomingoSPbridge.jpg), Waynersnitzel
 - RI: Roger Williams National Memorial: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Roger_Williams_National_Memorial_entrance_sign,_Providence_Rhode_Island.jpg), Kenneth C. Zirkel
+- CT: The Glass House: [CC BY 4.0](https://commons.wikimedia.org/wiki/File:Urban_Glass_House_(55381213065).jpg), Ajay Suresh
 - NE: Niobrara National Scenic River: [Public domain](https://commons.wikimedia.org/wiki/File:Niobrara_scenic_river.jpg), National Park Service
 - MO: Pony Express Museum: [CC BY-SA 2.5](https://commons.wikimedia.org/wiki/File:Pony-express-joseph.jpg), Unknown author
 - ID: Idaho Potato Museum: [CC0](https://commons.wikimedia.org/wiki/File:IdahoPotatoMuseum.jpg), KRRK at English Wikipedia
@@ -752,9 +782,13 @@ From Wikimedia Commons, resized to 500 px wide and converted to WebP.
 - AL: Rosa Parks Museum: [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Rosa_Parks_Library_and_Museum.jpg), Chris Pruitt
 - KY: Shaker Village of Pleasant Hill: [CC BY-SA 2.0](https://commons.wikimedia.org/wiki/File:Shakertown_Trustees_House_2005-05-27.jpeg), Unknown author
 - ND: Scandinavian Heritage Park: [CC BY 3.0](https://commons.wikimedia.org/wiki/File:2009-0521-ND-Minot-ScanHerPark-StaveChurch.jpg), Bobak Ha'Eri
+- IL: Field Museum: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Illinois_Field_Champaign_IL.jpg), Bordwall
 - DE: Old State House: [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Old_State_House,_Dover,_March_2013.jpg), Niagara
 - WY: National Museum of Wildlife Art: [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:National_Museum_of_Wildlife_Art_2012.jpg), Anwestov
 - RI: Green Animals Topiary Garden: [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:IMG_3915_-_panoramio.jpg), Brian Feathers
 - ND: North Dakota Heritage Center: [CC BY 4.0](https://commons.wikimedia.org/wiki/File:ND-heritage-center.jpg), State Historical Society of North Dakota
+- CA: Manzanar National Historic Site: [CC BY 3.0](https://commons.wikimedia.org/wiki/File:SueEmbrey.jpg), The original uploader was Gmatsuda at English Wikipedia .
 - WV: Beckley Exhibition Coal Mine: [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Beckley_Exhibition_Mine.jpg), Coal town guy
 - AK: Totem Bight State Historical Park: [Public domain](https://commons.wikimedia.org/wiki/File:Totem_Bight_Community_House,_Mud_Bight_Village,_North_Tongass_Highway,_Ketchikan_vicinity_(Ketchikan_Gateway_Borough,_Alaska).jpg), Unknown author Unknown author
+- HI: Byodo-In Temple: [CC BY 2.0](https://commons.wikimedia.org/wiki/File:Hsu_Yun_Temple_(2854539040).jpg), Cliff from Arlington, Virginia, USA
+- IL: Buckingham Fountain: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Chicago,_Illinois_(2026)_-_536.jpg), Another Believer
