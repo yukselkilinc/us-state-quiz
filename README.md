@@ -10,7 +10,7 @@ A US state map quiz built as an installable, offline-capable web app for iPhone.
 - **Nickname / Flag / Capital**: guess the state from one clue (four choices, confirm). A correct answer reveals everything about the state, including where it is.
 - **Landmark**: guess the state from a landmark, one per state, picked at random each round. The answer shows the city and links to the state's other landmarks. Names that contain the state's name are never asked.
 
-**Landmarks** (bottom of the main menu): every landmark by state, with its city, and a search across all of them. The data is in `landmarks.js`; "near" marks places outside city limits or spread over a wide area.
+**Landmarks** (bottom of the main menu): every landmark by state, with its city, and a search across all of them. Photos come from Wikimedia Commons (credits in [PHOTO_CREDITS.md](PHOTO_CREDITS.md)), downloaded by `tools/fetch_landmark_photos.py` through the *Landmark photos* GitHub Action; tap one to enlarge it. The data is in `landmarks.js`; "near" marks places outside city limits or spread over a wide area.
 
 In the Capital quiz, every capital shows its official, current city flag under the city name (Raleigh shows both sides). `tools/build_city_flags.py` makes those pictures (`flags/city`) from the source files, blacking out lettering that names the state, as below. Santa Fe's is the yellow one from its ordinance, Salt Lake City's is the 2020 sego flag, and Montgomery's is the one that took effect on Oct 1, 2026.
 

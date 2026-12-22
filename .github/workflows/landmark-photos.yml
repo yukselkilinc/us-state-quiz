@@ -1,0 +1,29 @@
+name: Landmark photos
+# Downloads the landmark pictures and commits them to the branch it ran on.
+on:
+  workflow_dispatch:
+  push:
+    branches: [landmark-photos]
+    paths: ['tools/fetch_landmark_photos.py', 'tools/photo_overrides.json', 'tools/commit_photos.sh', '.github/workflows/landmark-photos.yml']
+permissions:
+  contents: write
+concurrency:
+  group: landmark-photos
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'pillow==11.*'
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python3 -u tools/fetch_landmark_photos.py
+        env:
+          CHECKPOINT: tools/commit_photos.sh
+      - name: Commit the rest
+        run: bash tools/commit_photos.sh
