@@ -3,6 +3,12 @@ const $=(s,el=document)=>el.querySelector(s);
 const DESKTOP=matchMedia('(hover:hover) and (pointer:fine)').matches;     // mouse, not a phone
 const app=$('#app'),loupe=$('#loupe');
 const BY=Object.fromEntries(STATES.map(s=>[s.a,s]));
+/* landmarks: two entries are the same place if their names match apart from a note in parentheses */
+const lmKey=n=>n.replace(/ \(.*\)$/,'');
+const lmHas=(a,name)=>LANDMARKS[a].some(l=>lmKey(l.name)===lmKey(name));
+// A name that says the state would give the answer away, so the quiz never asks it.
+const lmClues=s=>{const word=s.n.replace(/^(North|South) /,'').toLowerCase();return LANDMARKS[s.a].filter(l=>!l.name.toLowerCase().includes(word))};
+const lmPlace=(l,a)=>`${l.near?'Near ':''}${l.city}${l.city.includes(', ')?'':`, ${a}`}`;
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('sq.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('sq.'+k,JSON.stringify(v))}catch{}}};
 
 /* ---------- pictures: small ones for the game, large ones for the viewer ---------- */
@@ -241,9 +247,11 @@ const savedRound=()=>{const g=store.get('g1');return g?.results?g:null};
 const QUIZ={
   nick:{title:'Nickname',ask:'Which state has this nickname?',clue:s=>`<p class="clue-text">${s.nick}</p>`},
   flag:{title:'Flag',ask:'Whose flag is this?',clue:s=>flag(s,true,'always')},
-  cap:{title:'Capital',ask:'Which state has this capital?',clue:s=>`<p class="clue-text">${s.cap}</p>${cityFlags(s)}`}
+  cap:{title:'Capital',ask:'Which state has this capital?',clue:s=>`<p class="clue-text">${s.cap}</p>${cityFlags(s)}`},
+  land:{title:'Landmark',ask:'Which state is this landmark in?',clue:(s,g)=>`<p class="clue-text lm-clue">${g.mark}</p>`}
 };
 const ICON={
+  land:'<svg viewBox="0 0 40 32"><path d="M1 29 14 7l8 13 5-7 12 16Z" fill="#0f6b4c"/><path d="m10 14 4-7 4 7-4-2Z" fill="#fff"/><circle cx="32" cy="7" r="4" fill="#f2b32a"/></svg>',
   nick:'<svg viewBox="0 0 40 32"><path d="M4 3h32a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3H18l-9 7v-7H4a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Z" fill="#c8323c"/><path d="m20 6 2.3 5 5.5.6-4.1 3.7 1.2 5.4-4.9-2.8-4.9 2.8 1.2-5.4-4.1-3.7 5.5-.6Z" fill="#fff"/></svg>',
   flag:'<svg viewBox="0 0 40 32"><path d="M5 2v29" stroke="#5b4a32" stroke-width="3" stroke-linecap="round"/><path d="M7 4q8-4 16 0t15 0v17q-7 4-15 0t-16 0Z" fill="#1d4f91"/><circle cx="22" cy="12" r="5" fill="#f2b32a"/></svg>',
   cap:'<svg viewBox="0 0 40 32"><path d="M20 1v4" stroke="#0f6b4c" stroke-width="2"/><path d="M11 17q0-12 9-12t9 12Z" fill="#0f6b4c"/><path d="M8 17h24v4H8Zm2 5h3v6h-3Zm6 0h3v6h-3Zm6 0h3v6h-3Zm5 0h3v6h-3ZM4 28h32v3H4Z" fill="#0f6b4c"/></svg>'
@@ -264,6 +272,7 @@ function home(){
 <section class="postcard" aria-label="Guess the state"><div><h2>Greetings from…</h2><p>Guess the state from one clue</p>
 <div class="stamps">${Object.keys(QUIZ).map(stamp).join('')}</div></div></section>
 <div class="foot"><button class="cline dcb" id="mdc" aria-label="Washington, D.C."><svg viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="dcd"><path d="M20 2 38 20 20 38 2 20Z"/></clipPath></defs><path d="M20 2 38 20 20 38 2 20Z" fill="#fff"/><g clip-path="url(#dcd)" fill="#c8323c"><rect y="21" width="40" height="5"/><rect y="29" width="40" height="5"/>${[12.5,20,27.5].map(x=>`<polygon points="${star(x,15,3.6)}"/>`).join('')}</g><path d="M20 2 38 20 20 38 2 20Z" fill="none" stroke="#26322b" stroke-width="2.6" stroke-linejoin="round"/></svg><span>D.C.</span></button>
+<button class="cline" id="ml" aria-label="Landmarks by state">Landmarks<b>›</b></button>
 <button class="cline" id="mc" aria-label="Cities and counties by population"><i></i>Cities &amp; counties<b>›</b></button></div>
 <p class="hint" id="dl"></p>${standalone?'':'<p class="hint install">iPhone: in Safari tap Share, then “Add to Home Screen”.</p>'}</div>`);
   progress();fitScene();dragMenu($('.menu'));
@@ -271,6 +280,7 @@ function home(){
   $('#m2').onclick=()=>list();
   $('#m3').onclick=()=>typing();
   $('#mc').onclick=()=>places();
+  $('#ml').onclick=()=>landmarks();
   $('#mdc').onclick=()=>dcpage();
   app.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>quiz(b.dataset.q));
 }
@@ -315,23 +325,26 @@ function dragMenu(menu){
 /* clue quizzes: nickname, flag or capital → state name */
 // "Beaver" and "Badger" are too easy to mix up, so the nickname round never offers Oregon and Wisconsin together.
 const APART={nick:[['OR','WI']]};
-const clash=(mode,opts)=>(APART[mode]??[]).some(pair=>pair.every(a=>opts.includes(a)));
-function options(mode,answer){
+// In the landmark round, a place shared by two states (Hoover Dam, say) never has both of them as choices.
+const clash=(mode,opts,answer,mark)=>(APART[mode]??[]).some(pair=>pair.every(a=>opts.includes(a)))||(mode==='land'&&opts.some(a=>a!==answer&&lmHas(a,mark)));
+function options(mode,answer,mark){
   const opts=[answer];
   for(const a of shuffle(STATES.map(s=>s.a))){
     if(opts.length===4)break;
-    if(!opts.includes(a)&&!clash(mode,[...opts,a]))opts.push(a);
+    if(!opts.includes(a)&&!clash(mode,[...opts,a],answer,mark))opts.push(a);
   }
   return shuffle(opts);
 }
 function newQuiz(){return {order:shuffle(STATES.map(s=>s.a)),i:0,score:0,opts:null,wrong:[]}}
 function quiz(mode,g=store.get('q.'+mode)??newQuiz()){
   const Q=QUIZ[mode],target=BY[g.order[g.i]],last=g.i===g.order.length-1;
-  if(!g.opts||clash(mode,g.opts)){g.opts=options(mode,target.a);g.wrong=g.wrong.filter(a=>g.opts.includes(a))}
+  // a different landmark for each state every round, kept while the question is open
+  if(mode==='land'&&!(g.mark&&LANDMARKS[target.a].some(l=>l.name===g.mark))){g.mark=shuffle(lmClues(target))[0].name;g.opts=null;g.wrong=[]}
+  if(!g.opts||clash(mode,g.opts,target.a,g.mark)){g.opts=options(mode,target.a,g.mark);g.wrong=g.wrong.filter(a=>g.opts.includes(a))}
   store.set('q.'+mode,g);
   const el=screen('play quiz',`<header><button class="pill" id="back">‹ Home</button><span>${g.i+1} / ${g.order.length}</span><span><button class="pill" id="re" aria-label="Start over">↺</button> <span class="pill" id="score">⭐ ${g.score}</span></span></header>
 <div class="bar"><i style="width:${g.i*2}%"></i></div>
-<div class="body"><section class="card clue ${mode}"><p class="ask">${Q.ask}</p>${Q.clue(target)}</section>
+<div class="body"><section class="card clue ${mode}"><p class="ask">${Q.ask}</p>${Q.clue(target,g)}</section>
 <div class="choices">${g.opts.map(a=>`<button class="choice" data-a="${a}"${g.wrong.includes(a)?' disabled':''}>${BY[a].n}</button>`).join('')}</div></div>
 <div class="dock"><button class="big" id="go" disabled>Choose a state</button></div>`);
   const go=$('#go');let picked=null;
@@ -351,18 +364,20 @@ function quiz(mode,g=store.get('q.'+mode)??newQuiz()){
     }
     const first=!g.wrong.length;
     if(first)g.score++;
-    const next={...g,i:g.i+1,opts:null,wrong:[]};
+    const next={...g,i:g.i+1,opts:null,wrong:[],mark:null};
     store.set('q.'+mode,last?null:next);
-    reveal(target,first,g,last,()=>last?quizResult(mode,next):quiz(mode,next));
+    reveal(target,first,g,last,()=>last?quizResult(mode,next):quiz(mode,next),mode==='land'?LANDMARKS[target.a].find(l=>l.name===g.mark):null);
     confetti(first?90:40);
   };
 }
 /* everything about the state, including where it is */
-function reveal(s,first,g,last,onward){
+function reveal(s,first,g,last,onward,mark){
   const el=screen('play answer',`<header><button class="pill" id="back">‹ Home</button><span>${first?'✅ Correct!':'👍 Got it'}</span><span class="pill">⭐ ${g.score}</span></header>
-${card(s)}<div class="mapwrap"></div><div class="dock"><button class="big" id="next">${last?'Finish':'Next ›'}</button></div>`);
+${card(s)}${mark?`<div class="lm-found"><span><b>${mark.name}</b>${lmPlace(mark,s.a)}</span><button class="pill" id="more">All ${LANDMARKS[s.a].length} ›</button></div>`:''}<div class="mapwrap"></div><div class="dock"><button class="big" id="next">${last?'Finish':'Next ›'}</button></div>`);
   createMap($('.mapwrap',el),()=>{}).reveal(s.a,s.a);
   $('#back').onclick=home;$('#next').onclick=onward;
+  // look at the state's other landmarks, then come back to this same answer
+  if(mark)$('#more').onclick=()=>landmarks(s.a,()=>reveal(s,first,g,last,onward,mark));
 }
 function quizResult(mode,g){
   const best=store.get('best',{}),record=best[mode]==null||g.score>best[mode];
@@ -420,7 +435,7 @@ const CITY_NOTE={HI:'Hawaii has no incorporated cities, so Honolulu is listed as
 const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const loadCities=()=>typeof CITIES!=='undefined'?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='cities.js';s.onload=ok;s.onerror=no;document.head.append(s)});
 // Search across every state: exact names first, then names that start with the text, then words, then anything that contains it.
-const norm=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[.’'`]/g,'').replace(/\bsaint\b/g,'st').replace(/\s+/g,' ').trim();
+const norm=t=>t.normalize('NFD').replace(/ʻ/g,'').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[.’'`]/g,'').replace(/\bsaint\b/g,'st').replace(/\s+/g,' ').trim();
 const COUNTY_SUFFIX=/ (county|parish|borough|census area|city and borough|municipality|city)$/;
 const SEARCH={};
 function searchIndex(tab){
@@ -507,6 +522,38 @@ function places(){
   sel.onchange=()=>{a=sel.value;show()};
   el.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;show()});
   $('#back').onclick=home;
+  show();
+}
+
+/* every landmark, by state, with a search across all of them */
+const LM_KINDS={C:'',H:'History & monuments',A:'Attractions & city icons',N:'Nature & parks'};
+function landmarks(only,back=home){
+  let a=only??store.get('lstate','AL');if(!BY[a])a='AL';
+  const total=Object.values(LANDMARKS).reduce((n,l)=>n+l.length,0);
+  const el=screen('cty lms',`<header><button class="pill" id="back">‹ ${only?'Back':'Home'}</button><span>Landmarks</span><span class="pill">${total}</span></header>
+<div class="srch"><input id="q" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Search landmarks or cities" aria-label="Search all landmarks"><button id="qx" aria-label="Clear search" hidden>×</button></div>
+<select id="cst" aria-label="State">${[...STATES].sort((x,y)=>x.n.localeCompare(y.n)).map(s=>`<option value="${s.a}">${s.n}</option>`).join('')}</select>
+<div class="scroll"></div>`);
+  const sel=$('#cst',el),sc=$('.scroll',el),inp=$('#q',el),qx=$('#qx',el);
+  const item=(l,a,where)=>`<div class="crow"><span class="cn">${l.name}<small class="sn">📍 ${lmPlace(l,a)}${where?` · ${BY[a].n}`:''}</small></span></div>`;
+  function show(){
+    const q=norm(inp.value).replace(/ʻ/g,'');
+    qx.hidden=!inp.value;el.classList.toggle('searching',!!q);sc.scrollTop=0;
+    if(!q){
+      const list=LANDMARKS[a];
+      sc.innerHTML=['H','A','N'].map(k=>{const l=list.filter(x=>x.kind===k);return l.length?`<h3 class="lm-head">${LM_KINDS[k]}</h3>`+l.map(x=>item(x,a)).join(''):''}).join('')
+        +'<p class="sub center lm-note">“Near” means the place is outside city limits or spread over a wide area.</p>';
+      return;
+    }
+    const hits=STATES.flatMap(s=>LANDMARKS[s.a].filter(l=>norm(`${l.name} ${l.city}`).replace(/ʻ/g,'').includes(q)).map(l=>item(l,s.a,true)));
+    sc.innerHTML=hits.join('')||'<p class="sub center">No landmark matches.</p>';
+  }
+  sel.value=a;
+  sel.onchange=()=>{a=sel.value;store.set('lstate',a);show()};
+  inp.oninput=show;
+  qx.onclick=()=>{inp.value='';show();inp.focus()};
+  sc.addEventListener('touchstart',()=>{if(document.activeElement===inp)inp.blur()},{passive:true});
+  $('#back').onclick=back;
   show();
 }
 
