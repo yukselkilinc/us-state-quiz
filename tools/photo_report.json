@@ -2398,5 +2398,805 @@
   "author": "Schatzim",
   "licence": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Ebenezer_Baptist_Church_-_Atlanta_Georgia_-_Sign.jpg"
+ },
+ "AK|Tracy Arm Fjord": {
+  "file": "photos/AK/tracy-arm-fjord.webp",
+  "title": "Tracy Arm",
+  "views": 4628,
+  "author": "Personnel of the NOAA ship John N. Cobb",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Whaler_off_of_NOAA_Ship_John_N._Cobb-Sawyer_Glacier.jpg"
+ },
+ "AZ|Mission San Xavier del Bac": {
+  "file": "photos/AZ/mission-san-xavier-del-bac.webp",
+  "title": "Mission San Xavier del Bac",
+  "views": 4620,
+  "author": "Keyany",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:San_Xavier_del_Bac_in_overcast_weather.jpg"
+ },
+ "PA|Duquesne Incline": {
+  "file": "photos/PA/duquesne-incline.webp",
+  "title": "Duquesne Incline",
+  "views": 4603,
+  "author": "Dllu",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Ascending_the_Duquesne_Incline.jpg"
+ },
+ "CO|Durango & Silverton Narrow Gauge Railroad": {
+  "file": "photos/CO/durango-silverton-narrow-gauge-railroad.webp",
+  "title": "Durango and Silverton Narrow Gauge Railroad",
+  "views": 4571,
+  "author": "Perdelsky",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:DurangoSilverton1.jpg"
+ },
+ "UT|Temple Square": {
+  "file": "photos/UT/temple-square.webp",
+  "title": "Temple Square",
+  "views": 4568,
+  "author": "William Henry Jackson",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Temple_Square,_Salt_Lake_City,_1899_retouched.jpg"
+ },
+ "DE|Winterthur Museum and Gardens": {
+  "file": "photos/DE/winterthur-museum-and-gardens.webp",
+  "title": "Winterthur Museum, Garden and Library",
+  "views": 4567,
+  "author": "Photo by and (c)2007 Derek Ramsey ( Ram-Man )",
+  "licence": "CC BY-SA 2.5",
+  "source": "https://commons.wikimedia.org/wiki/File:Winterthur_Museum_Building_Wide_Angle_2969px.jpg"
+ },
+ "FL|Salvador Dalí Museum": {
+  "file": "photos/FL/salvador-dali-museum.webp",
+  "title": "Salvador Dalí Museum",
+  "views": 4549,
+  "author": "Ebyabe",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:St._Pete_Dali_Museum03.jpg"
+ },
+ "AR|William J. Clinton Presidential Library": {
+  "file": "photos/AR/william-j-clinton-presidential-library.webp",
+  "title": "Clinton Presidential Center",
+  "views": 4539,
+  "author": "Toniklemm",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Clinton_Presidential_Center,_Airport,_and_School_of_Public_Service,_aerial.jpg"
+ },
+ "MO|Harry S. Truman Library": {
+  "file": "photos/MO/harry-s-truman-library.webp",
+  "title": "Harry S. Truman Presidential Library and Museum",
+  "views": 4535,
+  "author": "Michael Barera",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Harry_S._Truman_Presidential_Library_and_Museum_July_2007.jpg"
+ },
+ "OR|Columbia River Gorge": {
+  "file": "photos/OR/columbia-river-gorge.webp",
+  "title": "Columbia River Gorge",
+  "views": 4478,
+  "author": "Blue Ice at English Wikipedia",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Multnomah_OR_July_14_2004.jpg"
+ },
+ "NM|Bisti Badlands": {
+  "file": "photos/NM/bisti-badlands.webp",
+  "title": "Bisti/De-Na-Zin Wilderness",
+  "views": 4448,
+  "author": "mypubliclands",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:-conservationlands15_Social_Media_Takeover,_Sept_15th,_Top_15_Facts-_Bisti_Di-Na-Zin_(21458688041).jpg"
+ },
+ "NC|Pinehurst Resort": {
+  "file": "photos/NC/pinehurst-resort.webp",
+  "title": "Pinehurst Resort",
+  "views": 4427,
+  "author": "Dan Perry from Atlanta, USA",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Pinehurst_No._4_(4599083949).jpg"
+ },
+ "MD|National Harbor": {
+  "file": "photos/MD/national-harbor.webp",
+  "title": "National Harbor, Maryland",
+  "views": 4422,
+  "author": "Devin Morris",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:National_Harbor_Aerial.jpg"
+ },
+ "OR|Haystack Rock": {
+  "file": "photos/OR/haystack-rock.webp",
+  "title": "Haystack Rock",
+  "views": 4391,
+  "author": "Quy Ky Nhân",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Haystack_Rock_September_2026.jpg"
+ },
+ "ME|Portland Head Light": {
+  "file": "photos/ME/portland-head-light.webp",
+  "title": "Portland Head Light",
+  "views": 4321,
+  "author": "Chuck Homler d/b/a Focus On Wildlife",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Portland_Head_Light_-_Cape_Elizabeth_-_Maine_-_USA.jpg"
+ },
+ "NY|Broadway Theater District": {
+  "file": "photos/NY/broadway-theater-district.webp",
+  "title": "Theater District, Manhattan",
+  "views": 4315,
+  "author": "Corey Seeman",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Various_Pictures_from_New_York_City_-_September,_2025.jpg"
+ },
+ "CO|Maroon Bells": {
+  "file": "photos/CO/maroon-bells.webp",
+  "title": "Maroon Bells",
+  "views": 4295,
+  "author": "Rhododendrites",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Maroon_Bells_(11553)a.jpg"
+ },
+ "WV|Dolly Sods Wilderness": {
+  "file": "photos/WV/dolly-sods-wilderness.webp",
+  "title": "Dolly Sods Wilderness",
+  "views": 4267,
+  "author": "Valerius Tygart",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:DollySods1.JPG"
+ },
+ "SD|Corn Palace": {
+  "file": "photos/SD/corn-palace.webp",
+  "title": "Corn Palace",
+  "views": 4226,
+  "author": "Self-created photograph by Jonathunder",
+  "licence": "GFDL",
+  "source": "https://en.wikipedia.org/wiki/File:CornPalace.jpg"
+ },
+ "VA|Luray Caverns": {
+  "file": "photos/VA/luray-caverns.webp",
+  "title": "Luray Caverns",
+  "views": 4206,
+  "author": "User:Alejocrux",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Luray.jpg"
+ },
+ "IL|Starved Rock State Park": {
+  "file": "photos/IL/starved-rock-state-park.webp",
+  "title": "Starved Rock State Park",
+  "views": 4169,
+  "author": "Chris Light ( talk )",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Starved_Rock_Illinois_on_Illinois_River.jpg"
+ },
+ "WA|Snoqualmie Falls": {
+  "file": "photos/WA/snoqualmie-falls.webp",
+  "title": "Snoqualmie Falls",
+  "views": 4156,
+  "author": "Meher Anand Kasam",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Snoqualmie_Falls,_Snoqualmie,_WA.jpeg"
+ },
+ "AL|U.S. Space & Rocket Center": {
+  "file": "photos/AL/u-s-space-rocket-center.webp",
+  "title": "Space Shuttle Pathfinder",
+  "views": 4148,
+  "author": "Carol M. Highsmith",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Space_Shuttle_Pathfinder_Highsmith.jpg"
+ },
+ "CT|Lake Compounce": {
+  "file": "photos/CT/lake-compounce.webp",
+  "title": "Lake Compounce",
+  "views": 4145,
+  "author": "Wildcat1 at English Wikipedia",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Lake_Compounce_Main_Gate.jpg"
+ },
+ "NC|Grandfather Mountain": {
+  "file": "photos/NC/grandfather-mountain.webp",
+  "title": "Grandfather Mountain",
+  "views": 4101,
+  "author": "Ken Thomas",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Grandfather_Mountain-27527-1.jpg"
+ },
+ "AK|Santa Claus House": {
+  "file": "photos/AK/santa-claus-house.webp",
+  "title": "Santa Claus (politician)",
+  "views": 4095,
+  "author": "Liam Wade",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Santa_Claus_at_North_Pole_High_School.jpg"
+ },
+ "FL|Bok Tower Gardens": {
+  "file": "photos/FL/bok-tower-gardens.webp",
+  "title": "Bok Tower Gardens",
+  "views": 4031,
+  "author": "Milesb1217",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bok_Tower_at_Work.jpg"
+ },
+ "NM|Palace of the Governors": {
+  "file": "photos/NM/palace-of-the-governors.webp",
+  "title": "Palace of the Governors",
+  "views": 4025,
+  "author": "Unknown author",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:NewMexicoPalaceSantaFe.jpg"
+ },
+ "MN|Paul Bunyan and Babe the Blue Ox": {
+  "file": "photos/MN/paul-bunyan-and-babe-the-blue-ox.webp",
+  "title": "Paul Bunyan and Babe the Blue Ox",
+  "views": 4015,
+  "author": "Kubber333",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Paul_Bunyan_and_Babe_the_Blue_Ox.jpg"
+ },
+ "FL|Southernmost Point Buoy": {
+  "file": "photos/FL/southernmost-point-buoy.webp",
+  "title": "Southernmost Point Buoy",
+  "views": 4002,
+  "author": "Radomianin",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Southernmost_point_buoy,_NE_view.jpg"
+ },
+ "MA|Norman Rockwell Museum": {
+  "file": "photos/MA/norman-rockwell-museum.webp",
+  "title": "Norman Rockwell Museum",
+  "views": 3958,
+  "author": "User:Rmrfstar",
+  "licence": "CC BY 2.5",
+  "source": "https://commons.wikimedia.org/wiki/File:Rockwell_museum.jpg"
+ },
+ "WV|West Virginia Penitentiary": {
+  "file": "photos/WV/west-virginia-penitentiary.webp",
+  "title": "West Virginia Penitentiary",
+  "views": 3956,
+  "author": "Rhonda Humphreys",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:West_Virginia_State_Penitentiary,_Moundsville,_WV.jpg"
+ },
+ "SD|Wind Cave National Park": {
+  "file": "photos/SD/wind-cave-national-park.webp",
+  "title": "Wind Cave National Park",
+  "views": 3940,
+  "author": "National Park Service of the United States of America",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Skyway_Lake,_stalactites,_Wind_Cave.jpg"
+ },
+ "TX|Space Center Houston": {
+  "file": "photos/TX/space-center-houston.webp",
+  "title": "Space Center Houston",
+  "views": 3935,
+  "author": "Shujianyang",
+  "licence": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Space_Center_Houston_2025.08.jpg"
+ },
+ "HI|Lahaina Banyan Tree": {
+  "file": "photos/HI/lahaina-banyan-tree.webp",
+  "title": "Lahaina Banyan Tree",
+  "views": 3934,
+  "author": "Moomba21",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Lahaina_Banyan_Tree.jpg"
+ },
+ "OR|Powell's City of Books": {
+  "file": "photos/OR/powell-s-city-of-books.webp",
+  "title": "Powell's Books",
+  "views": 3913,
+  "author": "Cacophony",
+  "licence": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:PowellsBookstore.jpg"
+ },
+ "NC|NASCAR Hall of Fame": {
+  "file": "photos/NC/nascar-hall-of-fame.webp",
+  "title": "NASCAR Hall of Fame",
+  "views": 3912,
+  "author": "Groupuscule",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:NASCAR_HoF_from_CCC.JPG"
+ },
+ "MD|Inner Harbor": {
+  "file": "photos/MD/inner-harbor.webp",
+  "title": "Inner Harbor",
+  "views": 3895,
+  "author": "Chris6d",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Inner_Harbor_2020.jpg"
+ },
+ "AK|Glacier Bay National Park": {
+  "file": "photos/AK/glacier-bay-national-park.webp",
+  "title": "Glacier Bay National Park and Preserve",
+  "views": 3890,
+  "author": "Brian W. Schaller",
+  "licence": "FAL",
+  "source": "https://commons.wikimedia.org/wiki/File:A045,_Glacier_Bay_National_Park,_Alaska,_USA,_Johns_Hopkins_Glacier,_2002.jpg"
+ },
+ "MI|Pictured Rocks National Lakeshore": {
+  "file": "photos/MI/pictured-rocks-national-lakeshore.webp",
+  "title": "Pictured Rocks National Lakeshore",
+  "views": 3882,
+  "author": "National Park Service",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Pictured_Rocks_Bridalveil_Falls.jpg"
+ },
+ "TN|Sun Studio": {
+  "file": "photos/TN/sun-studio.webp",
+  "title": "Sun Studio",
+  "views": 3869,
+  "author": "ant gorman",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Sun_studio_memphis.jpg"
+ },
+ "IA|American Gothic House": {
+  "file": "photos/IA/american-gothic-house.webp",
+  "title": "American Gothic House",
+  "views": 3860,
+  "author": "Original uploader was Jehjoyce at en.wikipedia",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:2007-06-04-Gothic_House.jpg"
+ },
+ "AZ|Lowell Observatory": {
+  "file": "photos/AZ/lowell-observatory.webp",
+  "title": "Lowell Observatory",
+  "views": 3805,
+  "author": "en:User:Pretzelpaws",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Clark_dome.jpg"
+ },
+ "GA|Fort Pulaski National Monument": {
+  "file": "photos/GA/fort-pulaski-national-monument.webp",
+  "title": "Fort Pulaski National Monument",
+  "views": 3770,
+  "author": "Jud McCranie, en:user:Bubba73",
+  "licence": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:FtPulaskiInside.jpg"
+ },
+ "MA|Harvard Yard": {
+  "file": "photos/MA/harvard-yard.webp",
+  "title": "Harvard Yard",
+  "views": 3723,
+  "author": "Nina R from Africa",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Harvard_Yard_in_autumn,_Boston,_Massachusetts,_2015.jpg"
+ },
+ "IA|Surf Ballroom": {
+  "file": "photos/IA/surf-ballroom.webp",
+  "title": "Surf Ballroom",
+  "views": 3710,
+  "author": "← Baseball Bugs What's up, Doc? carrots →",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Surf_Ballroom_Feb_1988.JPG"
+ },
+ "IA|Iowa State Capitol": {
+  "file": "photos/IA/iowa-state-capitol.webp",
+  "title": "Iowa State Capitol",
+  "views": 3634,
+  "author": "Carol M. Highsmith",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Capitol_building,_Des_Moines,_Iowa.jpg"
+ },
+ "CA|Disneyland": {
+  "file": "photos/CA/disneyland.webp",
+  "title": "Disneyland Monorail",
+  "views": 3624,
+  "author": "Hawaiian717",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Disneyland_Mark_VII_Monorail_Red.jpg"
+ },
+ "RI|Touro Synagogue": {
+  "file": "photos/RI/touro-synagogue.webp",
+  "title": "Touro Synagogue",
+  "views": 3620,
+  "author": "Kenneth C. Zirkel",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Touro_Synagogue,_Newport,_Rhode_Island.jpg"
+ },
+ "NC|Cape Hatteras Lighthouse": {
+  "file": "photos/NC/cape-hatteras-lighthouse.webp",
+  "title": "Cape Hatteras Lighthouse",
+  "views": 3602,
+  "author": "Henryhartley",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cape_hatteras_lighthouse_img_0529.jpg"
+ },
+ "TX|Enchanted Rock": {
+  "file": "photos/TX/enchanted-rock.webp",
+  "title": "Enchanted Rock",
+  "views": 3584,
+  "author": "Jmbuytaert",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Aerial_View_of_Enchanted_Rock.jpg"
+ },
+ "MN|Split Rock Lighthouse": {
+  "file": "photos/MN/split-rock-lighthouse.webp",
+  "title": "Split Rock Lighthouse",
+  "views": 3558,
+  "author": "JMLAX101",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Spit_Rock_Lighthouse_2012.jpg"
+ },
+ "GA|Jimmy Carter National Historical Park": {
+  "file": "photos/GA/jimmy-carter-national-historical-park.webp",
+  "title": "Jimmy Carter National Historical Park",
+  "views": 3535,
+  "author": "Unknown author",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Jcnhsvistctr.jpg"
+ },
+ "MN|Boundary Waters Canoe Area": {
+  "file": "photos/MN/boundary-waters-canoe-area.webp",
+  "title": "Boundary Waters Canoe Area Wilderness",
+  "views": 3520,
+  "author": "R27182818 at English Wikipedia ( Original text: Reid Priedhorsky ( R27182818 ) )",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Pose_lake_Minnesota.jpg"
+ },
+ "HI|Nā Pali Coast": {
+  "file": "photos/HI/na-pali-coast.webp",
+  "title": "Nā Pali Coast State Park",
+  "views": 3511,
+  "author": "Dcrjsr",
+  "licence": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:NaPali_overlook_Kalalau_Valley.jpg"
+ },
+ "MD|Antietam National Battlefield": {
+  "file": "photos/MD/antietam-national-battlefield.webp",
+  "title": "Antietam National Battlefield",
+  "views": 3492,
+  "author": "Sswonk",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Antietam_Bloody_Lane.JPG"
+ },
+ "TX|Fort Worth Stockyards": {
+  "file": "photos/TX/fort-worth-stockyards.webp",
+  "title": "Fort Worth Stockyards",
+  "views": 3473,
+  "author": "Renelibrary",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Fort_Worth_Stock_Yards_Entrance_Wiki_(1_of_1).jpg"
+ },
+ "WV|Green Bank Observatory": {
+  "file": "photos/WV/green-bank-observatory.webp",
+  "title": "Green Bank Observatory",
+  "views": 3443,
+  "author": "Jarek Tuszyński",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Green_Banks_-_GBT_4.jpg"
+ },
+ "SD|Custer State Park": {
+  "file": "photos/SD/custer-state-park.webp",
+  "title": "Custer State Park",
+  "views": 3412,
+  "author": "Guimir",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Adult_bison_and_calf,_Custer_State_Park,_South_Dakota_(2009-08-25).jpg"
+ },
+ "CT|Gillette Castle": {
+  "file": "photos/CT/gillette-castle.webp",
+  "title": "Gillette Castle State Park",
+  "views": 3382,
+  "author": "Philip McQuade",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:GilletteCastleCT(4)_AM_1504_Vibrant.jpg"
+ },
+ "KY|Red River Gorge": {
+  "file": "photos/KY/red-river-gorge.webp",
+  "title": "Red River Gorge",
+  "views": 3370,
+  "author": "Mrherbalwarrior at English Wikipedia",
+  "licence": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:View_of_Chimney_Top_Rock.JPG"
+ },
+ "AZ|Cathedral Rock": {
+  "file": "photos/AZ/cathedral-rock.webp",
+  "title": "Cathedral Rock",
+  "views": 3345,
+  "author": "Terrydarc",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cathedral_Rock_-_Sedona_AZ-1.jpg"
+ },
+ "NC|Old Salem": {
+  "file": "photos/NC/old-salem.webp",
+  "title": "Old Salem",
+  "views": 3313,
+  "author": "David Bjorgen",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Old_Salem-1.jpg"
+ },
+ "AK|Lake Clark National Park": {
+  "file": "photos/AK/lake-clark-national-park.webp",
+  "title": "Lake Clark National Park and Preserve",
+  "views": 3302,
+  "author": "Unknown author",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Lake_Clark_National_Park.jpg"
+ },
+ "NY|Stonewall National Monument": {
+  "file": "photos/NY/stonewall-national-monument.webp",
+  "title": "Stonewall National Monument",
+  "views": 3302,
+  "author": "Rhododendrites",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Stonewall_Inn_5_pride_weekend_2016.jpg"
+ },
+ "SC|Boone Hall Plantation": {
+  "file": "photos/SC/boone-hall-plantation.webp",
+  "title": "Boone Hall",
+  "views": 3291,
+  "author": "Gvanbriesen",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Booneplantation.jpg"
+ },
+ "AK|Mendenhall Glacier": {
+  "file": "photos/AK/mendenhall-glacier.webp",
+  "title": "Mendenhall Glacier",
+  "views": 3284,
+  "author": "Unknown author",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Mendenhall_Glacier_(Winter).jpg"
+ },
+ "OR|Fort Clatsop (Lewis and Clark)": {
+  "file": "photos/OR/fort-clatsop-lewis-and-clark.webp",
+  "title": "Fort Clatsop",
+  "views": 3279,
+  "author": "Glenn Scofield Williams from USA",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Fort_Clatsop_replica_2007.jpg"
+ },
+ "NM|Bandelier National Monument": {
+  "file": "photos/NM/bandelier-national-monument.webp",
+  "title": "Bandelier National Monument",
+  "views": 3244,
+  "author": "Unknown author",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bandelier_Kiva.jpg"
+ },
+ "CA|Mission San Juan Capistrano": {
+  "file": "photos/CA/mission-san-juan-capistrano.webp",
+  "title": "Mission San Juan Capistrano",
+  "views": 3232,
+  "author": "Diana Nuttman",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Jewel_of_the_Missions.jpg"
+ },
+ "ID|Shoshone Falls": {
+  "file": "photos/ID/shoshone-falls.webp",
+  "title": "Shoshone Falls",
+  "views": 3226,
+  "author": "Frank Schulenburg",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Shoshone_Falls,_Idaho.jpg"
+ },
+ "ID|Lake Coeur d'Alene": {
+  "file": "photos/ID/lake-coeur-d-alene.webp",
+  "title": "Lake Coeur d'Alene",
+  "views": 3217,
+  "author": "The original uploader was Jamidwyer at English Wikipedia .",
+  "licence": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Lakecoeurdalenebig.jpg"
+ },
+ "LA|St. Charles Streetcar Line": {
+  "file": "photos/LA/st-charles-streetcar-line.webp",
+  "title": "St. Charles Streetcar Line",
+  "views": 3217,
+  "author": "Diego Delso",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Streetcar_in_New_Orleans,_USA1.jpg"
+ },
+ "NM|Spaceport America": {
+  "file": "photos/NM/spaceport-america.webp",
+  "title": "Spaceport America",
+  "views": 3177,
+  "author": "Land Rover MENA",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Spaceport_America_terminal_-_The_Gateway_(15094090585).jpg"
+ },
+ "MT|Big Sky Resort": {
+  "file": "photos/MT/big-sky-resort.webp",
+  "title": "Big Sky Resort",
+  "views": 3176,
+  "author": "Jim from Lexington, KY, USA",
+  "licence": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Big_Sky_resort.jpg"
+ },
+ "AR|1886 Crescent Hotel": {
+  "file": "photos/AR/1886-crescent-hotel.webp",
+  "title": "Crescent Hotel (Eureka Springs, Arkansas)",
+  "views": 3170,
+  "author": "Alan Islas",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Crescent_Hotel_(cropped).jpg"
+ },
+ "MI|Porcupine Mountains": {
+  "file": "photos/MI/porcupine-mountains.webp",
+  "title": "Porcupine Mountains",
+  "views": 3169,
+  "author": "w:Flickr user Erik Abderhalden",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Porcupine_Mountains_Michigan.jpg"
+ },
+ "HI|Mauna Kea Observatories": {
+  "file": "photos/HI/mauna-kea-observatories.webp",
+  "title": "Maunakea Observatories",
+  "views": 3147,
+  "author": "Leijurv",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Mauna_Kea_Summit_2021-06-16_33_(cropped).jpg"
+ },
+ "PA|Reading Terminal Market": {
+  "file": "photos/PA/reading-terminal-market.webp",
+  "title": "Reading Terminal Market",
+  "views": 3121,
+  "author": "ajay_suresh",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Reading_Terminal_Market_(53587020195).jpg"
+ },
+ "MD|Maryland State House": {
+  "file": "photos/MD/maryland-state-house.webp",
+  "title": "Maryland State House",
+  "views": 3111,
+  "author": "Martin Falbisoner",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Maryland_State_House_from_College_Ave.JPG"
+ },
+ "IA|Effigy Mounds National Monument": {
+  "file": "photos/IA/effigy-mounds-national-monument.webp",
+  "title": "Effigy Mounds National Monument",
+  "views": 3104,
+  "author": "Archbob",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Big_bear_mound_at_Effigy_Mounds_State_Park.jpg"
+ },
+ "MS|Vicksburg National Military Park": {
+  "file": "photos/MS/vicksburg-national-military-park.webp",
+  "title": "Vicksburg National Military Park",
+  "views": 3104,
+  "author": "KaitlinRatliff",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Illinois_Monument.jpg"
+ },
+ "SD|Minuteman Missile National Historic Site": {
+  "file": "photos/SD/minuteman-missile-national-historic-site.webp",
+  "title": "Minuteman Missile National Historic Site",
+  "views": 3077,
+  "author": "Jud McCranie",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Minuteman_Missile_National_Historic_Site_Visitor_Center,_SD,_US.jpg"
+ },
+ "IL|Adler Planetarium": {
+  "file": "photos/IL/adler-planetarium.webp",
+  "title": "Adler Planetarium",
+  "views": 3024,
+  "author": "Sea Cow",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Adler_Planetarium_E.jpg"
+ },
+ "WV|West Virginia State Capitol": {
+  "file": "photos/WV/west-virginia-state-capitol.webp",
+  "title": "West Virginia State Capitol",
+  "views": 2988,
+  "author": "Quintin Soloviev",
+  "licence": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:West_Virginia_State_Capitol_building.jpg"
+ },
+ "OK|National Cowboy & Western Heritage Museum": {
+  "file": "photos/OK/national-cowboy-western-heritage-museum.webp",
+  "title": "National Cowboy & Western Heritage Museum",
+  "views": 2967,
+  "author": "Mkcowboy",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Museum-Front-Sunrise.jpg"
+ },
+ "LA|Whitney Plantation": {
+  "file": "photos/LA/whitney-plantation.webp",
+  "title": "Whitney Plantation Historic District",
+  "views": 2965,
+  "author": "Bill Leiser",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Big_House_-_Whitney_Plantation_Historic_District_-_2016.jpg"
+ },
+ "NV|Bellagio Fountains": {
+  "file": "photos/NV/bellagio-fountains.webp",
+  "title": "Fountains of Bellagio",
+  "views": 2963,
+  "author": "Kashyap Hosdurga",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bellagio_Fountain.jpg"
+ },
+ "IN|West Baden Springs Hotel": {
+  "file": "photos/IN/west-baden-springs-hotel.webp",
+  "title": "West Baden Springs Hotel",
+  "views": 2951,
+  "author": "Quentin Melson",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:West_Baden_Springs_Hotel,_2024.jpg"
+ },
+ "WI|Little White Schoolhouse": {
+  "file": "photos/WI/little-white-schoolhouse.webp",
+  "title": "Little White Schoolhouse",
+  "views": 2934,
+  "author": "Jonathunder",
+  "licence": "GFDL 1.2",
+  "source": "https://commons.wikimedia.org/wiki/File:LittleWhiteSchoolhouse.jpg"
+ },
+ "OK|Golden Driller": {
+  "file": "photos/OK/golden-driller.webp",
+  "title": "Golden Driller",
+  "views": 2915,
+  "author": "Timdayf5",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Golden_Driller.jpg"
+ },
+ "VT|Vermont State House": {
+  "file": "photos/VT/vermont-state-house.webp",
+  "title": "Vermont State House",
+  "views": 2911,
+  "author": "Harrison Keely",
+  "licence": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Vermont_State_House_in_Montpelier_is_the_state_capitol_building_03.jpg"
+ },
+ "RI|Rhode Island State House": {
+  "file": "photos/RI/rhode-island-state-house.webp",
+  "title": "Rhode Island State House",
+  "views": 2897,
+  "author": "Beyond My Ken",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2021_Rhode_Island_State_House_from_east.jpg"
+ },
+ "AK|Kenai Fjords National Park": {
+  "file": "photos/AK/kenai-fjords-national-park.webp",
+  "title": "Kenai Fjords National Park",
+  "views": 2872,
+  "author": "NPS",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Kenai_Fjords_coast.jpg"
+ },
+ "ME|Moosehead Lake": {
+  "file": "photos/ME/moosehead-lake.webp",
+  "title": "Moosehead Lake",
+  "views": 2869,
+  "author": "Unknown author Unknown author",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Mouth_of_Moose_River_from_Mount_Kineo.jpg"
+ },
+ "ME|Cadillac Mountain": {
+  "file": "photos/ME/cadillac-mountain.webp",
+  "title": "Cadillac Mountain",
+  "views": 2834,
+  "author": "Fredlyfish4",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cadillac_Mountain_from_Champlain_Mountain_-_panoramio.jpg"
+ },
+ "LA|St. Louis Cemetery No. 1": {
+  "file": "photos/LA/st-louis-cemetery-no-1.webp",
+  "title": "Saint Louis Cemetery",
+  "views": 2823,
+  "author": "John Durkin",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:All_Saints_Day_in_New_Orleans_--_Decorating_the_Tombs.jpg"
+ },
+ "WV|Seneca Rocks": {
+  "file": "photos/WV/seneca-rocks.webp",
+  "title": "Seneca Rocks",
+  "views": 2813,
+  "author": "Jarek Tuszyński",
+  "licence": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Seneca_Rocks_-_front_1.jpg"
+ },
+ "UT|Utah State Capitol": {
+  "file": "photos/UT/utah-state-capitol.webp",
+  "title": "Utah State Capitol",
+  "views": 2794,
+  "author": "Andrew Smith from Seattle, WA, USA",
+  "licence": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Utah_State_Capitol,_Salt_Lake_City_(7631480380)_(cropped).jpg"
+ },
+ "NJ|Thomas Edison National Historical Park": {
+  "file": "photos/NJ/thomas-edison-national-historical-park.webp",
+  "title": "Thomas Edison National Historical Park",
+  "views": 2791,
+  "author": "Jim.henderson",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Edison_labs_Main_St_Lakeside_Av_jeh.jpg"
  }
 }
