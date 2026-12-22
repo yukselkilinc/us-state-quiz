@@ -324,6 +324,23 @@ button.crow{display:flex;width:100%;text-align:left;font:inherit;color:inherit;b
  .lm-found b{font-size:21px}
 }
 
-.lm-pic{display:block;width:100%;height:clamp(130px,26vh,300px);object-fit:cover;border-radius:12px;cursor:zoom-in}
-.lm-thumb{flex:none;width:64px;height:48px;object-fit:cover;border-radius:8px;cursor:zoom-in}
+/* photos are always shown whole: in the quiz the picture takes all the room the name and choices leave */
+.quiz .card.clue.land:has(.lm-pic){flex:1 1 0;min-height:250px;max-height:560px;overflow:hidden;display:flex;flex-direction:column;padding:10px}
+.lm-pic{display:block;flex:1 1 0px;width:100%;height:0;min-height:0;object-fit:contain;cursor:zoom-in}
+.land:has(.lm-pic) .ask{margin-bottom:6px}
+.land:has(.lm-pic) .lm-clue{font-size:clamp(20px,5.6vw,30px);padding:8px 0 0}
+.lm-thumb{flex:none;width:96px;height:72px;object-fit:contain;border-radius:8px;background:#0000000a;cursor:zoom-in}
 #viewer img[src^="photos/"]{border-radius:10px}
+@media (max-height:700px){.quiz .card.clue.land:has(.lm-pic){min-height:200px}.lm-found .lm-thumb{width:80px;height:56px}}
+@media (hover:hover) and (pointer:fine) and (min-width:900px) and (min-height:521px){
+ /* picture on the left at the full height of the screen, the four choices beside it */
+ .screen.play.quiz:has(.lm-pic){max-width:1500px}
+ .quiz .body:has(.lm-pic){display:grid;grid-template-columns:minmax(0,1fr) clamp(260px,22vw,340px);grid-template-rows:minmax(0,1fr);column-gap:16px}
+ .quiz .card.clue.land:has(.lm-pic){max-height:none;min-height:0}
+ .quiz .body:has(.lm-pic) .choices{grid-template-columns:1fr;align-content:center}
+ .land:has(.lm-pic) .lm-clue{font-size:clamp(28px,4vh,40px)}
+ .quiz:has(.lm-pic) .choice{min-height:84px}
+ .lm-thumb{width:168px;height:112px}
+ .lm-found .lm-thumb{width:240px;height:150px}
+ #viewer img[src^="photos/"]{width:min(100%,1000px);height:72vh;max-height:72%}
+}
