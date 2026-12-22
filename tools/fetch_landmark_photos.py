@@ -18,12 +18,14 @@ def get(url, raw=False):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': AGENT}), timeout=60) as r:
                 data = r.read()
-            time.sleep(0.2)
+            time.sleep(1)
             return data if raw else json.loads(data)
         except urllib.error.HTTPError as e:
             if e.code not in (429, 500, 502, 503) or attempt == 5:
                 raise
-            time.sleep(int(e.headers.get('Retry-After') or 0) or 5 * 2 ** attempt)
+            wait = int(e.headers.get('Retry-After') or 0) or 5 * 2 ** attempt
+            print(f'HTTP {e.code}, waiting {wait}s', flush=True)
+            time.sleep(wait)
         except (urllib.error.URLError, TimeoutError):
             if attempt == 5:
                 raise
@@ -51,25 +53,47 @@ def landmarks():
 def states():
     return dict(re.findall(r'"a":"(\w\w)","n":"([^"]+)"', open('data.js', encoding='utf-8').read()))
 
-PROPS = dict(prop='pageimages|extracts|pageviews|pageprops', piprop='name', pilicense='free',
+PROPS = dict(prop='pageimages|extracts|pageprops', piprop='name', pilicense='free',
              exintro=1, explaintext=1, exlimit='max', ppprop='disambiguation', redirects=1)
 
-def pages(**params):
-    """All pages of one query, following continuation so no property is missing."""
-    found, cont = {}, {}
+def query(**params):
+    """One query, following continuation so no property is missing. Returns (pages by title, title renames)."""
+    found, renamed, cont = {}, {}, {}
     while True:
-        params_now = dict(PROPS, **params, **cont, action='query', format='json', formatversion='2')
-        data = get(API + '?' + urllib.parse.urlencode(params_now))
-        for p in data.get('query', {}).get('pages', []):
+        data = get(API + '?' + urllib.parse.urlencode(dict(params, **cont, action='query', format='json', formatversion='2')))
+        q = data.get('query', {})
+        for r in q.get('normalized', []) + q.get('redirects', []):
+            renamed[r['from']] = r['to']
+        for p in q.get('pages', []):
             old = found.setdefault(p['title'], {})
             for k, v in p.items():
                 if isinstance(v, dict):
                     old.setdefault(k, {}).update(v)
+                elif isinstance(v, list):
+                    old.setdefault(k, []).extend(v)
                 else:
                     old[k] = v
         if 'continue' not in data:
-            return sorted(found.values(), key=lambda p: p.get('index', 0))
+            return found, renamed
         cont = data['continue']
+
+def by_title(titles, size, **params):
+    """{asked title: page}, asking for many titles in one request."""
+    out, titles = {}, sorted(set(titles))
+    for i in range(0, len(titles), size):
+        batch = titles[i:i + size]
+        found, renamed = query(titles='|'.join(batch), **params)
+        for asked in batch:
+            t = asked
+            for _ in range(4):
+                t = renamed.get(t, t)
+            if t in found:
+                out[asked] = found[t]
+    return out
+
+def search(text):
+    found, _ = query(generator='search', gsrsearch=text, gsrlimit=5, **PROPS)
+    return sorted(found.values(), key=lambda p: p.get('index', 0))
 
 def usable(page, name, state, forced):
     if page.get('missing') or 'disambiguation' in page.get('pageprops', {}):
@@ -80,29 +104,31 @@ def usable(page, name, state, forced):
         return True
     return state in page.get('extract', '') and bool(words(name) & words(page['title']))
 
-def resolve(st, name, city, state, override):
-    short = re.sub(r' \(.*\)$', '', name)
-    if override:
-        for p in pages(titles=override):
-            if usable(p, short, state, True):
-                return p
-        return None
-    for query in (dict(titles=short), dict(generator='search', gsrsearch=f'{short} {city} {state}', gsrlimit=5),
-                  dict(generator='search', gsrsearch=f'{short} {state}', gsrlimit=5)):
-        for p in pages(**query):
+def short_name(name):
+    return re.sub(r' \(.*\)$', '', name)
+
+def resolve(name, city, state):
+    short = short_name(name)
+    for text in (f'{short} {city} {state}', f'{short} {state}'):
+        for p in search(text):
             if usable(p, short, state, False):
                 return p
     return None
 
-def credit(file):
-    q = api(titles='File:' + file, prop='imageinfo', iiprop='url|extmetadata', iiurlwidth=500)
-    info = q['pages'][0]['imageinfo'][0]
-    meta = info.get('extmetadata', {})
-    value = lambda k: ' '.join(html.unescape(re.sub(r'<[^>]+>', ' ', str(meta.get(k, {}).get('value', '')))).split())
-    licence = value('LicenseShortName')
-    if not FREE.search(licence):
-        return None
-    return info['thumburl'], value('Artist')[:80] or 'Unknown author', licence, info['descriptionurl']
+def credits(files):
+    """{file: (thumbnail url, author, licence, source page)} for the freely licensed ones."""
+    info = by_title(['File:' + f for f in files], 40, prop='imageinfo', iiprop='url|extmetadata', iiurlwidth=500)
+    out = {}
+    for f in files:
+        if not info.get('File:' + f, {}).get('imageinfo'):
+            continue
+        i = info['File:' + f]['imageinfo'][0]
+        meta = i.get('extmetadata', {})
+        value = lambda k: ' '.join(html.unescape(re.sub(r'<[^>]+>', ' ', str(meta.get(k, {}).get('value', '')))).split())
+        licence = value('LicenseShortName')
+        if FREE.search(licence):
+            out[f] = i['thumburl'], value('Artist')[:80] or 'Unknown author', licence, i['descriptionurl']
+    return out
 
 def slug(t):
     return re.sub(r'[^a-z0-9]+', '-', plain(t)).strip('-')
@@ -135,47 +161,65 @@ def write(done):
 def main():
     names, overrides = states(), json.load(open('tools/photo_overrides.json', encoding='utf-8'))
     done = json.load(open('tools/photo_report.json', encoding='utf-8')) if os.path.exists('tools/photo_report.json') else {}
-    todo, everything = [], list(landmarks())
+    everything = list(landmarks())
     keys = {f'{st}|{name}' for st, name, _ in everything}
     done = {k: v for k, v in done.items() if k in keys and overrides.get(k, v['title']) == v['title']}
-
     matches = json.load(open(MATCHES, encoding='utf-8')) if os.path.exists(MATCHES) else {}
     matches = {k: v for k, v in matches.items() if k in keys and overrides.get(k, v[1]) == v[1]}
-
-    print(f'Matching {len(everything) - len(done)} landmarks to articles', flush=True)
     write(done)
-    for st, name, city in everything:
-        key = f'{st}|{name}'
-        if key in done or overrides.get(key, '') is None:      # null in the overrides = no photo wanted
-            continue
-        if key in matches:
-            todo.append((matches[key][0], key, *matches[key][1:]))
-            continue
+
+    # null in the overrides = no photo wanted
+    need = [(st, name, city, f'{st}|{name}') for st, name, city in everything
+            if f'{st}|{name}' not in done and f'{st}|{name}' not in matches and overrides.get(f'{st}|{name}', '') is not None]
+    print(f'Matching {len(need)} landmarks to articles', flush=True)
+    # 1. the exact titles, twenty to a request
+    exact = by_title([overrides.get(key) or short_name(name) for _, name, _, key in need], 20, **PROPS)
+    left = []
+    for st, name, city, key in need:
+        forced = overrides.get(key)
+        p = exact.get(forced or short_name(name))
+        if p and usable(p, short_name(name), names[st], bool(forced)):
+            matches[key] = [0, p['title'], p['pageimage']]
+        elif not forced:
+            left.append((st, name, city, key))
+        else:
+            print('no match', key, flush=True)
+    save_matches(matches)
+    checkpoint()
+    # 2. search for the rest, one at a time
+    print(f'Searching for {len(left)}', flush=True)
+    for n, (st, name, city, key) in enumerate(left, 1):
         try:
-            p = resolve(st, name, city, names[st], overrides.get(key))
+            p = resolve(name, city, names[st])
         except Exception as e:
             print('ERROR', key, e, flush=True)
             continue
-        if not p:
+        if p:
+            matches[key] = [0, p['title'], p['pageimage']]
+        else:
             print('no match', key, flush=True)
-            continue
-        views = sum(v or 0 for v in p.get('pageviews', {}).values())
-        todo.append((views, key, p['title'], p['pageimage']))
-        matches[key] = [views, p['title'], p['pageimage']]
-        if len(matches) % 100 == 0:
+        if n % 50 == 0:
             save_matches(matches)
             checkpoint()
-            print(f'matched {len(matches)}', flush=True)
-
+            print(f'searched {n}', flush=True)
     save_matches(matches)
     checkpoint()
 
+    # 3. how popular each article is
+    views = by_title([v[1] for k, v in matches.items() if k not in done], 50, prop='pageviews', redirects=1)
+    for v in matches.values():
+        if v[1] in views:
+            v[0] = sum(x or 0 for x in views[v[1]].get('pageviews', {}).values())
+    save_matches(matches)
+    checkpoint()
+    todo = [(v[0], k, v[1], v[2]) for k, v in matches.items() if k not in done]
     todo.sort(key=lambda t: (-t[0], t[1]))
     print(f'Downloading {len(todo)} photos, most popular first', flush=True)
+    licences = credits([t[3] for t in todo])
     for n, (views, key, title, file) in enumerate(todo, 1):
         st, name = key.split('|')
         try:
-            c = credit(file)
+            c = licences.get(file)
             if not c:
                 print('not free', key, file, flush=True)
                 continue
