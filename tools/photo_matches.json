@@ -444,6 +444,11 @@
 "Lombard Street (San Francisco)",
 "Lombard_Street_2020.jpg"
 ],
+"CA|Manzanar National Historic Site": [
+0,
+"List of inmates of Manzanar",
+"SueEmbrey.jpg"
+],
 "CA|McWay Falls, Big Sur": [
 1907,
 "McWay Falls",
@@ -464,6 +469,11 @@
 "Pinnacles National Park",
 "Rock_formations_at_Pinnacles_National_Park.jpg"
 ],
+"CA|RMS Queen Mary": [
+0,
+"RMS Queen Elizabeth",
+"RMS_Queen_Elizabeth_at_Southampton_1967_(3).jpg"
+],
 "CA|Redwood National and State Parks": [
 12659,
 "Redwood National and State Parks",
@@ -473,6 +483,16 @@
 7257,
 "Rodeo Drive",
 "Rodeo_Drive,_Beverly_Hills,_LA,_CA,_jjron_21.03.2012.jpg"
+],
+"CA|Rose Bowl": [
+0,
+"Rose Bowl (stadium)",
+"2018.06.17_Over_the_Rose_Bowl,_Pasadena,_CA_USA_0039_(42855669451)_(cropped).jpg"
+],
+"CA|Santa Cruz Beach Boardwalk": [
+0,
+"Mission Santa Cruz",
+"MissionSantaCruzCalifornia.jpg"
 ],
 "CA|Santa Monica Pier": [
 7175,
@@ -509,6 +529,11 @@
 "Yosemite National Park",
 "Half_Dome_with_Eastern_Yosemite_Valley_(50MP).jpg"
 ],
+"CO|16th Street (formerly the 16th Street Mall)": [
+0,
+"16th Street (Denver)",
+"2006-04-23_-_16th_Street_Mall_from_D&F_Tower.jpg"
+],
 "CO|Bent's Old Fort": [
 1920,
 "Bent's Old Fort National Historic Site",
@@ -518,6 +543,11 @@
 5454,
 "Black Canyon of the Gunnison National Park",
 "Black_Canyon_and_Gunnison_River_2008.jpg"
+],
+"CO|Coors Field": [
+0,
+"Coors Light",
+"Can_Coors_Light.jpg"
 ],
 "CO|Dinosaur National Monument": [
 5335,
@@ -609,6 +639,11 @@
 "Gillette Castle State Park",
 "GilletteCastleCT(4)_AM_1504_Vibrant.jpg"
 ],
+"CT|Harriet Beecher Stowe Center": [
+0,
+"Harriet Beecher Stowe House (Hartford, Connecticut)",
+"Stowe_Center_for_Literary_Activism_(55618577734).jpg"
+],
 "CT|Kent Falls State Park": [
 352,
 "Kent Falls State Park",
@@ -628,6 +663,11 @@
 9080,
 "Mohegan Sun",
 "Mohegan_Sun_3.jpg"
+],
+"CT|Mystic Aquarium": [
+0,
+"Mystic, Connecticut",
+"Mystic,_Connecticut_aerial_view.jpg"
 ],
 "CT|Mystic Seaport Museum": [
 2094,
@@ -654,6 +694,21 @@
 "Sleeping Giant (Connecticut)",
 "SlGiant.jpg"
 ],
+"CT|Submarine Force Museum and USS Nautilus": [
+0,
+"USS Nautilus (SSN-571)",
+"USS_Nautilus_SSN-571_-underway.jpg"
+],
+"CT|The Glass House": [
+0,
+"Urban Glass House",
+"Urban_Glass_House_(55381213065).jpg"
+],
+"CT|Yale University Harkness Tower": [
+0,
+"Harkness Tower",
+"Harkness_Tower_in_full.jpg"
+],
 "DE|Air Mobility Command Museum": [
 784,
 "Air Mobility Command Museum",
@@ -668,6 +723,11 @@
 650,
 "Cape Henlopen State Park",
 "Cape_Henlopen_State_Park_beach_looking_north_July_2022.jpeg"
+],
+"DE|Dover Motor Speedway": [
+0,
+"Bally's Dover",
+"President_Trump's_First_100_Days-_13_(34252546461).jpg"
 ],
 "DE|First State National Historical Park (New Castle Court House)": [
 436,
@@ -689,6 +749,11 @@
 "John Dickinson House",
 "John_Dickinson_Mansion,_Kitts_Hummock_Road,_off_State_Road_68,_0.3_mile_east_of_intersection_with_State_Route_113,_(Kent_County,_Delaware).jpg"
 ],
+"DE|Johnson Victrola Museum": [
+0,
+"Eldridge R. Johnson",
+"Eldridge_Reeves_Johnson.jpg"
+],
 "DE|Nemours Estate": [
 1624,
 "Nemours Estate",
@@ -699,6 +764,11 @@
 "Old State House (Dover, Delaware)",
 "Old_State_House,_Dover,_March_2013.jpg"
 ],
+"DE|Rehoboth Beach Boardwalk": [
+0,
+"Rehoboth Beach, Delaware",
+"Rehoboth_Beach_boardwalk_looking_north_toward_Rehoboth_Avenue.jpg"
+],
 "DE|Winterthur Museum and Gardens": [
 4567,
 "Winterthur Museum, Garden and Library",
@@ -708,6 +778,11 @@
 369,
 "Zwaanendael Museum",
 "The_Zwaanendael_Museum_in_Lewes,_Delaware.jpg"
+],
+"FL|Art Deco Historic District, South Beach": [
+0,
+"South Beach",
+"Ocean_drive_day_2009j.JPG"
 ],
 "FL|Biscayne National Park": [
 6000,
@@ -734,10 +809,20 @@
 "Castillo de San Marcos",
 "Aerial_view_of_the_Castillo_de_San_Marcos,_St._Augustine,_FL_2025-05-20.jpg"
 ],
+"FL|Daytona International Speedway": [
+0,
+"Daytona Beach International Airport",
+"Aerial_view_of_runway_7R,_Daytona_Beach_International_Airport,_2007-11-03.jpg"
+],
 "FL|Dry Tortugas National Park": [
 14679,
 "Dry Tortugas National Park",
 "Fort-Jefferson_Dry-Tortugas.jpg"
+],
+"FL|Ernest Hemingway Home": [
+0,
+"Ernest Hemingway House",
+"Hemingwayhouse.jpg"
 ],
 "FL|Everglades National Park": [
 15993,
@@ -748,6 +833,16 @@
 1326,
 "John Pennekamp Coral Reef State Park",
 "Fish_and_corals_in_John_Pennekamp_Marine_Park_(2351507031).jpg"
+],
+"FL|Kennedy Space Center Visitor Complex": [
+0,
+"Kennedy Space Center Launch Complex 39",
+"NASA’s_SLS_and_SpaceX’s_Falcon_9_at_Launch_Complex_39A_&_39B_(KSC-20220406-PH-JBP01-0001).jpg"
+],
+"FL|LEGOLAND Florida": [
+0,
+"Winter Haven, Florida",
+"Winter_haven_city_hall_winter_haven_florida.jpg"
 ],
 "FL|Salvador Dalí Museum": [
 4549,
@@ -789,6 +884,11 @@
 "Walt Disney World",
 "Cinderella_Castle,_Magic_Kingdom_(2026)_(square_crop).jpg"
 ],
+"FL|Wynwood Walls": [
+0,
+"Wynwood",
+"Midtownmiamicenter.jpg"
+],
 "GA|Amicalola Falls": [
 2419,
 "Amicalola Falls",
@@ -804,15 +904,40 @@
 "Augusta National Golf Club",
 "AugustaNationalMastersLogoFlowers.jpg"
 ],
+"GA|Centennial Olympic Park": [
+0,
+"Centennial Olympic Stadium",
+"Athletics_venue_during_the_1996_Paralympic_Games.jpg"
+],
+"GA|Cumberland Island National Seashore": [
+0,
+"Cumberland Island",
+"Cumberland_Island_Georgia_aerial_March_2019.jpg"
+],
+"GA|Forsyth Park Fountain": [
+0,
+"Forsyth Park",
+"Forsyth_fountain_2019.jpeg"
+],
 "GA|Fort Pulaski National Monument": [
 3770,
 "Fort Pulaski National Monument",
 "FtPulaskiInside.jpg"
 ],
+"GA|Fox Theatre": [
+0,
+"Fox Theatre (Atlanta)",
+"Fox_Theatre,_Atlanta_(2024)-104A8449.jpg"
+],
 "GA|Georgia Aquarium": [
 15154,
 "Georgia Aquarium",
 "Georgia_Aquarium_Jan_2006.jpg"
+],
+"GA|Helen Alpine Village": [
+0,
+"Helen, Georgia",
+"Downtown_Helen,_Georgia,_designed_to_resemble_a_Bavarian_alpine_village_46.jpg"
 ],
 "GA|Jimmy Carter National Historical Park": [
 3535,
@@ -864,6 +989,21 @@
 "World of Coca-Cola",
 "World_of_Coca_Cola_2015-04-09.jpg"
 ],
+"HI|Byodo-In Temple": [
+0,
+"Hsu Yun Temple",
+"Hsu_Yun_Temple_(2854539040).jpg"
+],
+"HI|Diamond Head": [
+0,
+"Diamond Head, Hawaii",
+"Diamond_Head_Hawaii_From_Round_Top_Rd.JPG"
+],
+"HI|Dole Plantation": [
+0,
+"James Dole",
+"James_Drummond_Dole.jpg"
+],
 "HI|Haleakalā National Park": [
 6965,
 "Haleakalā National Park",
@@ -878,6 +1018,11 @@
 5556,
 "Hawaiʻi Volcanoes National Park",
 "Pāhoehoe_and_Aa_flows_at_Hawaii.jpg"
+],
+"HI|King Kamehameha Statue": [
+0,
+"Kamehameha I",
+"Louis_Choris_(1795-1828)_-_Kamehameha,_King_of_the_Sandwich_Islands_by_Louis_Choris,_(Russian),_pen_and_watercolor.jpg"
 ],
 "HI|Lahaina Banyan Tree": [
 3934,
@@ -904,6 +1049,11 @@
 "Puʻuhonua o Hōnaunau National Historical Park",
 "Puʻuhonua_o_Hōnaunau.jpg"
 ],
+"HI|Road to Hāna": [
+0,
+"Hāna Highway",
+"Hana_Highway_Millennium_Trail_Monument_and_Hana_Highway_Zero-Mile_Marker.jpg"
+],
 "HI|Waikīkī Beach": [
 10868,
 "Waikīkī",
@@ -913,6 +1063,11 @@
 2717,
 "Waimea Canyon State Park",
 "Waimea_Canyon_mar_2010.jpg"
+],
+"HI|ʻAkaka Falls": [
+0,
+"ʻAkaka Falls State Park",
+"Akaka_falls_dllu.jpg"
 ],
 "HI|ʻIolani Palace": [
 14328,
@@ -974,6 +1129,11 @@
 "Villisca axe murders",
 "Josiah_B._and_Sara_Moore_House_-_NRHP97001471_-_Villisca_-_Montgomery_County_-_Iowa_-10-23-2016.jpg"
 ],
+"ID|Boise State's blue turf (Albertsons Stadium)": [
+0,
+"Boise State University",
+"Administration_Building_seen_from_Friendship_Bridge.jpg"
+],
 "ID|Bruneau Dunes State Park": [
 670,
 "Bruneau Dunes State Park",
@@ -988,6 +1148,11 @@
 5240,
 "Craters of the Moon National Monument and Preserve",
 "CratersDrone1.jpg"
+],
+"ID|EBR-I Atomic Museum": [
+0,
+"Experimental Breeder Reactor I",
+"EBR-1,_August_2012.jpg"
 ],
 "ID|Hells Canyon": [
 8164,
@@ -1029,6 +1194,11 @@
 "Perrine Bridge",
 "U.S._Highway_93_bridge_from_within_Snake_River_Canyon.jpeg"
 ],
+"ID|Sawtooth Mountains": [
+0,
+"Sawtooth Range (Idaho)",
+"Sawtooth_Range.JPG"
+],
 "ID|Shoshone Falls": [
 3226,
 "Shoshone Falls",
@@ -1038,6 +1208,11 @@
 2480,
 "Silverwood Theme Park",
 "Roller_Coaster_Alley_(50039116606).jpg"
+],
+"ID|Sun Valley Resort": [
+0,
+"Sun Valley, Idaho",
+"Baldmountainid.jpg"
 ],
 "IL|Abraham Lincoln Presidential Library and Museum": [
 2413,
@@ -1049,6 +1224,16 @@
 "Adler Planetarium",
 "Adler_Planetarium_E.jpg"
 ],
+"IL|Art Institute of Chicago": [
+0,
+"Illinois Institute of Art – Chicago",
+"MDA_City_Apartments_76_(6541640163).jpg"
+],
+"IL|Buckingham Fountain": [
+0,
+"Harris Bank Fountain",
+"Chicago,_Illinois_(2026)_-_536.jpg"
+],
 "IL|Cahokia Mounds": [
 57909,
 "Cahokia",
@@ -1059,10 +1244,20 @@
 "Chicago Water Tower",
 "The_Chicago_Water_Tower.jpg"
 ],
+"IL|Field Museum": [
+0,
+"Illinois Field",
+"Illinois_Field_Champaign_IL.jpg"
+],
 "IL|Frank Lloyd Wright Home and Studio": [
 5375,
 "Frank Lloyd Wright Home and Studio",
 "FLW_home_and_studio.jpg"
+],
+"IL|Garden of the Gods, Shawnee National Forest": [
+0,
+"Shawnee National Forest",
+"Garden_of_the_Gods_Sunset.jpg"
 ],
 "IL|Lincoln Home National Historic Site": [
 2754,
@@ -1124,6 +1319,11 @@
 "The Children's Museum of Indianapolis",
 "The_Children's_Museum_of_Indianapolis_Logo_(2010).jpg"
 ],
+"IN|Columbus modern architecture (Miller House)": [
+0,
+"Columbus, Indiana",
+"Stewart-bridge-1933328.jpg"
+],
 "IN|George Rogers Clark National Historical Park": [
 694,
 "George Rogers Clark National Historical Park",
@@ -1158,6 +1358,16 @@
 418,
 "Marengo Cave",
 "Marengo_Cave_formations.JPG"
+],
+"IN|Notre Dame Golden Dome": [
+0,
+"Basilica of the Sacred Heart (Notre Dame)",
+"Basilica_of_the_Sacred_Heart,_ND_-_front_view.jpg"
+],
+"IN|Soldiers and Sailors Monument": [
+0,
+"Soldiers' and Sailors' Monument (Indianapolis)",
+"Monument_Circle,_Indianapolis,_Indiana,_USA.jpg"
 ],
 "IN|Studebaker National Museum": [
 714,
