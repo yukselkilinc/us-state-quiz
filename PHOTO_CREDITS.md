@@ -102,3 +102,103 @@ From Wikimedia Commons, resized to 500 px wide and converted to WebP.
 - IL: Lincoln's Tomb: [CC BY-SA 2.5](https://commons.wikimedia.org/wiki/File:Abraham_Lincoln_Tomb_Springfield_Illiois.jpg), David Jones
 - OH: Cedar Point: [CC BY 4.0](https://commons.wikimedia.org/wiki/File:Gatekeeper_at_Cedar_Point_entrance_2025_(cropped).jpg), Jeremy Thompson
 - NC: USS North Carolina Battleship Memorial: [Public domain](https://commons.wikimedia.org/wiki/File:USS_North_Carolina_NYNY_11306-6-46.jpg), "USN (United States Navy) photo courtesy of David Buell. Caption is NYNY # 11306
+- NM: Loretto Chapel: [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Loretto_Chapel_Ext.jpg), User:Camerafiend
+- AL: Bryant-Denny Stadium: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Bryant%E2%80%93Denny_Stadium,_Tuscaloosa_AL,_North_view_20160714_1.jpg), DXR
+- CA: Dodger Stadium: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Dodger_Stadium_and_Chavez_Ravine_far_view,_Chicago_Cubs_at_Los_Angeles_Dodgers,_(April_12,_2025).jpg), Spatms
+- FL: Seven Mile Bridge: [Attribution](https://commons.wikimedia.org/wiki/File:Seven_mile_bridge.jpg), Tinsley Advertising
+- WY: Jackson Hole: [Public domain](https://commons.wikimedia.org/wiki/File:Barns_grand_tetons.jpg), Jon Sullivan, PD Photo.
+- WY: Grand Teton National Park: [Public domain](https://commons.wikimedia.org/wiki/File:Barns_grand_tetons.jpg), Jon Sullivan, PD Photo.
+- NJ: American Dream Mall: [CC BY 4.0](https://commons.wikimedia.org/wiki/File:American_Dream_Mall,_Drone_Aerial_at_NJ-3_(May_2026).jpg), MiracleMiles
+- VA: Chesapeake Bay Bridge-Tunnel: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:2017-07-12_11_23_10_View_south_along_U.S._Route_13_(Chesapeake_Bay_Bridge-Tunnel)_crossing_the_North_Channel_of_the_Chesapeake_Bay_in_Northampton_County,_Virginia.jpg), Famartin
+- TX: Big Bend National Park: [CC BY-SA 2.0](https://commons.wikimedia.org/wiki/File:Canyon,_Rio_Grande,_Texas.jpeg), Michael from Minnesota (@Michael)
+- NY: National Baseball Hall of Fame: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:National_Baseball_Hall_of_Fame_and_Museum,_Cooperstown,_NY.jpg), Kenneth C. Zirkel
+- ME: Acadia National Park: [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Acadia_National_Park_02.JPG), Plh1234us
+- PA: Independence Hall: [CC BY-SA 2.5](https://commons.wikimedia.org/wiki/File:Independence_Hall.jpg), Rdsmith4
+- UT: Arches National Park (Delicate Arch): [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Delicate_arch_sunset.jpg), Palacemusic
+- MI: Renaissance Center: [Public domain](https://commons.wikimedia.org/wiki/File:Renaissance_Center,_Detroit,_Michigan_from_S_2014-12-07.jpg), Crisco 1492
+- NC: Great Smoky Mountains National Park: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:View_atop_Cliff_Tops_on_Mount_LeConte,_GSMNP,_TN.jpg), AppalachianCentrist
+- TN: Great Smoky Mountains National Park: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:View_atop_Cliff_Tops_on_Mount_LeConte,_GSMNP,_TN.jpg), AppalachianCentrist
+- NM: Meow Wolf: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Detail_from_%22Becoming_Human%22_sculpture_at_Meow_Wolf.jpg), Parker Higgins
+- WI: House on the Rock: [CC0](https://commons.wikimedia.org/wiki/File:House_on_the_Rock_2.jpg), Wikideas1
+- AZ: Grand Canyon National Park: [CC BY-SA 2.0](https://commons.wikimedia.org/wiki/File:Dawn_on_the_S_rim_of_the_Grand_Canyon_(8645178272).jpg), Murray Foubister
+- CA: Griffith Observatory: [CC BY 2.5](https://commons.wikimedia.org/wiki/File:Griffith_observatory_2006.jpg), Matthew Field
+- FL: Everglades National Park: [Public domain](https://commons.wikimedia.org/wiki/File:Sunset_over_the_River_of_Grass,_NPSphoto,_G.Gardner_(9255157507).jpg), Everglades NPS from Homestead, Florida, United States
+- WA: Grand Coulee Dam: [CC BY 3.0](https://commons.wikimedia.org/wiki/File:Grand_Coulee_Dam_Panorama.jpg), Farwestern Photo by Gregg M. Erickson
+- CO: Mesa Verde National Park: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Cliff_Palace-Colorado-Mesa_Verde_NP.jpg), Tobi 87
+- WA: Olympic National Park: [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Cedar_Creek_Abbey_Island_Ruby_Beach.jpg), Adbar
+- GA: Georgia Aquarium: [CC BY 2.5](https://commons.wikimedia.org/wiki/File:Georgia_Aquarium_Jan_2006.jpg), Diliff
+- FL: Universal Orlando Resort: [CC BY 4.0](https://commons.wikimedia.org/wiki/File:Universal_Orlando_Resort.jpg), Kev Cook
+- NM: Taos Pueblo: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Taos_Pueblo_2017-05-05.jpg), John Mackenzie Burke
+- KY: Ark Encounter: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Noah%27s_Ark_Encounter.jpg), Kaleeb18
+- FL: Dry Tortugas National Park: [Public domain](https://commons.wikimedia.org/wiki/File:Fort-Jefferson_Dry-Tortugas.jpg), U.S. National Park Service
+- VA: Marine Corps War Memorial (Iwo Jima): [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:2018-10-31_15_25_21_The_west_side_of_the_Marine_Corps_War_Memorial_in_Arlington_County,_Virginia.jpg), Famartin
+- GA: Okefenokee Swamp: [Public domain](https://commons.wikimedia.org/wiki/File:Aerial_view_of_wetlands_in_Okefenokee.jpg), Ryan Hagerty
+- HI: ʻIolani Palace: [CC BY-SA 2.0](https://commons.wikimedia.org/wiki/File:Iolani_Palace_(51872681413).jpg), Gage Skidmore from Surprise, AZ, United States of America
+- LA: French Quarter and Bourbon Street: [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:French_Quarter,_looking_north_with_Mississippi_River_to_the_right_2011.jpg), Chris Litherland
+- PA: Hersheypark: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Hersheypark_Entrance_10-2-2022.jpg), Hmich176
+- MN: Paisley Park: [CC BY 3.0](https://commons.wikimedia.org/wiki/File:20150502-PaisleyParkStudio.jpg), Bobak Ha'Eri
+- VT: Trapp Family Lodge: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Trapp_Family_Lodge_2014.jpg), Royalbroil
+- NM: White Sands National Park: [Public domain](https://commons.wikimedia.org/wiki/File:White_Sands_National_Park_visitor_center_and_native_plant_garden,_New_Mexico,_United_States.jpg), uncredited National Park Service employee
+- RI: Marble House: [Public domain](https://commons.wikimedia.org/wiki/File:Marble_House,_Newport_RI.jpg), dchelyadnik@yahoo.com
+- UT: Bonneville Salt Flats: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Sunset_at_Salt_Flats.jpg), Asibasm
+- GA: Augusta National Golf Club: [CC BY 2.0](https://commons.wikimedia.org/wiki/File:AugustaNationalMastersLogoFlowers.jpg), pocketwiley
+- CA: Lombard Street: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Lombard_Street_2020.jpg), Christopher Michel
+- TN: Ryman Auditorium: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Ryman_Auditorium.jpg), Daniel Schwen
+- NM: Carlsbad Caverns National Park: [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Carlsbad_Interior_Formations.jpg), Eric Guinther, User:Marshman
+- CA: Redwood National and State Parks: [CC BY-SA 2.0](https://commons.wikimedia.org/wiki/File:Redwood_National_Park,_fog_in_the_forest.jpg), Michael Schweppe
+- AZ: Petrified Forest National Park: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Jasper_Forest_at_Petrified_Forest_NP_in_AZ_12.jpg), Jeffhollett
+- SD: Badlands National Park: [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:MK00609_Badlands.jpg), Martin Kraft
+- AZ: Glen Canyon Dam: [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Glen_Canyon_Dam_and_Bridge.JPG), Adbar
+- CA: Walt Disney Concert Hall: [GFDL 1.2](https://commons.wikimedia.org/wiki/File:Walt_Disney_Concert_Hall,_LA,_CA,_jjron_22.03.2012.jpg), jjron
+- MA: The House of the Seven Gables: [Public domain](https://commons.wikimedia.org/wiki/File:The_House_of_the_Seven_Gables.jpg), Ticknor and Fields/Nathaniel Hawthorne
+- OK: Fort Sill: [Public domain](https://commons.wikimedia.org/wiki/File:Fort_Sill;infantrybarracks.jpg), Unknown author
+- NJ: Sandy Hook: [CC BY 4.0](https://commons.wikimedia.org/wiki/File:Sandy_Hook_Aerial_1_(11022025).jpg), Szeremeta
+- AZ: Taliesin West: [Public domain](https://commons.wikimedia.org/wiki/File:Taliesin_West_Complex_DSCN2137.jpg), Lar (primary) User:Lar (secondary)
+- NM: Gila Cliff Dwellings: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Gila_Cliff_Dwellings,_New_Mexico,_USA_2012.jpg), Rociomcoss
+- TX: Texas State Capitol: [CC BY 3.0](https://commons.wikimedia.org/wiki/File:TexasStateCapitol-2010-01.JPG), LoneStarMike
+- VA: Colonial Williamsburg: [CC BY 2.0](https://commons.wikimedia.org/wiki/File:Colonial_Williamsburg_(3205781804).jpg), Humberto Moreno
+- NM: Shiprock: [CC BY 2.0](https://commons.wikimedia.org/wiki/File:Shiprock.snodgrass3.jpg), Bowie Snodgrass
+- NJ: Six Flags Great Adventure: [CC BY 2.0](https://commons.wikimedia.org/wiki/File:El_Toro,_Kingda_Ka,_and_Sky_Ride_in_2023.jpg), Jeremy Thompson
+- AZ: Antelope Canyon: [Public domain](https://commons.wikimedia.org/wiki/File:USA_Antelope-Canyon.jpg), Lucas Löffler
+- MI: Comerica Park: [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Detroit_Tigers_opening_game_at_Comerica_Park,_2007.jpg), User MJCdetroit on en.wikipedia
+- VA: Shenandoah National Park: [Public domain](https://commons.wikimedia.org/wiki/File:Skyline_Drive_in_the_Fall_(21852619608).jpg), Shenandoah National Park from Virginia
+- FL: SeaWorld Orlando: [CC BY 2.0](https://commons.wikimedia.org/wiki/File:SeaWorld_Orlando_001.jpg), Jeremy Thompson
+- HI: Waikīkī Beach: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:City_of_Waikiki_view.jpg), Pickle the cool
+- TX: Six Flags Over Texas: [CC BY 2.0](https://commons.wikimedia.org/wiki/File:Star_Mall_and_Silver_Star_Carousel,_May_2023.jpg), Jeremy Thompson
+- MD: Fort McHenry: [Public domain](https://commons.wikimedia.org/wiki/File:FortMcHenryAerialView.jpg), Fort McHenry Social Media Team
+- OH: Serpent Mound: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Serpent_Mound,_Peebles,_Ohio_04.jpg), Stephanie A. Terry
+- NM: Very Large Array: [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:USA.NM.VeryLargeArray.02.jpg), user:Hajor
+- FL: Castillo de San Marcos: [CC BY 4.0](https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Castillo_de_San_Marcos,_St._Augustine,_FL_2025-05-20.jpg), Schwerdf
+- TX: Cadillac Ranch: [CC BY 2.0](https://commons.wikimedia.org/wiki/File:Cadillac_Ranch.jpg), Richie Diesterheft from Chicago, IL, USA
+- KY: Buffalo Trace Distillery: [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Buffalo_Trace_Tower.jpg), Kittugwiki
+- TN: Lookout Mountain: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:LookoutMountain_2020.jpg), Walker Kinsler
+- NM: Chaco Culture National Historical Park: [CC BY-SA 2.0](https://commons.wikimedia.org/wiki/File:Chaco_Culture_NHP_(8023723138).jpg), Greg Willis from Denver, CO, usa
+- CT: Foxwoods Resort Casino: [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Foxwood_Casino.JPG), Elfenbeinturm
+- AK: Denali National Park: [Public domain](https://commons.wikimedia.org/wiki/File:Every_Road-_Denali_(7945497984).jpg), Denali National Park and Preserve
+- MA: Walden Pond: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Walden_Pond_outlook.jpg), Erik Granlund
+- MA: Naismith Basketball Hall of Fame: [CC BY 4.0](https://commons.wikimedia.org/wiki/File:Naismith_Memorial_Basketball_Hall_of_Fame_(Springfield,_MA).jpg), Quintin Soloviev
+- CO: Four Corners Monument: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Flagpoles_and_access_walkway_at_the_Four_Corners_Monument,_Navajo_Nation.jpg), Christian David
+- CA: Monterey Bay Aquarium: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Monterey_Bay_Aquarium_exterior_August_2016.jpg), Rhinopias
+- CT: Mohegan Sun: [CC BY 4.0](https://commons.wikimedia.org/wiki/File:Mohegan_Sun_3.jpg), Hayden Soloviev
+- OR: Multnomah Falls: [CC BY 2.0](https://commons.wikimedia.org/wiki/File:Multnomah_Falls_on_2_August_2012.jpg), John Fowler from Placitas, NM, USA
+- LA: Atchafalaya Basin: [Public domain](https://commons.wikimedia.org/wiki/File:Atchafalaya_Basin.jpg), U.S. Army Corps of Engineers, photographer not specified or unknown
+- CA: Pinnacles National Park: [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Rock_formations_at_Pinnacles_National_Park.jpg), Brocken Inaglory
+- KY: Churchill Downs: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Churchill_Downs_-_Louisville_Kentucky.jpg), TEDD LiGGETT
+- TX: Prada Marfa: [CC BY-SA 2.0](https://commons.wikimedia.org/wiki/File:2010-05-25_Prada_Marfa_front.jpg), rob zand
+- MD: Oriole Park at Camden Yards: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:OrioleParkatCamdenYardsSummer2025.jpg), Aspifi
+- NY: Guggenheim Museum: [CC BY 3.0](https://commons.wikimedia.org/wiki/File:NYC_-_Guggenheim_Museum.jpg), Jean-Christophe BENOIST
+- WV: Trans-Allegheny Lunatic Asylum: [CC BY-SA 2.5](https://commons.wikimedia.org/wiki/File:Weston_State_Hospital.jpg), Tim Kiser ( w:User:Malepheasant )
+- WV: New River Gorge Bridge: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:New_River_Gorge_Bridge.jpg), JaGa
+- MA: Faneuil Hall: [CC BY-SA 2.0](https://commons.wikimedia.org/wiki/File:Faneuil_Hall_(5813514354).jpg), Eric Kilby from Somerville, MA, USA
+- PA: Flight 93 National Memorial: [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:A_tour_of_the_Flight_93_National_Memorial_-_13.jpg), James Steakley
+- AR: Walmart Museum: [CC BY 2.0](https://commons.wikimedia.org/wiki/File:Walmart_store_exterior_5266815680.jpg), Walmart Corporate from Bentonville, USA
+- ID: Hells Canyon: [Public domain](https://commons.wikimedia.org/wiki/File:OR_hells_canyon.jpg), Unknown author
+- MO: Busch Stadium: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Busch_Stadium_2022.jpg), Lightmetro
+- MI: Isle Royale National Park: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Edisen_Fishery_at_IRNP.jpg), William Wadas
+- FL: Busch Gardens Tampa Bay: [Public domain](https://commons.wikimedia.org/wiki/File:Edge-of-africa-giraffes.jpg), ClaudiaTampa39 at en.wikipedia
+- GA: Ocmulgee Mounds: [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Mounds_at_Ocmulgee_National_Monument,_Bibb_County,_GA,_US.jpg), Bubba73
+- FL: Vizcaya Museum and Gardens: [CC BY 3.0](https://commons.wikimedia.org/wiki/File:Villa_Vizcaya_20110228.jpg), Averette
+- CA: Kings Canyon National Park: [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:KingsCanyonNP.JPG), Crd637
+- IA: Amana Colonies: [Public domain](https://commons.wikimedia.org/wiki/File:Amana_Colonies.JPG), Kepper66 at en.wikipedia
+- VA: Busch Gardens Williamsburg: [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Busch_Gardens_Williamsburg_Main_Gate.jpg), Cjh1452000
+- CO: Great Sand Dunes National Park: [CC0](https://commons.wikimedia.org/wiki/File:Great_Sand_Dunes_National_Park_and_Preserve,_United_States_(Unsplash).jpg), Lionello DelPiccolo liodp
