@@ -1279,6 +1279,14 @@
   "licence": "CC BY-SA 3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Carlsbad_Interior_Formations.jpg"
  },
+ "HI|Dole Plantation": {
+  "file": "photos/HI/dole-plantation.webp",
+  "title": "Dole Plantation",
+  "views": 12916,
+  "author": "Ramon FVelasquez",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Dolejf2103.JPG"
+ },
  "CA|Redwood National and State Parks": {
   "file": "photos/CA/redwood-national-and-state-parks.webp",
   "title": "Redwood National and State Parks",
@@ -1470,6 +1478,14 @@
   "author": "Pickle the cool",
   "licence": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:City_of_Waikiki_view.jpg"
+ },
+ "ID|Boise State's blue turf (Albertsons Stadium)": {
+  "file": "photos/ID/boise-state-s-blue-turf-albertsons-stadium.webp",
+  "title": "Albertsons Stadium",
+  "views": 10824,
+  "author": "Theyoshibt",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Albertsons_Stadium_Night.jpg"
  },
  "TX|Six Flags Over Texas": {
   "file": "photos/TX/six-flags-over-texas.webp",
@@ -2711,6 +2727,14 @@
   "licence": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Guadalupe_Peak_from_Hunter_Peak.jpg"
  },
+ "FL|LEGOLAND Florida": {
+  "file": "photos/FL/legoland-florida.webp",
+  "title": "Legoland Florida",
+  "views": 4660,
+  "author": "Nathan Forget",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Legoland_Florida_1_(6827572795).jpg"
+ },
  "MS|Medgar and Myrlie Evers Home": {
   "file": "photos/MS/medgar-and-myrlie-evers-home.webp",
   "title": "Medgar and Myrlie Evers Home National Monument",
@@ -2966,6 +2990,14 @@
   "author": "Ken Thomas",
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Grandfather_Mountain-27527-1.jpg"
+ },
+ "IL|Buckingham Fountain": {
+  "file": "photos/IL/buckingham-fountain.webp",
+  "title": "Buckingham Fountain",
+  "views": 4048,
+  "author": "H. Michael Miley from Schaumburg, USA",
+  "licence": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Buckingham_Fountain_Wikivoyage.jpg"
  },
  "FL|Bok Tower Gardens": {
   "file": "photos/FL/bok-tower-gardens.webp",
@@ -3551,6 +3583,14 @@
   "licence": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:2021_Rhode_Island_State_House_from_east.jpg"
  },
+ "IN|Columbus modern architecture (Miller House)": {
+  "file": "photos/IN/columbus-modern-architecture-miller-house.webp",
+  "title": "Miller House (Columbus, Indiana)",
+  "views": 2881,
+  "author": "Nyttend",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Miller_House_in_Columbus.jpg"
+ },
  "AK|Kenai Fjords National Park": {
   "file": "photos/AK/kenai-fjords-national-park.webp",
   "title": "Kenai Fjords National Park",
@@ -3902,6 +3942,14 @@
   "author": "CoolRockC",
   "licence": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:William_McKinley_Presidential_Library_%26_Museum.jpg"
+ },
+ "IN|Notre Dame Golden Dome": {
+  "file": "photos/IN/notre-dame-golden-dome.webp",
+  "title": "Main Building (University of Notre Dame)",
+  "views": 2279,
+  "author": "Tobias Rad, Cornelia Rad",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:NDU-Goldkuppel.jpg"
  },
  "SC|Brookgreen Gardens": {
   "file": "photos/SC/brookgreen-gardens.webp",
@@ -4902,6 +4950,14 @@
   "author": "Punkairwaves",
   "licence": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Dexter_Avenue_Baptist_Church.jpg"
+ },
+ "HI|King Kamehameha Statue": {
+  "file": "photos/HI/king-kamehameha-statue.webp",
+  "title": "Kamehameha Statues",
+  "views": 1097,
+  "author": "Gage Skidmore from Surprise, AZ, United States of America",
+  "licence": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:King_Kamehameha_statue_(51872601941).jpg"
  },
  "AL|Little River Canyon National Preserve": {
   "file": "photos/AL/little-river-canyon-national-preserve.webp",
