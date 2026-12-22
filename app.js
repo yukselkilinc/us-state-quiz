@@ -8,6 +8,9 @@ const lmKey=n=>n.replace(/ \(.*\)$/,'');
 const lmHas=(a,name)=>LANDMARKS[a].some(l=>lmKey(l.name)===lmKey(name));
 // A name that says the state would give the answer away, so the quiz never asks it.
 const lmClues=s=>{const word=s.n.replace(/^(North|South) /,'').toLowerCase();return LANDMARKS[s.a].filter(l=>!l.name.toLowerCase().includes(word))};
+// photos.js lists the landmarks that have a picture, most popular first
+const lmViews=Object.fromEntries(Object.keys(PHOTOS).map((k,i)=>[k,i]));
+const lmPhoto=(a,name,cls)=>{const p=PHOTOS[`${a}|${name}`];return p?`<img class="${cls}" src="${p[0]}" data-photo="${a}|${name.replace(/"/g,'&quot;')}" alt="" loading="lazy" draggable="false">`:''};
 const lmPlace=(l,a)=>`${l.near?'Near ':''}${l.city}${l.city.includes(', ')?'':`, ${a}`}`;
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('sq.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('sq.'+k,JSON.stringify(v))}catch{}}};
 
@@ -34,7 +37,7 @@ async function warm(){
   try{
     await navigator.serviceWorker?.ready;
     const c=await caches.open('state-quiz-img-4');
-    await run(list(true),async u=>{if(!await c.match(u))await c.add(u).catch(()=>{})});
+    await run([...list(true),...Object.values(PHOTOS).slice(0,150).map(p=>p[0])],async u=>{if(!await c.match(u))await c.add(u).catch(()=>{})});
   }catch{}
 }
 function progress(){
@@ -57,6 +60,12 @@ const row=(s,extra='',cls='',tag='button',off=false)=>`<${tag} class="row ${cls}
 /* tap a flag or plate to see it large (list rows keep their own tap) */
 document.addEventListener('click',e=>{
   if(e.target.closest('#viewer'))return $('#viewer').remove();
+  const ph=e.target.closest('[data-photo]');
+  if(ph){
+    const [file,author,licence]=PHOTOS[ph.dataset.photo],name=ph.dataset.photo.split('|')[1];
+    document.body.insertAdjacentHTML('beforeend',`<div id="viewer" role="dialog"><img src="${file}" alt=""><b>${esc(name)}</b><small>Photo: ${esc(author)} · ${esc(licence)} · Wikimedia Commons</small><em>Tap to close</em></div>`);
+    return;
+  }
   const img=e.target.closest('[data-zoom]');
   if(!img||img.closest('button.row'))return;
   if(img.dataset.zoom==='DC'){
@@ -248,7 +257,7 @@ const QUIZ={
   nick:{title:'Nickname',ask:'Which state has this nickname?',clue:s=>`<p class="clue-text">${s.nick}</p>`},
   flag:{title:'Flag',ask:'Whose flag is this?',clue:s=>flag(s,true,'always')},
   cap:{title:'Capital',ask:'Which state has this capital?',clue:s=>`<p class="clue-text">${s.cap}</p>${cityFlags(s)}`},
-  land:{title:'Landmark',ask:'Which state is this landmark in?',clue:(s,g)=>`<p class="clue-text lm-clue">${g.mark}</p>`}
+  land:{title:'Landmark',ask:'Which state is this landmark in?',clue:(s,g)=>`${lmPhoto(s.a,g.mark,'lm-pic')}<p class="clue-text lm-clue">${g.mark}</p>`}
 };
 const ICON={
   land:'<svg viewBox="0 0 40 32"><path d="M1 29 14 7l8 13 5-7 12 16Z" fill="#0f6b4c"/><path d="m10 14 4-7 4 7-4-2Z" fill="#fff"/><circle cx="32" cy="7" r="4" fill="#f2b32a"/></svg>',
@@ -373,7 +382,7 @@ function quiz(mode,g=store.get('q.'+mode)??newQuiz()){
 /* everything about the state, including where it is */
 function reveal(s,first,g,last,onward,mark){
   const el=screen('play answer',`<header><button class="pill" id="back">‹ Home</button><span>${first?'✅ Correct!':'👍 Got it'}</span><span class="pill">⭐ ${g.score}</span></header>
-${card(s)}${mark?`<div class="lm-found"><span><b>${mark.name}</b>${lmPlace(mark,s.a)}</span><button class="pill" id="more">All ${LANDMARKS[s.a].length} ›</button></div>`:''}<div class="mapwrap"></div><div class="dock"><button class="big" id="next">${last?'Finish':'Next ›'}</button></div>`);
+${card(s)}${mark?`<div class="lm-found">${lmPhoto(s.a,mark.name,'lm-thumb')}<span><b>${mark.name}</b>${lmPlace(mark,s.a)}</span><button class="pill" id="more">All ${LANDMARKS[s.a].length} ›</button></div>`:''}<div class="mapwrap"></div><div class="dock"><button class="big" id="next">${last?'Finish':'Next ›'}</button></div>`);
   createMap($('.mapwrap',el),()=>{}).reveal(s.a,s.a);
   $('#back').onclick=home;$('#next').onclick=onward;
   // look at the state's other landmarks, then come back to this same answer
@@ -535,13 +544,13 @@ function landmarks(only,back=home){
 <select id="cst" aria-label="State">${[...STATES].sort((x,y)=>x.n.localeCompare(y.n)).map(s=>`<option value="${s.a}">${s.n}</option>`).join('')}</select>
 <div class="scroll"></div>`);
   const sel=$('#cst',el),sc=$('.scroll',el),inp=$('#q',el),qx=$('#qx',el);
-  const item=(l,a,where)=>`<div class="crow"><span class="cn">${l.name}<small class="sn">📍 ${lmPlace(l,a)}${where?` · ${BY[a].n}`:''}</small></span></div>`;
+  const item=(l,a,where)=>`<div class="crow">${lmPhoto(a,l.name,'lm-thumb')}<span class="cn">${l.name}<small class="sn">📍 ${lmPlace(l,a)}${where?` · ${BY[a].n}`:''}</small></span></div>`;
   function show(){
     const q=norm(inp.value).replace(/ʻ/g,'');
     qx.hidden=!inp.value;el.classList.toggle('searching',!!q);sc.scrollTop=0;
     if(!q){
       const list=LANDMARKS[a];
-      sc.innerHTML=['H','A','N'].map(k=>{const l=list.filter(x=>x.kind===k);return l.length?`<h3 class="lm-head">${LM_KINDS[k]}</h3>`+l.map(x=>item(x,a)).join(''):''}).join('')
+      sc.innerHTML=['H','A','N'].map(k=>{const views=x=>lmViews[`${a}|${x.name}`]??1e9,l=list.filter(x=>x.kind===k).sort((x,y)=>views(x)-views(y));return l.length?`<h3 class="lm-head">${LM_KINDS[k]}</h3>`+l.map(x=>item(x,a)).join(''):''}).join('')
         +'<p class="sub center lm-note">“Near” means the place is outside city limits or spread over a wide area.</p>';
       return;
     }
