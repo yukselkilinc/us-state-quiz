@@ -31,14 +31,6 @@
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:MSH82_st_helens_plume_from_harrys_ridge_05-19-82.jpg"
  },
- "TX|The Alamo": {
-  "file": "photos/TX/the-alamo.webp",
-  "title": "Battle of the Alamo",
-  "views": 120762,
-  "author": "Unknown author Unknown author",
-  "licence": "Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:1854_Alamo.jpg"
- },
  "OH|Rock & Roll Hall of Fame": {
   "file": "photos/OH/rock-roll-hall-of-fame.webp",
   "title": "Rock and Roll Hall of Fame",
@@ -663,14 +655,6 @@
   "licence": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Ohio_Stadium_Overhead.jpg"
  },
- "MO|Lake of the Ozarks": {
-  "file": "photos/MO/lake-of-the-ozarks.webp",
-  "title": "Lake of the Ozarks",
-  "views": 22636,
-  "author": "Jay Dugger",
-  "licence": "CC BY-SA 2.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Aerial_panorama_of_Lake_of_the_Ozarks_MO-JDugger.jpg"
- },
  "NY|American Museum of Natural History": {
   "file": "photos/NY/american-museum-of-natural-history.webp",
   "title": "American Museum of Natural History",
@@ -1183,14 +1167,6 @@
   "licence": "GFDL 1.2",
   "source": "https://commons.wikimedia.org/wiki/File:Walt_Disney_Concert_Hall,_LA,_CA,_jjron_22.03.2012.jpg"
  },
- "MA|The House of the Seven Gables": {
-  "file": "photos/MA/the-house-of-the-seven-gables.webp",
-  "title": "The House of the Seven Gables",
-  "views": 12307,
-  "author": "Ticknor and Fields/Nathaniel Hawthorne",
-  "licence": "Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:The_House_of_the_Seven_Gables.jpg"
- },
  "OK|Fort Sill": {
   "file": "photos/OK/fort-sill.webp",
   "title": "Fort Sill",
@@ -1471,14 +1447,6 @@
   "licence": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:OrioleParkatCamdenYardsSummer2025.jpg"
  },
- "NY|Guggenheim Museum": {
-  "file": "photos/NY/guggenheim-museum.webp",
-  "title": "List of Guggenheim Museums",
-  "views": 8638,
-  "author": "Jean-Christophe BENOIST",
-  "licence": "CC BY 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:NYC_-_Guggenheim_Museum.jpg"
- },
  "WV|Trans-Allegheny Lunatic Asylum": {
   "file": "photos/WV/trans-allegheny-lunatic-asylum.webp",
   "title": "Trans-Allegheny Lunatic Asylum",
@@ -1510,14 +1478,6 @@
   "author": "James Steakley",
   "licence": "CC BY-SA 3.0",
   "source": "https://commons.wikimedia.org/wiki/File:A_tour_of_the_Flight_93_National_Memorial_-_13.jpg"
- },
- "AR|Walmart Museum": {
-  "file": "photos/AR/walmart-museum.webp",
-  "title": "History of Walmart",
-  "views": 8174,
-  "author": "Walmart Corporate from Bentonville, USA",
-  "licence": "CC BY 2.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Walmart_store_exterior_5266815680.jpg"
  },
  "ID|Hells Canyon": {
   "file": "photos/ID/hells-canyon.webp",
@@ -2255,14 +2215,6 @@
   "licence": "CC BY-SA 3.0",
   "source": "https://commons.wikimedia.org/wiki/File:RubyExt2.JPG"
  },
- "AL|Talladega Superspeedway": {
-  "file": "photos/AL/talladega-superspeedway.webp",
-  "title": "Talladega, Alabama",
-  "views": 5104,
-  "author": "Rivers Langley; SaveRivers",
-  "licence": "CC BY-SA 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Talladega_Alabama_Courthouse_Square.JPG"
- },
  "MT|Flathead Lake": {
   "file": "photos/MT/flathead-lake.webp",
   "title": "Flathead Lake",
@@ -2295,14 +2247,6 @@
   "licence": "CC BY-SA 3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Vulcan_statue_Birmingham_AL_2008_snow_retouched.jpg"
  },
- "KY|My Old Kentucky Home": {
-  "file": "photos/KY/my-old-kentucky-home.webp",
-  "title": "My Old Kentucky Home",
-  "views": 5003,
-  "author": "Stephenfosterite",
-  "licence": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:First_draft_of_My_Old_Kentucky_Home.jpg"
- },
  "AZ|Horseshoe Bend": {
   "file": "photos/AZ/horseshoe-bend.webp",
   "title": "Horseshoe Bend (Arizona)",
@@ -2318,14 +2262,6 @@
   "author": "Juliancolton",
   "licence": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Ravenel_Bridge_at_night_from_Mt_Pleasant.jpg"
- },
- "RI|International Tennis Hall of Fame": {
-  "file": "photos/RI/international-tennis-hall-of-fame.webp",
-  "title": "International Tennis Hall of Fame",
-  "views": 4956,
-  "author": "NicoFlynn",
-  "licence": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:ITHF_V_Gray%2BYellow.jpg"
  },
  "KY|Muhammad Ali Center": {
   "file": "photos/KY/muhammad-ali-center.webp",
@@ -2599,14 +2535,6 @@
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Grandfather_Mountain-27527-1.jpg"
  },
- "AK|Santa Claus House": {
-  "file": "photos/AK/santa-claus-house.webp",
-  "title": "Santa Claus (politician)",
-  "views": 4095,
-  "author": "Liam Wade",
-  "licence": "Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Santa_Claus_at_North_Pole_High_School.jpg"
- },
  "FL|Bok Tower Gardens": {
   "file": "photos/FL/bok-tower-gardens.webp",
   "title": "Bok Tower Gardens",
@@ -2774,14 +2702,6 @@
   "author": "Carol M. Highsmith",
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Capitol_building,_Des_Moines,_Iowa.jpg"
- },
- "CA|Disneyland": {
-  "file": "photos/CA/disneyland.webp",
-  "title": "Disneyland Monorail",
-  "views": 3624,
-  "author": "Hawaiian717",
-  "licence": "CC BY-SA 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Disneyland_Mark_VII_Monorail_Red.jpg"
  },
  "RI|Touro Synagogue": {
   "file": "photos/RI/touro-synagogue.webp",
@@ -3527,14 +3447,6 @@
   "licence": "Attribution",
   "source": "https://commons.wikimedia.org/wiki/File:Bronner%27s_Christmas_Wonderland_sign_at_the_entrance_to_Christmas_Lane.jpg"
  },
- "IN|Children's Museum of Indianapolis": {
-  "file": "photos/IN/children-s-museum-of-indianapolis.webp",
-  "title": "The Children's Museum of Indianapolis",
-  "views": 2056,
-  "author": "Indianapolis Children's Museum",
-  "licence": "PD",
-  "source": "https://en.wikipedia.org/wiki/File:The_Children%27s_Museum_of_Indianapolis_Logo_(2010).jpg"
- },
  "KS|Cosmosphere": {
   "file": "photos/KS/cosmosphere.webp",
   "title": "Cosmosphere",
@@ -3686,14 +3598,6 @@
   "author": "Robert Martinez",
   "licence": "CC BY-SA 3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Frontier_Park.jpg"
- },
- "OR|Oregon Shakespeare Festival": {
-  "file": "photos/OR/oregon-shakespeare-festival.webp",
-  "title": "Oregon Shakespeare Festival",
-  "views": 1825,
-  "author": "Amy Richard",
-  "licence": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Angus_Bowmer.jpg"
  },
  "AR|Thorncrown Chapel": {
   "file": "photos/AR/thorncrown-chapel.webp",
@@ -4247,22 +4151,6 @@
   "licence": "CC BY-SA 2.0",
   "source": "https://commons.wikimedia.org/wiki/File:Reno_during_COVID_(50306695522).jpg"
  },
- "TX|Natural Bridge Caverns": {
-  "file": "photos/TX/natural-bridge-caverns.webp",
-  "title": "Natural Bridge Caverns",
-  "views": 1152,
-  "author": "Natural Bridge Caverns",
-  "licence": "CC BY 3.0 us",
-  "source": "https://commons.wikimedia.org/wiki/File:Natural_Bridge_Caverns_Logo.jpg"
- },
- "CA|Getty Center": {
-  "file": "photos/CA/getty-center.webp",
-  "title": "Getty Building (Los Angeles)",
-  "views": 1151,
-  "author": "Downtowngal",
-  "licence": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Wilshire_Boulevard_looking_east_to_Western.jpg"
- },
  "WA|Whitman Mission National Historic Site": {
   "file": "photos/WA/whitman-mission-national-historic-site.webp",
   "title": "Whitman Mission National Historic Site",
@@ -4302,14 +4190,6 @@
   "author": "Mark Evans from Orange City, USA",
   "licence": "CC BY 2.0",
   "source": "https://commons.wikimedia.org/wiki/File:Mississippi_River_at_Itasca.jpg"
- },
- "CA|Fisherman's Wharf": {
-  "file": "photos/CA/fisherman-s-wharf.webp",
-  "title": "Magowan's Infinite Mirror Maze",
-  "views": 1117,
-  "author": "Willis Lam",
-  "licence": "CC BY-SA 2.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Magowan%27s_Infinite_Mirror_Maze_sign.jpg"
  },
  "AL|Dexter Avenue King Memorial Baptist Church": {
   "file": "photos/AL/dexter-avenue-king-memorial-baptist-church.webp",

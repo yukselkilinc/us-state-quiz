@@ -59,11 +59,6 @@
 "Mendenhall Glacier",
 "Mendenhall_Glacier_(Winter).jpg"
 ],
-"AK|Santa Claus House": [
-4095,
-"Santa Claus (politician)",
-"Santa_Claus_at_North_Pole_High_School.jpg"
-],
 "AK|Sitka National Historical Park": [
 505,
 "Sitka National Historical Park",
@@ -148,11 +143,6 @@
 959,
 "Russell Cave National Monument",
 "Russell_Cave.JPG"
-],
-"AL|Talladega Superspeedway": [
-5104,
-"Talladega, Alabama",
-"Talladega_Alabama_Courthouse_Square.JPG"
 ],
 "AL|Tuskegee Airmen National Historic Site": [
 705,
@@ -243,11 +233,6 @@
 1823,
 "Thorncrown Chapel",
 "Thorncrown_Chapel.jpg"
-],
-"AR|Walmart Museum": [
-8174,
-"History of Walmart",
-"Walmart_store_exterior_5266815680.jpg"
 ],
 "AR|William J. Clinton Presidential Library": [
 4539,
@@ -374,25 +359,15 @@
 "Death Valley National Park",
 "Mesquite_Sand_Dunes_in_Death_Valley.jpg"
 ],
-"CA|Disneyland": [
-3624,
-"Disneyland Monorail",
-"Disneyland_Mark_VII_Monorail_Red.jpg"
-],
 "CA|Dodger Stadium": [
 18338,
 "Dodger Stadium",
 "Dodger_Stadium_and_Chavez_Ravine_far_view,_Chicago_Cubs_at_Los_Angeles_Dodgers,_(April_12,_2025).jpg"
 ],
 "CA|Fisherman's Wharf": [
-1117,
-"Magowan's Infinite Mirror Maze",
-"Magowan's_Infinite_Mirror_Maze_sign.jpg"
-],
-"CA|Getty Center": [
-1151,
-"Getty Building (Los Angeles)",
-"Wilshire_Boulevard_looking_east_to_Western.jpg"
+0,
+"Fisherman's Wharf, San Francisco",
+"Fishermans_Wharf_Sign,_SF,_CA,_jjron_25.03.2012.jpg"
 ],
 "CA|Golden Gate Bridge": [
 102832,
@@ -463,6 +438,11 @@
 9110,
 "Monterey Bay Aquarium",
 "Monterey_Bay_Aquarium_exterior_August_2016.jpg"
+],
+"CA|Painted Ladies": [
+0,
+"Painted ladies",
+"Painted_Ladies_San_Francisco_January_2013_panorama_2.jpg"
 ],
 "CA|Pinnacles National Park": [
 8967,
@@ -681,7 +661,7 @@
 ],
 "CT|Old State House": [
 0,
-"Old State House (Hartford, Connecticut)",
+"Old State House (Connecticut)",
 "Old_State_House,_Hartford,_Connecticut_2011.jpg"
 ],
 "CT|Peabody Museum of Natural History": [
@@ -1084,6 +1064,11 @@
 "American Gothic House",
 "2007-06-04-Gothic_House.jpg"
 ],
+"IA|Bridges of Madison County": [
+0,
+"Roseman Covered Bridge",
+"Roseman_Bridge.jpg"
+],
 "IA|Effigy Mounds National Monument": [
 3104,
 "Effigy Mounds National Monument",
@@ -1118,6 +1103,11 @@
 609,
 "Maquoketa Caves State Park",
 "Maquoketa_Caves_02.jpg"
+],
+"IA|National Mississippi River Museum": [
+0,
+"National Mississippi River Museum & Aquarium",
+"National_Mississippi_River_Museum.jpg"
 ],
 "IA|Surf Ballroom": [
 3710,
@@ -1289,6 +1279,11 @@
 "Starved Rock State Park",
 "Starved_Rock_Illinois_on_Illinois_River.jpg"
 ],
+"IL|Superman Statue": [
+0,
+"Metropolis, Illinois",
+"Metropolis_city_hall.jpg"
+],
 "IL|Ulysses S. Grant Home": [
 1126,
 "Ulysses S. Grant Home",
@@ -1313,11 +1308,6 @@
 636,
 "Brown County State Park",
 "HesitationPoint1.JPG"
-],
-"IN|Children's Museum of Indianapolis": [
-2056,
-"The Children's Museum of Indianapolis",
-"The_Children's_Museum_of_Indianapolis_Logo_(2010).jpg"
 ],
 "IN|Columbus modern architecture (Miller House)": [
 0,
@@ -1424,6 +1414,11 @@
 "Little Jerusalem Badlands State Park",
 "Little_Jerusalem_Badlands_Kansas.jpg"
 ],
+"KS|Monument Rocks": [
+0,
+"Monument Rocks (Kansas)",
+"Monument_Rocks.jpg"
+],
 "KS|Nicodemus National Historic Site": [
 378,
 "Nicodemus National Historic Site",
@@ -1494,11 +1489,6 @@
 "Muhammad Ali Center",
 "AliCenter.jpg"
 ],
-"KY|My Old Kentucky Home": [
-5003,
-"My Old Kentucky Home",
-"First_draft_of_My_Old_Kentucky_Home.jpg"
-],
 "KY|National Corvette Museum": [
 1380,
 "National Corvette Museum",
@@ -1539,6 +1529,11 @@
 "French Quarter",
 "French_Quarter,_looking_north_with_Mississippi_River_to_the_right_2011.jpg"
 ],
+"LA|Jackson Square": [
+0,
+"Jackson Square (New Orleans)",
+"Jackson_Square,_New_Orleans;_September_2019.jpg"
+],
 "LA|Jean Lafitte National Historical Park": [
 1218,
 "Jean Lafitte National Historical Park and Preserve",
@@ -1554,20 +1549,45 @@
 "Oak Alley Plantation",
 "Oak_Alley_Plantation,_Louisiana_(Scott_Oldham).jpg"
 ],
+"LA|Old State Capitol": [
+0,
+"Old Louisiana State Capitol",
+"Old_Louisiana_state_capitol,_west_side.jpg"
+],
 "LA|St. Charles Streetcar Line": [
 3217,
 "St. Charles Streetcar Line",
 "Streetcar_in_New_Orleans,_USA1.jpg"
+],
+"LA|St. Louis Cathedral": [
+0,
+"St. Louis Cathedral (New Orleans)",
+"Cathedral_new_orleans.jpg"
 ],
 "LA|St. Louis Cemetery No. 1": [
 2823,
 "Saint Louis Cemetery",
 "All_Saints_Day_in_New_Orleans_--_Decorating_the_Tombs.jpg"
 ],
+"LA|Tabasco Factory": [
+0,
+"Avery Island (Louisiana)",
+"Averyislanddistance_(8)SMALL.JPG"
+],
+"LA|USS Kidd Veterans Museum": [
+0,
+"USS Kidd (DD-661)",
+"USS_Kidd_(DD-661)_underway_c1951.jpeg"
+],
 "LA|Whitney Plantation": [
 2965,
 "Whitney Plantation Historic District",
 "The_Big_House_-_Whitney_Plantation_Historic_District_-_2016.jpg"
+],
+"MA|Boston Common and Public Garden": [
+0,
+"Boston Common",
+"Aerial_View_Parkman_Bandstand_at_Boston_Common_2.jpg"
 ],
 "MA|Bunker Hill Monument": [
 7280,
@@ -1640,9 +1660,9 @@
 "Salem_Witch_Museum,_January_2021.jpg"
 ],
 "MA|The House of the Seven Gables": [
-12307,
-"The House of the Seven Gables",
-"The_House_of_the_Seven_Gables.jpg"
+0,
+"House of the Seven Gables",
+"House_of_Seven_Gables,_Salem_MA_1.jpg"
 ],
 "MA|USS Constitution": [
 52496,
@@ -1664,10 +1684,20 @@
 "Assateague Island National Seashore",
 "Assateague_Island,_MD-04_(7001453353).jpg"
 ],
+"MD|Edgar Allan Poe House": [
+0,
+"Edgar Allan Poe House and Museum",
+"PoeHouse-Baltimore.jpg"
+],
 "MD|Fort McHenry": [
 10753,
 "Fort McHenry",
 "FortMcHenryAerialView.jpg"
+],
+"MD|Great Falls, C&O Canal": [
+0,
+"Great Falls (Potomac River)",
+"Great_Falls_Potomac_River_VA.JPG"
 ],
 "MD|Harriet Tubman Underground Railroad National Historical Park": [
 280,
@@ -1684,6 +1714,16 @@
 "Maryland State House",
 "Maryland_State_House_from_College_Ave.JPG"
 ],
+"MD|NASA Goddard Visitor Center": [
+0,
+"Goddard Space Flight Center",
+"NASA_Goddard_Space_Flight_Center_Aerial_view_2010_facing_south.jpg"
+],
+"MD|National Aquarium": [
+0,
+"National Aquarium (Baltimore)",
+"National_Aquarium_Night_Aerial_2022.jpg"
+],
 "MD|National Harbor": [
 4422,
 "National Harbor, Maryland",
@@ -1693,6 +1733,11 @@
 8790,
 "Oriole Park at Camden Yards",
 "OrioleParkatCamdenYardsSummer2025.jpg"
+],
+"MD|USS Constellation": [
+0,
+"USS Constellation (1854)",
+"USS_Constellation_Inner_Harbor.JPG"
 ],
 "ME|Acadia National Park": [
 17083,
@@ -1709,6 +1754,11 @@
 "Fort Knox (Maine)",
 "Fort_knox_maine_painting.jpg"
 ],
+"ME|L.L.Bean Flagship Store and Giant Boot": [
+0,
+"L.L.Bean",
+"L.L._Bean_entrance_and_boot.jpg"
+],
 "ME|Moosehead Lake": [
 2869,
 "Moosehead Lake",
@@ -1719,10 +1769,30 @@
 "Katahdin",
 "Katahdin.jpg"
 ],
+"ME|Nubble Lighthouse": [
+0,
+"Cape Neddick Light",
+"Cape_Neddick_Light_-_Nubble_Light.jpg"
+],
+"ME|Old Orchard Beach Pier": [
+0,
+"Old Orchard Beach, Maine",
+"Old_Orchard_Beach_Pier_(10535487133).jpg"
+],
+"ME|Penobscot Narrows Observatory": [
+0,
+"Penobscot Narrows Bridge and Observatory",
+"Penobscot_Narrows_Bridge_(2006).jpg"
+],
 "ME|Portland Head Light": [
 4321,
 "Portland Head Light",
 "Portland_Head_Light_-_Cape_Elizabeth_-_Maine_-_USA.jpg"
+],
+"ME|Quoddy Head Lighthouse": [
+0,
+"West Quoddy Head Light",
+"West_Quoddy_Head_Light_in_2026.jpg"
 ],
 "ME|Victoria Mansion": [
 828,
@@ -1754,6 +1824,11 @@
 "Frederik Meijer Gardens & Sculpture Park",
 "Meijer_Gardens_Expansion_-_Photo_by_Michael_Moran_(1).jpg"
 ],
+"MI|Grand Hotel": [
+0,
+"Grand Hotel (Mackinac Island)",
+"Grand_Hotel,_Mackinac_Island,_Michigan_-_53793790630.jpg"
+],
 "MI|Isle Royale National Park": [
 7979,
 "Isle Royale National Park",
@@ -1768,6 +1843,11 @@
 36856,
 "Michigan Stadium",
 "Michigan_Stadium_Aerial.jpg"
+],
+"MI|Motown Museum": [
+0,
+"Hitsville U.S.A.",
+"Hitsville_USA.jpg"
 ],
 "MI|Pictured Rocks National Lakeshore": [
 3882,
@@ -1794,6 +1874,11 @@
 "Tahquamenon Falls",
 "Upper_Tahquamenon_Falls_Fall_2007.jpeg"
 ],
+"MI|The Henry Ford Museum and Greenfield Village": [
+0,
+"The Henry Ford",
+"The_Henry_Ford_Museum_(53623974456).jpg"
+],
 "MN|Aerial Lift Bridge": [
 2631,
 "Aerial Lift Bridge",
@@ -1803,6 +1888,11 @@
 3520,
 "Boundary Waters Canoe Area Wilderness",
 "Pose_lake_Minnesota.jpg"
+],
+"MN|Cathedral of Saint Paul": [
+0,
+"Cathedral of Saint Paul (Minnesota)",
+"St_Paul_Cathedral_2012.jpg"
 ],
 "MN|Fort Snelling": [
 5328,
@@ -1814,10 +1904,20 @@
 "Itasca State Park",
 "Mississippi_River_at_Itasca.jpg"
 ],
+"MN|Jolly Green Giant Statue": [
+0,
+"Blue Earth, Minnesota",
+"Blue_Earth,_Minnesota.jpg"
+],
 "MN|Mall of America": [
 35089,
 "Mall of America",
 "2018_Mall_of_America_01.jpg"
+],
+"MN|Mayo Clinic Plummer Building": [
+0,
+"Plummer Building",
+"Plummer-building.jpg"
 ],
 "MN|Minnehaha Falls": [
 1188,
@@ -1849,6 +1949,11 @@
 "Split Rock Lighthouse",
 "Spit_Rock_Lighthouse_2012.jpg"
 ],
+"MN|Stone Arch Bridge": [
+0,
+"Stone Arch Bridge (Minneapolis)",
+"Mill_City_Museum_20_view_of_Stone_Arch_bridge.jpg"
+],
 "MN|U.S. Bank Stadium": [
 38283,
 "U.S. Bank Stadium",
@@ -1874,6 +1979,11 @@
 "Country Club Plaza",
 "Country_Club_Plaza_1_Kansas_City_MO.jpg"
 ],
+"MO|Forest Park and Saint Louis Zoo": [
+0,
+"Forest Park (St. Louis)",
+"Forest_Park,_St_Louis.jpg"
+],
 "MO|Gateway Arch": [
 52894,
 "Gateway Arch",
@@ -1894,11 +2004,6 @@
 "Johnson's Shut-Ins State Park",
 "Johnsons_Shut-ins_20090815_1.jpg"
 ],
-"MO|Lake of the Ozarks": [
-22636,
-"Lake of the Ozarks",
-"Aerial_panorama_of_Lake_of_the_Ozarks_MO-JDugger.jpg"
-],
 "MO|Mark Twain Boyhood Home": [
 797,
 "Mark Twain Boyhood Home & Museum",
@@ -1909,6 +2014,11 @@
 "Meramec Caverns",
 "Brown_formation_in_cavern.jpg"
 ],
+"MO|Old Courthouse": [
+0,
+"Old Courthouse (St. Louis)",
+"Downtown-STL-10_(33198159648).jpg"
+],
 "MO|Pony Express Museum": [
 284,
 "Pony Express Museum",
@@ -1918,6 +2028,11 @@
 1129,
 "B.B. King Museum",
 "BB_King_Museum_and_Delta_Interpretive_Center_in_Indianola,_Mississippi_showing_the_cotton_gin.jpg"
+],
+"MS|Beauvoir": [
+0,
+"Beauvoir (Biloxi, Mississippi)",
+"Beauvoir_01.JPG"
 ],
 "MS|Biloxi Lighthouse": [
 545,
@@ -1938,6 +2053,11 @@
 1535,
 "Gulf Islands National Seashore",
 "Gulf_Islands_NS.jpg"
+],
+"MS|Longwood": [
+0,
+"Longwood (Natchez, Mississippi)",
+"Longwood_by_Highsmith_01.jpg"
 ],
 "MS|Medgar and Myrlie Evers Home": [
 4658,
@@ -1994,6 +2114,11 @@
 "Giant Springs",
 "Giant_Springs03.JPG"
 ],
+"MT|Glacier National Park": [
+0,
+"Glacier National Park (U.S.)",
+"Mountain_Goat_at_Hidden_Lake.jpg"
+],
 "MT|Grant-Kohrs Ranch": [
 471,
 "Grant–Kohrs Ranch National Historic Site",
@@ -2023,6 +2148,11 @@
 2115,
 "Pompeys Pillar National Monument",
 "Pompeys_Pillar_NM_(9424545304).jpg"
+],
+"MT|Virginia City Historic District": [
+0,
+"Virginia City, Montana",
+"Virginia_City,_Montana_(2026).jpg"
 ],
 "MT|Yellowstone National Park (north and west entrances)": [
 80298,
@@ -2119,6 +2249,11 @@
 "Fort Union Trading Post National Historic Site",
 "Fort_Union_Trading_Post_NHS.JPG"
 ],
+"ND|Geographical Center of North America Monument": [
+0,
+"Rugby, North Dakota",
+"Rugby_North_Dakota_Downtown.jpg"
+],
 "ND|International Peace Garden": [
 1771,
 "International Peace Garden",
@@ -2134,6 +2269,11 @@
 "North Dakota Heritage Center",
 "ND-heritage-center.jpg"
 ],
+"ND|Ronald Reagan Minuteman Missile Site": [
+0,
+"Ronald Reagan Minuteman Missile State Historic Site",
+"Oscar-Zero_Missile_Alert_Facility_Minuteman_ICBM_Launch_Control_20100410.jpg"
+],
 "ND|Scandinavian Heritage Park": [
 236,
 "Scandinavian Heritage Park",
@@ -2148,6 +2288,11 @@
 695,
 "World's Largest Buffalo",
 "Buffalo_statue_jamestown_north_dakota.jpg"
+],
+"ND|World's Largest Holstein Cow": [
+0,
+"Salem Sue",
+"Salem_Sue,_a_giant_fiberglass_Holstein_cow_sculpture_located_in_New_Salem,_North_Dakota.jpg"
 ],
 "NE|Ashfall Fossil Beds": [
 1849,
@@ -2179,6 +2324,11 @@
 "Homestead National Historical Park",
 "Palmer-Epard_Cabin_interior.jpg"
 ],
+"NE|Memorial Stadium": [
+0,
+"Memorial Stadium (Lincoln)",
+"Memorial_Stadium_(Nebraska_Cornhuskers).jpg"
+],
 "NE|Nebraska State Capitol": [
 4838,
 "Nebraska State Capitol",
@@ -2189,10 +2339,20 @@
 "Niobrara National Scenic River",
 "Niobrara_scenic_river.jpg"
 ],
+"NE|Sandhills": [
+0,
+"Sandhills (Nebraska)",
+"Sand_Hills_Grassland_Near_Seneca,_Nebraska_01.jpg"
+],
 "NE|Scotts Bluff National Monument": [
 2404,
 "Scotts Bluff National Monument",
 "Covered_Wagon_In_Scotts_Bluff_National_Monument,_Nebraska.jpg"
+],
+"NE|The Archway": [
+0,
+"Great Platte River Road Archway Monument",
+"Archway_(Kearney_NE)_over_I-80.jpg"
 ],
 "NE|Toadstool Geologic Park": [
 526,
@@ -2208,6 +2368,11 @@
 1386,
 "Castle in the Clouds",
 "Castle_in_the_Clouds.jpg"
+],
+"NH|Franconia Notch and Flume Gorge": [
+0,
+"Franconia Notch",
+"Franconia_Notch.jpg"
 ],
 "NH|Franklin Pierce Homestead": [
 666,
@@ -2238,6 +2403,16 @@
 6163,
 "Mount Washington Hotel",
 "Mount_Washington_Hotel,_Bretton_Woods,_NH.jpg"
+],
+"NH|Mount Washington and Cog Railway": [
+0,
+"Mount Washington Cog Railway",
+"Mount_Washington_Cog_Railway_October_2021_015_edit.jpg"
+],
+"NH|Old Man of the Mountain Profile Plaza": [
+0,
+"Old Man of the Mountain",
+"Old_Man_of_the_Mountain_4-26-03_(cropped).jpg"
 ],
 "NH|Saint-Gaudens National Historical Park": [
 623,
@@ -2298,6 +2473,16 @@
 709,
 "Morristown National Historical Park",
 "Ford_Mansion,_Morristown,_NJ_-_looking_north.jpg"
+],
+"NJ|Paterson Great Falls": [
+0,
+"Great Falls (Passaic River)",
+"Great_Falls_of_Paterson_2016.jpg"
+],
+"NJ|Princeton University Nassau Hall": [
+0,
+"Nassau Hall",
+"Cannon_Green_and_Nassau_Hall,_Princeton_University.jpg"
 ],
 "NJ|Sandy Hook": [
 12282,
@@ -2444,10 +2629,20 @@
 "Nevada State Railroad Museum",
 "Train_Museum_2.JPG"
 ],
+"NV|Red Rock Canyon": [
+0,
+"Red Rock Canyon National Conservation Area",
+"Red_Rock_Canyon_National_Conservation_Area_view_031513.JPG"
+],
 "NV|Reno Arch": [
 1159,
 "Reno Arch",
 "Reno_during_COVID_(50306695522).jpg"
+],
+"NV|Sphere": [
+0,
+"Sphere (venue)",
+"Sphere-exosphere-on-Jan-26-2024.jpg"
 ],
 "NV|The Mob Museum": [
 2647,
@@ -2458,6 +2653,11 @@
 5569,
 "Valley of Fire State Park",
 "Valley_of_fire_State_Park.jpg"
+],
+"NV|Virginia City Historic District": [
+0,
+"Virginia City, Nevada",
+"Virginia_City,_Nevada.jpg"
 ],
 "NV|Welcome to Fabulous Las Vegas Sign": [
 7359,
@@ -2509,6 +2709,11 @@
 "Flatiron Building",
 "Edificio_Fuller_(Flatiron)_en_2010_desde_el_Empire_State_crop_boxin.jpg"
 ],
+"NY|Franklin D. Roosevelt Home": [
+0,
+"Home of Franklin D. Roosevelt National Historic Site",
+"East_facade_of_the_President's_house,_Home_of_Franklin_D._Roosevelt_National_Historic_Site_(edited).jpg"
+],
 "NY|Grand Central Terminal": [
 44025,
 "Grand Central Terminal",
@@ -2520,14 +2725,19 @@
 "General_Grant_National_Memorial_New_York_November_2016_003.jpg"
 ],
 "NY|Guggenheim Museum": [
-8638,
-"List of Guggenheim Museums",
-"NYC_-_Guggenheim_Museum.jpg"
+0,
+"Solomon R. Guggenheim Museum",
+"Solomon_R._Guggenheim_Museum_(48059131351).jpg"
 ],
 "NY|High Line": [
 22238,
 "High Line",
 "High_Line_Park,_Section_1a.jpg"
+],
+"NY|Lake Placid Olympic Sites": [
+0,
+"Lake Placid, New York",
+"Lake_Placid_from_McKenzie_Mountain.jpg"
 ],
 "NY|Letchworth State Park": [
 2739,
@@ -2558,6 +2768,11 @@
 29139,
 "Radio City Music Hall",
 "Radio_City_Music_Hall_(51395756913).jpg"
+],
+"NY|St. Patrick's Cathedral": [
+0,
+"St. Patrick's Cathedral (Midtown Manhattan)",
+"St._Patrick's_Cathedral_-_2026_(55284018525).jpg"
 ],
 "NY|Statue of Liberty": [
 253515,
@@ -2649,6 +2864,11 @@
 "Serpent Mound",
 "Serpent_Mound,_Peebles,_Ohio_04.jpg"
 ],
+"OH|William McKinley Memorial": [
+0,
+"McKinley National Memorial",
+"William_McKinley_Presidential_Library_&_Museum.jpg"
+],
 "OK|Blue Whale of Catoosa": [
 1637,
 "Blue Whale of Catoosa",
@@ -2673,6 +2893,11 @@
 2915,
 "Golden Driller",
 "Golden_Driller.jpg"
+],
+"OK|Great Salt Plains": [
+0,
+"Great Salt Plains State Park",
+"Gips_Sanduhr_-_Great_Salt_Plains,_Oklahoma,_USA.JPG"
 ],
 "OK|National Cowboy & Western Heritage Museum": [
 2967,
@@ -2729,6 +2954,11 @@
 "Haystack Rock",
 "Haystack_Rock_September_2026.jpg"
 ],
+"OR|Mount Hood and Timberline Lodge": [
+0,
+"Timberline Lodge",
+"Timlodge.jpg"
+],
 "OR|Multnomah Falls": [
 9021,
 "Multnomah Falls",
@@ -2738,11 +2968,6 @@
 1245,
 "Oregon Caves National Monument and Preserve",
 "Paradise_Lost_(9939473016).jpg"
-],
-"OR|Oregon Shakespeare Festival": [
-1825,
-"Oregon Shakespeare Festival",
-"Angus_Bowmer.jpg"
 ],
 "OR|Painted Hills": [
 1287,
@@ -2764,6 +2989,11 @@
 "Smith Rock State Park",
 "Scenic_view_of_Smith_Rock.jpg"
 ],
+"OR|Thor's Well": [
+0,
+"Cape Perpetua",
+"Cape_Perpetua_Whispering_Spruce_View_4.jpg"
+],
 "OR|Vista House": [
 940,
 "Vista House",
@@ -2773,6 +3003,11 @@
 1819,
 "The Andy Warhol Museum",
 "The_Andy_Warhol_Museum.jpg"
+],
+"PA|Betsy Ross House": [
+0,
+"Betsy Ross House",
+"Betsy_Ross_House_(53572939795).jpg"
 ],
 "PA|Duquesne Incline": [
 4603,
@@ -2794,6 +3029,11 @@
 "Gettysburg National Military Park",
 "15-23-0291,_artillery_on_seminary_ridge_-_panoramio.jpg"
 ],
+"PA|Gobbler's Knob (Punxsutawney Phil)": [
+0,
+"Punxsutawney Phil",
+"Punxsutawney_Phil_2018.jpg"
+],
 "PA|Hersheypark": [
 14129,
 "Hersheypark",
@@ -2814,6 +3054,11 @@
 "Pine Creek Gorge",
 "PA-grandcanyon-autumn.JPG"
 ],
+"PA|Point State Park Fountain": [
+0,
+"Point State Park",
+"2019-12-28_-_Point_State_Park_in_Pittsburgh_PA_US.jpg"
+],
 "PA|Reading Terminal Market": [
 3121,
 "Reading Terminal Market",
@@ -2828,6 +3073,11 @@
 30994,
 "Rocky Steps",
 "Philadelphia_Museum_of_Art_Pennsylvania_USA.jpg"
+],
+"PA|Valley Forge National Historical Park": [
+0,
+"Valley Forge National Historical Park",
+"War_Memorial_At_Valley_Forge_PA.JPG"
 ],
 "RI|Beavertail Lighthouse": [
 282,
@@ -2853,11 +3103,6 @@
 186,
 "Green Animals Topiary Garden",
 "IMG_3915_-_panoramio.jpg"
-],
-"RI|International Tennis Hall of Fame": [
-4956,
-"International Tennis Hall of Fame",
-"ITHF_V_Gray+Yellow.jpg"
 ],
 "RI|Marble House": [
 13716,
@@ -2943,6 +3188,16 @@
 2512,
 "South Carolina State House",
 "South_Carolina_State_House.JPG"
+],
+"SC|Table Rock State Park": [
+0,
+"Table Rock State Park (South Carolina)",
+"TableRockMountain.jpg"
+],
+"SC|USS Yorktown (Patriots Point)": [
+0,
+"USS Yorktown (CV-10)",
+"USS_Yorktown_(CVS-10)_underway_at_sea_on_10_March_1963.jpg"
 ],
 "SD|Badlands National Park": [
 12440,
@@ -3074,6 +3329,11 @@
 "Tennessee Aquarium",
 "River_Journey_and_Ocean_Journey.jpg"
 ],
+"TN|The Hermitage": [
+0,
+"The Hermitage (Nashville, Tennessee)",
+"The_Hermitage_by_Jim_Bowen.jpg"
+],
 "TX|AT&T Stadium": [
 49083,
 "AT&T Stadium",
@@ -3109,10 +3369,10 @@
 "Guadalupe Mountains National Park",
 "Guadalupe_Peak_from_Hunter_Peak.jpg"
 ],
-"TX|Natural Bridge Caverns": [
-1152,
-"Natural Bridge Caverns",
-"Natural_Bridge_Caverns_Logo.jpg"
+"TX|LBJ Ranch": [
+0,
+"Lyndon B. Johnson National Historical Park",
+"Lyndon_B._Johnson_birthplace_NPS.jpg"
 ],
 "TX|Padre Island National Seashore": [
 1056,
@@ -3129,6 +3389,21 @@
 "Prada Marfa",
 "2010-05-25_Prada_Marfa_front.jpg"
 ],
+"TX|Reunion Tower": [
+0,
+"Reunion Tower",
+"Reunion_Tower_2026.jpg"
+],
+"TX|River Walk": [
+0,
+"San Antonio River Walk",
+"Riverwalk20.jpg"
+],
+"TX|San Antonio Missions": [
+0,
+"San Antonio Missions National Historical Park",
+"Mission_Concepcion_San_Antonio.JPG"
+],
 "TX|San Jacinto Monument": [
 6902,
 "San Jacinto Monument",
@@ -3138,6 +3413,16 @@
 10769,
 "Six Flags Over Texas",
 "Star_Mall_and_Silver_Star_Carousel,_May_2023.jpg"
+],
+"TX|Sixth Floor Museum, Dealey Plaza": [
+0,
+"Dealey Plaza",
+"Dealey_Plaza_2003.jpg"
+],
+"TX|South Congress Avenue": [
+0,
+"South Congress",
+"SoCo.jpg"
 ],
 "TX|Space Center Houston": [
 3935,
@@ -3150,9 +3435,9 @@
 "TexasStateCapitol-2010-01.JPG"
 ],
 "TX|The Alamo": [
-120762,
-"Battle of the Alamo",
-"1854_Alamo.jpg"
+0,
+"Alamo Mission in San Antonio",
+"Alamo_pano.jpg"
 ],
 "UT|Arches National Park (Delicate Arch)": [
 17010,
@@ -3183,6 +3468,11 @@
 1247,
 "Golden Spike National Historical Park",
 "A111,_Golden_Spike_National_Historic_Site,_Utah,_USA,_2004.jpg"
+],
+"UT|Great Salt Lake and Antelope Island": [
+0,
+"Antelope Island State Park",
+"Antelope_Island_State_Park_Map.jpg"
 ],
 "UT|Monument Valley": [
 31528,
@@ -3224,6 +3514,11 @@
 "Zion National Park",
 "Zion_angels_landing_view.jpg"
 ],
+"VA|Appomattox Court House": [
+0,
+"Appomattox Court House National Historical Park",
+"Appomattox_Court_House_Historical_Park.jpg"
+],
 "VA|Busch Gardens Williamsburg": [
 7648,
 "Busch Gardens Williamsburg",
@@ -3238,6 +3533,11 @@
 11455,
 "Colonial Williamsburg",
 "Colonial_Williamsburg_(3205781804).jpg"
+],
+"VA|Historic Jamestowne": [
+0,
+"Historic Jamestowne",
+"View_of_James_Town_Island,_Captain_John_Smith_Statue.jpg"
 ],
 "VA|Luray Caverns": [
 4206,
@@ -3264,6 +3564,11 @@
 "Mount Vernon",
 "West_Face_of_Mansion,_Mount_Vernon,_Near_Alexandria,_Virginia_(2731038734).jpg"
 ],
+"VA|Natural Bridge State Park": [
+0,
+"Natural Bridge (Virginia)",
+"Natural_Bridge_(Virginia).jpg"
+],
 "VA|Shenandoah National Park": [
 11099,
 "Shenandoah National Park",
@@ -3274,25 +3579,55 @@
 "The Pentagon",
 "The_Pentagon,_Headquarters_of_the_US_Department_of_Defense_(cropped2).jpg"
 ],
+"VA|Virginia Beach Boardwalk": [
+0,
+"Virginia Beach, Virginia",
+"VB_Oceanfront.jpg"
+],
 "VA|Virginia State Capitol": [
 5350,
 "Virginia State Capitol",
 "MJK50147_Virginia_State_Capitol.jpg"
+],
+"VA|Yorktown Battlefield": [
+0,
+"Colonial National Historical Park",
+"Yorktown_monument1.jpg"
+],
+"VT|Ben & Jerry's Factory": [
+0,
+"Ben & Jerry's",
+"Ben_&_Jerry's_factory.jpg"
 ],
 "VT|Bennington Battle Monument": [
 1373,
 "Bennington Battle Monument",
 "Bennington_Battle_Monument_in_2026.jpg"
 ],
+"VT|Calvin Coolidge Homestead": [
+0,
+"Calvin Coolidge Homestead District",
+"Coolhouse.jpg"
+],
 "VT|Church Street Marketplace": [
 632,
 "Church Street Marketplace",
 "Church_Street_Marketplace_Burlington_Vermont_looking_south_from_Bank_Street.jpg"
 ],
+"VT|Green Mountains and the Long Trail": [
+0,
+"Green Mountains",
+"South_from_Mount_Mansfield.jpg"
+],
 "VT|Hildene (Lincoln family home)": [
 2547,
 "Hildene",
 "Hildene_manchester_vermont_2006.jpg"
+],
+"VT|Lake Champlain Waterfront": [
+0,
+"Lake Champlain",
+"Lake_Champlain_Valley.jpg"
 ],
 "VT|Mount Mansfield": [
 4836,
@@ -3324,6 +3659,16 @@
 "Vermont State House",
 "The_Vermont_State_House_in_Montpelier_is_the_state_capitol_building_03.jpg"
 ],
+"WA|Boeing Everett Factory Tour": [
+0,
+"Boeing Everett Factory",
+"Boeing_Everett_Plant.jpg"
+],
+"WA|Chihuly Garden and Glass": [
+0,
+"Chihuly Garden and Glass",
+"Chihuly_Garden_and_Glass_2014_09.JPG"
+],
 "WA|Fort Vancouver National Historic Site": [
 750,
 "Fort Vancouver National Historic Site",
@@ -3333,6 +3678,11 @@
 15782,
 "Grand Coulee Dam",
 "Grand_Coulee_Dam_Panorama.jpg"
+],
+"WA|Leavenworth Bavarian Village": [
+0,
+"Leavenworth, Washington",
+"Main_street_in_Leavenworth,_Washington_(2023-06-18)_(cropped).jpg"
 ],
 "WA|Maryhill Stonehenge": [
 1726,
@@ -3389,6 +3739,11 @@
 "Circus World Museum",
 "CircusWorldWaterStreet.jpg"
 ],
+"WI|Devil's Lake State Park": [
+0,
+"Devil's Lake State Park (Wisconsin)",
+"East_Bluff.jpg"
+],
 "WI|EAA Aviation Museum": [
 580,
 "EAA Aviation Museum",
@@ -3423,6 +3778,16 @@
 725,
 "National Mustard Museum",
 "MustardMuseum.jpg"
+],
+"WI|Taliesin": [
+0,
+"Taliesin (studio)",
+"Taliesin_exterior_2024_(54225850259).jpg"
+],
+"WI|Wisconsin Dells": [
+0,
+"Dells of the Wisconsin River",
+"Wisconsin_Dells,_Memorial_Day_Weekend_2014.jpg"
 ],
 "WI|Wisconsin State Capitol": [
 5077,
@@ -3463,6 +3828,11 @@
 1887,
 "Harpers Ferry National Historical Park",
 "2010-09-02-Harpers-Ferry-From-Maryland-Heights-Panorama-Crop.jpg"
+],
+"WV|Mothman Statue": [
+0,
+"Point Pleasant, West Virginia",
+"Kanawha_Ohio_confluence.jpg"
 ],
 "WV|New River Gorge Bridge": [
 8376,
@@ -3519,6 +3889,11 @@
 "Devils Tower",
 "Columnar-jointed_porphyritic_phonolite_(Eocene,_49_Ma;_Devils_Tower,_Wyoming,_USA)_48.jpg"
 ],
+"WY|Flaming Gorge": [
+0,
+"Flaming Gorge National Recreation Area",
+"Evening_view_of_Flaming_Gorge_from_Sheep_Creek_Overlook,_2009.jpg"
+],
 "WY|Fort Laramie National Historic Site": [
 4761,
 "Fort Laramie National Historic Site",
@@ -3533,6 +3908,11 @@
 18098,
 "Grand Teton National Park",
 "Barns_grand_tetons.jpg"
+],
+"WY|Heart Mountain Interpretive Center": [
+0,
+"Heart Mountain Relocation Center",
+"Heart_mountain_marker_with_mountain_behind.jpg"
 ],
 "WY|Hot Springs State Park": [
 452,
