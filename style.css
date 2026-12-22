@@ -344,3 +344,49 @@ button.crow{display:flex;width:100%;text-align:left;font:inherit;color:inherit;b
  .lm-found .lm-thumb{width:240px;height:150px}
  #viewer img[src^="photos/"]{width:min(100%,1000px);height:72vh;max-height:72%}
 }
+
+/* ---------- clue quizzes: a postcard under the sunset of the main menu, road signs to answer ---------- */
+body:has(.screen.quiz,.screen.answer,.screen.quizend){background:linear-gradient(#101a3f,#4b3b78 45%,#e8745a 78%,#ffc56e)}
+body:has(.screen.quiz,.screen.answer,.screen.quizend)::after{content:"";position:fixed;left:0;right:0;bottom:0;height:24vh;pointer-events:none;background:#163a2b;
+ clip-path:polygon(0 62%,7% 42%,13% 55%,22% 18%,31% 58%,40% 40%,48% 66%,58% 30%,66% 52%,74% 12%,84% 56%,92% 36%,100% 50%,100% 100%,0 100%)}
+:is(.quiz,.answer,.quizend)>header{color:#fff;text-shadow:0 1px 3px #0008}
+:is(.quiz,.answer,.quizend)>header .pill{color:var(--ink);text-shadow:none;box-shadow:0 2px 0 #0005}
+.quiz>.bar{background:#ffffff38;height:8px}.quiz>.bar i{background:repeating-linear-gradient(90deg,#ffcd00 0 14px,#ffe27a 14px 20px)}
+.card.clue,.card.clue.flag{padding:8px;border-radius:14px;background:repeating-linear-gradient(135deg,#c8323c 0 12px,#f7efdc 12px 20px,#1d4f91 20px 32px,#f7efdc 32px 40px);box-shadow:0 10px 26px #0007;animation:deal .4s cubic-bezier(.2,1.4,.4,1)}
+@keyframes deal{from{opacity:0;transform:translateY(16px) rotate(-3deg)}}
+.pc{background:#f7efdc;border-radius:8px;padding:8px 12px 14px;text-align:center}
+.quiz .card.clue.land:has(.lm-pic){padding:8px}
+.land .pc{flex:1;min-height:0;display:flex;flex-direction:column}
+.pc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:2px dashed #b9a57c;padding-bottom:6px;margin-bottom:8px}
+.greet{font-family:Pacifico,cursive;font-size:clamp(18px,5.4vw,26px);line-height:1.4;color:#c8323c;text-align:left}
+.greet b{font-family:Overpass,system-ui,sans-serif;font-weight:900;color:#1d4f91;margin-left:4px}
+.poststamp{flex:none;position:relative;display:flex;padding:5px 6px;background:#fff;border:2px dashed #b9a57c;transform:rotate(5deg);box-shadow:0 2px 4px #0003}
+.poststamp svg{width:34px;height:28px}
+.poststamp::after{content:"";position:absolute;right:62%;top:-4px;width:40px;height:40px;border-radius:50%;border:2px solid #26322b55;box-shadow:inset 0 0 0 4px #f7efdc00,inset 0 0 0 5px #26322b33;pointer-events:none}
+.pc .ask{font-family:Overpass,system-ui,sans-serif;font-weight:700;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#5b4a32}
+.pc .clue-text{font-family:Overpass,system-ui,sans-serif;font-weight:900;color:#1b2a4a;text-wrap:balance}
+.clue.nick .clue-text{font-family:Pacifico,cursive;font-weight:400;line-height:1.45;color:#00664f}
+.pc .cityflags .cityflag{box-shadow:0 0 0 5px #fff,0 4px 10px #0004;margin:5px 0}
+.card.clue.flag .pc .flag{background:#dde6e0;border-radius:8px;padding:10px}
+.pc .lm-pic{background:#fff;border-radius:4px;padding:5px;box-shadow:0 3px 10px #0004}
+.quiz .choices{gap:12px}
+.quiz .choice{font-family:Overpass,system-ui,sans-serif;font-weight:900;color:#fff;background:#00664f;border:3px solid #00664f;border-radius:14px;box-shadow:inset 0 0 0 2px #fff,0 5px 0 #0006;padding:10px 8px;animation:pop .35s cubic-bezier(.2,1.5,.4,1) backwards}
+.quiz .choice:nth-child(2){animation-delay:.05s}.quiz .choice:nth-child(3){animation-delay:.1s}.quiz .choice:nth-child(4){animation-delay:.15s}
+.quiz .choice.on{background:#ffcd00;color:#14140f;border-color:#14140f;box-shadow:inset 0 0 0 2px #ffcd00,0 5px 0 #0006;transform:translateY(-2px)}
+.quiz .choice:disabled{background:#a9706c;border-color:#a9706c;color:#fbe9e6;opacity:1;text-decoration:line-through;box-shadow:inset 0 0 0 2px #fff8;animation:shake .3s}
+.quiz .body{padding:2px 2px 6px}
+:is(.quiz,.answer,.quizend) .big{font-family:Overpass,system-ui,sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:1px;background:#ffcd00;color:#14140f;border:3px solid #14140f;box-shadow:inset 0 0 0 2px #ffcd00,0 4px 0 #0006}
+:is(.quiz,.answer,.quizend) .big:disabled{opacity:1;background:#f7efdc;color:#8a7b5c;border-color:#8a7b5c;box-shadow:0 4px 0 #0004}
+:is(.quiz,.answer,.quizend) .dock{position:relative;z-index:1}
+.quizend{justify-content:center}.quizend>header{margin-bottom:auto}.quizend>.big{margin-bottom:auto;position:relative;z-index:1}
+.quizend .score{font-family:Overpass,system-ui,sans-serif;font-size:80px;color:#00664f}
+.answer>.mapwrap{background:#f7efdcee;border-radius:14px;box-shadow:0 8px 22px #0005}
+.answer>:not(.mapwrap){position:relative;z-index:1}.answer>.mapwrap{z-index:1}
+@media (max-height:700px){.pc{padding:4px 10px 8px}.pc-top{padding-bottom:3px;margin-bottom:4px}.greet{font-size:17px}.poststamp{padding:2px 4px}.poststamp svg{width:26px;height:21px}.poststamp::after{width:30px;height:30px}
+ .quiz .choices{gap:9px}.quiz .choice{min-height:48px}.clue.nick .clue-text{font-size:28px}}
+@media (hover:hover) and (pointer:fine){.quiz .choice:not(:disabled):hover{filter:brightness(1.12);transform:translateY(-2px)}}
+@media (hover:hover) and (pointer:fine) and (min-width:900px) and (min-height:521px){
+ .greet{font-size:30px}.pc .ask{font-size:18px}.poststamp svg{width:46px;height:38px}
+ .card.clue.flag .pc .flag{height:min(380px,38vh)}
+}
+@media (prefers-reduced-motion:reduce){.card.clue,.quiz .choice{animation:none!important}}
