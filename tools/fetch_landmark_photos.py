@@ -158,7 +158,7 @@ def write(done):
     with open('tools/photo_report.json', 'w', encoding='utf-8') as f:
         json.dump({k: done[k] for k in order}, f, ensure_ascii=False, indent=1)
 
-def main():
+def main(searching):
     names, overrides = states(), json.load(open('tools/photo_overrides.json', encoding='utf-8'))
     done = json.load(open('tools/photo_report.json', encoding='utf-8')) if os.path.exists('tools/photo_report.json') else {}
     everything = list(landmarks())
@@ -187,6 +187,8 @@ def main():
     save_matches(matches)
     checkpoint()
     # 2. search for the rest, one at a time
+    if not searching:
+        left = []
     print(f'Searching for {len(left)}', flush=True)
     for n, (st, name, city, key) in enumerate(left, 1):
         try:
@@ -241,4 +243,5 @@ def main():
     print(f'{len(done)} of {len(everything)} landmarks have a photo')
 
 if __name__ == '__main__':
-    sys.exit(main())
+    main(False)        # first everything found by its exact title (the well known places),
+    main(True)         # then the slow searches for the rest
