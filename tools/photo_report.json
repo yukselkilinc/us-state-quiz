@@ -391,14 +391,6 @@
   "licence": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Las_Vegas_Strip_09_2017_4897.jpg"
  },
- "MD|U.S. Naval Academy": {
-  "file": "photos/MD/u-s-naval-academy.webp",
-  "title": "United States Naval Academy",
-  "views": 40644,
-  "author": "U.S. Navy photo by Mass Communication Specialist 1st Class Chad Runge",
-  "licence": "Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:US_Navy_090807-N-3857R-019_Plebes_from_the_U.S._Naval_Academy_receive_basic_martial_arts_instruction_during_Plebe_Summer_training.jpg"
- },
  "GA|Mercedes-Benz Stadium": {
   "file": "photos/GA/mercedes-benz-stadium.webp",
   "title": "Mercedes-Benz Stadium",
@@ -486,14 +478,6 @@
   "author": "King of Hearts",
   "licence": "CC BY-SA 3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Hearst_Castle_Casa_Grande_September_2012_panorama_2.jpg"
- },
- "TN|Grand Ole Opry": {
-  "file": "photos/TN/grand-ole-opry.webp",
-  "title": "Grand Ole Opry House",
-  "views": 35589,
-  "author": "Foto de Tech. Sgt. Cherie A. Thurlby, USAF",
-  "licence": "Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Dolly_parton_grand_ole_opry.jpg"
  },
  "MN|Mall of America": {
   "file": "photos/MN/mall-of-america.webp",
@@ -863,14 +847,6 @@
   "licence": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Inspiration_Point_Bryce_Canyon_November_2018_panorama.jpg"
  },
- "FL|Daytona International Speedway": {
-  "file": "photos/FL/daytona-international-speedway.webp",
-  "title": "Daytona International Speedway",
-  "views": 20825,
-  "author": "Mx. Granger",
-  "licence": "CC0",
-  "source": "https://commons.wikimedia.org/wiki/File:Daytona_Beach_International_Airport_and_Daytona_International_Speedway.jpg"
- },
  "NY|Grant's Tomb": {
   "file": "photos/NY/grant-s-tomb.webp",
   "title": "Grant's Tomb",
@@ -1126,14 +1102,6 @@
   "author": "Adam Jones, Ph.D.",
   "licence": "CC BY-SA 3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Eastern_State_Penitentiary_-_Philadelphia_-_Pennsylvania_-_09.jpg"
- },
- "IL|Art Institute of Chicago": {
-  "file": "photos/IL/art-institute-of-chicago.webp",
-  "title": "Art Institute of Chicago",
-  "views": 16787,
-  "author": "Anne Petersen",
-  "licence": "CC BY-SA 2.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Alapini_vina_@_Art_Institute_of_Chicago_-_detail_of_black_schist_of_God_Vishnu_with_His_Consorts_Lakshmi_and_Sarasvati_-_Bangladesh_or_Eastern_India,_Pala_period,_10th-12th_century.jpg"
  },
  "MI|Renaissance Center": {
   "file": "photos/MI/renaissance-center.webp",
@@ -1527,14 +1495,6 @@
   "licence": "CC BY-SA 3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Timlodge.jpg"
  },
- "OH|Kings Island": {
-  "file": "photos/OH/kings-island.webp",
-  "title": "Kings Island",
-  "views": 12062,
-  "author": "Alan Light",
-  "licence": "CC BY 2.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Kings_Island_1972.jpg"
- },
  "TN|The Parthenon": {
   "file": "photos/TN/the-parthenon.webp",
   "title": "Parthenon (Nashville)",
@@ -1598,14 +1558,6 @@
   "author": "Humberto Moreno",
   "licence": "CC BY 2.0",
   "source": "https://commons.wikimedia.org/wiki/File:Colonial_Williamsburg_(3205781804).jpg"
- },
- "IL|Field Museum": {
-  "file": "photos/IL/field-museum.webp",
-  "title": "Field Museum of Natural History",
-  "views": 11435,
-  "author": "Jonathan Chen",
-  "licence": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Acheloma-Field_Museum.jpg"
  },
  "NM|Shiprock": {
   "file": "photos/NM/shiprock.webp",
@@ -2310,14 +2262,6 @@
   "author": "NPS Photo",
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Lassen_Peak_and_Lake_Helen.jpg"
- },
- "WA|Fremont Troll": {
-  "file": "photos/WA/fremont-troll.webp",
-  "title": "Fremont Troll",
-  "views": 6917,
-  "author": "GeoTrinity",
-  "licence": "CC BY-SA 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Troll_Ave_Fremont_Seattle_USA.jpg"
  },
  "TX|San Jacinto Monument": {
   "file": "photos/TX/san-jacinto-monument.webp",
@@ -3079,14 +3023,6 @@
   "licence": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Ebenezer_Baptist_Church_-_Atlanta_Georgia_-_Sign.jpg"
  },
- "MI|Gerald R. Ford Presidential Museum": {
-  "file": "photos/MI/gerald-r-ford-presidential-museum.webp",
-  "title": "Gerald R. Ford Presidential Museum",
-  "views": 4632,
-  "author": "University of Michigan",
-  "licence": "Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Oval_Office_replica_within_the_Gerald_R._Ford_Presidential_Museum.jpeg"
- },
  "AK|Tracy Arm Fjord": {
   "file": "photos/AK/tracy-arm-fjord.webp",
   "title": "Tracy Arm",
@@ -3230,14 +3166,6 @@
   "author": "Devin Morris",
   "licence": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:National_Harbor_Aerial.jpg"
- },
- "GA|Centennial Olympic Park": {
-  "file": "photos/GA/centennial-olympic-park.webp",
-  "title": "Centennial Olympic Park",
-  "views": 4391,
-  "author": "Daniel Mayer",
-  "licence": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Damage_to_Centennial_Olympic_Park_-_14_March_2008_Downtown_Atlanta_storm.JPG"
  },
  "OR|Haystack Rock": {
   "file": "photos/OR/haystack-rock.webp",
@@ -3510,14 +3438,6 @@
   "author": "← Baseball Bugs What's up, Doc? carrots →",
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Surf_Ballroom_Feb_1988.JPG"
- },
- "NE|Henry Doorly Zoo": {
-  "file": "photos/NE/henry-doorly-zoo.webp",
-  "title": "Henry Doorly Zoo and Aquarium",
-  "views": 3684,
-  "author": "en:User:Cburnett",
-  "licence": "CC BY-SA 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Cape_Thick-knee_at_the_Henry_Doorly_Zoo,_Omaha,_Nebraska_(2006-09-30).jpg"
  },
  "IA|Iowa State Capitol": {
   "file": "photos/IA/iowa-state-capitol.webp",
@@ -4222,14 +4142,6 @@
   "author": "HaloMasterMind",
   "licence": "CC BY-SA 3.0",
   "source": "https://commons.wikimedia.org/wiki/File:South_Carolina_State_House.JPG"
- },
- "SC|Rainbow Row": {
-  "file": "photos/SC/rainbow-row.webp",
-  "title": "Rainbow Row",
-  "views": 2506,
-  "author": "Unknown author Unknown author",
-  "licence": "Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Othniel_Beale_House_Rainbow_Row.jpg"
  },
  "ID|Silverwood Theme Park": {
   "file": "photos/ID/silverwood-theme-park.webp",
@@ -5462,14 +5374,6 @@
   "author": "Wes Blevins",
   "licence": "CC BY-SA 2.5",
   "source": "https://commons.wikimedia.org/wiki/File:Khp.jpg"
- },
- "RI|Roger Williams Park Zoo": {
-  "file": "photos/RI/roger-williams-park-zoo.webp",
-  "title": "Roger Williams Park Zoo",
-  "views": 1031,
-  "author": "Kyle Bedell",
-  "licence": "CC BY 2.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Astrochelys_radiata_-Roger_Williams_Park_Zoo,_USA-8a.jpg"
  },
  "KS|Tallgrass Prairie National Preserve": {
   "file": "photos/KS/tallgrass-prairie-national-preserve.webp",
