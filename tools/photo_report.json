@@ -3198,5 +3198,805 @@
   "author": "Jim.henderson",
   "licence": "CC0",
   "source": "https://commons.wikimedia.org/wiki/File:Edison_labs_Main_St_Lakeside_Av_jeh.jpg"
+ },
+ "IL|Lincoln Home National Historic Site": {
+  "file": "photos/IL/lincoln-home-national-historic-site.webp",
+  "title": "Lincoln Home National Historic Site",
+  "views": 2754,
+  "author": "Daniel Schwen",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Lincoln_Home_1.jpg"
+ },
+ "NY|Letchworth State Park": {
+  "file": "photos/NY/letchworth-state-park.webp",
+  "title": "Letchworth State Park",
+  "views": 2739,
+  "author": "Dough4872",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Letchworth_State_Park_Upper_Falls_and_Genesee_Arch_Bridge_July_2022.jpeg"
+ },
+ "KY|Harland Sanders Café and Museum": {
+  "file": "photos/KY/harland-sanders-cafe-and-museum.webp",
+  "title": "Harland Sanders Café and Museum",
+  "views": 2731,
+  "author": "Flickr User Brent and MariLynn",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:SandersCafeKFC.jpg"
+ },
+ "WV|Spruce Knob": {
+  "file": "photos/WV/spruce-knob.webp",
+  "title": "Spruce Mountain (West Virginia)",
+  "views": 2729,
+  "author": "Valerius Tygart",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:JudyRocks.JPG"
+ },
+ "HI|Waimea Canyon": {
+  "file": "photos/HI/waimea-canyon.webp",
+  "title": "Waimea Canyon State Park",
+  "views": 2717,
+  "author": "Aaronbernstein",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Waimea_Canyon_mar_2010.jpg"
+ },
+ "AL|16th Street Baptist Church": {
+  "file": "photos/AL/16th-street-baptist-church.webp",
+  "title": "16th Street Baptist Church",
+  "views": 2704,
+  "author": "BakedintheHole",
+  "licence": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:16th_Street_Baptist_on_a_nice_day_(II).jpg"
+ },
+ "NE|Fort Robinson": {
+  "file": "photos/NE/fort-robinson.webp",
+  "title": "Fort Robinson",
+  "views": 2699,
+  "author": "Ammodramus",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Fort_Robinson_post_HQ_2.jpg"
+ },
+ "NM|Sandia Peak Tramway": {
+  "file": "photos/NM/sandia-peak-tramway.webp",
+  "title": "Sandia Peak Tramway",
+  "views": 2695,
+  "author": "AnnaCummingsPhotography",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Sandia_Peak_Tramway_Car_by_Anna_Cummings_Photography_cropped.jpg"
+ },
+ "RI|First Baptist Church in America": {
+  "file": "photos/RI/first-baptist-church-in-america.webp",
+  "title": "First Baptist Church in America",
+  "views": 2683,
+  "author": "Filetime",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:First_Baptist_Church_in_America_from_Angell_St.jpg"
+ },
+ "CT|Mark Twain House": {
+  "file": "photos/CT/mark-twain-house.webp",
+  "title": "Mark Twain House",
+  "views": 2661,
+  "author": "ajay_suresh",
+  "licence": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Mark_Twain_House_%26_Museum_(55618783510).jpg"
+ },
+ "NV|The Mob Museum": {
+  "file": "photos/NV/the-mob-museum.webp",
+  "title": "Mob Museum",
+  "views": 2647,
+  "author": "Wtstoffs",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Las_Vegas_Mob_Museum_2012.jpg"
+ },
+ "NC|Duke Chapel": {
+  "file": "photos/NC/duke-chapel.webp",
+  "title": "Duke Chapel",
+  "views": 2637,
+  "author": "Unknown author",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Duke_Chapel_4_16_05.jpg"
+ },
+ "MN|Aerial Lift Bridge": {
+  "file": "photos/MN/aerial-lift-bridge.webp",
+  "title": "Aerial Lift Bridge",
+  "views": 2631,
+  "author": "Mfield , Matthew Field, http://www.photography.mattfield.com",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Aerial_lift_bridge_duluth_mn.jpg"
+ },
+ "NY|Corning Museum of Glass": {
+  "file": "photos/NY/corning-museum-of-glass.webp",
+  "title": "Corning Museum of Glass",
+  "views": 2623,
+  "author": "Andre Carrotflower",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Corning_Museum_of_Glass_-_20220212_-_01_-_Exterior_seen_from_Centerway.jpg"
+ },
+ "NJ|Atlantic City Boardwalk": {
+  "file": "photos/NJ/atlantic-city-boardwalk.webp",
+  "title": "Atlantic City Boardwalk",
+  "views": 2617,
+  "author": "Silveira Neto",
+  "licence": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Atlantic_City_Boardwalk_view_south_from_Caesars_Atlantic_City_by_Silveira_Neto_June_24_2012.jpg"
+ },
+ "MA|Paul Revere House": {
+  "file": "photos/MA/paul-revere-house.webp",
+  "title": "Paul Revere House",
+  "views": 2594,
+  "author": "Beyond My Ken",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2017_Paul_Revere_House_from_east.jpg"
+ },
+ "AK|Kobuk Valley National Park": {
+  "file": "photos/AK/kobuk-valley-national-park.webp",
+  "title": "Kobuk Valley National Park",
+  "views": 2560,
+  "author": "16Terezka",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Kobuk_Bendlova_235.jpg"
+ },
+ "HI|Hanauma Bay": {
+  "file": "photos/HI/hanauma-bay.webp",
+  "title": "Hanauma Bay",
+  "views": 2550,
+  "author": "ErgoSum88",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Hanauma_Bay.JPG"
+ },
+ "VT|Hildene (Lincoln family home)": {
+  "file": "photos/VT/hildene-lincoln-family-home.webp",
+  "title": "Hildene",
+  "views": 2547,
+  "author": "Rolf Müller",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Hildene_manchester_vermont_2006.jpg"
+ },
+ "CO|Molly Brown House Museum": {
+  "file": "photos/CO/molly-brown-house-museum.webp",
+  "title": "Molly Brown House",
+  "views": 2543,
+  "author": "Apw250",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:MollyBrownHouseMuseum_exterior.jpg"
+ },
+ "SC|Peachoid": {
+  "file": "photos/SC/peachoid.webp",
+  "title": "Peachoid",
+  "views": 2526,
+  "author": "DrReload",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:GaffneyPeachoidBottom-00366.jpg"
+ },
+ "MO|Country Club Plaza": {
+  "file": "photos/MO/country-club-plaza.webp",
+  "title": "Country Club Plaza",
+  "views": 2517,
+  "author": "User:charvex",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Country_Club_Plaza_1_Kansas_City_MO.jpg"
+ },
+ "SC|South Carolina State House": {
+  "file": "photos/SC/south-carolina-state-house.webp",
+  "title": "South Carolina State House",
+  "views": 2512,
+  "author": "HaloMasterMind",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:South_Carolina_State_House.JPG"
+ },
+ "ID|Silverwood Theme Park": {
+  "file": "photos/ID/silverwood-theme-park.webp",
+  "title": "Silverwood Theme Park",
+  "views": 2480,
+  "author": "Matthew Nelson from Hayden, United States",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Roller_Coaster_Alley_(50039116606).jpg"
+ },
+ "GA|Amicalola Falls": {
+  "file": "photos/GA/amicalola-falls.webp",
+  "title": "Amicalola Falls",
+  "views": 2419,
+  "author": "Jsfouche",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Amicalola_Falls.JPG"
+ },
+ "AL|National Memorial for Peace and Justice": {
+  "file": "photos/AL/national-memorial-for-peace-and-justice.webp",
+  "title": "National Memorial for Peace and Justice",
+  "views": 2414,
+  "author": "Soniakapadia",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Memorial_Corridor_at_The_National_Memorial_for_Peace_and_Justice.jpg"
+ },
+ "IL|Abraham Lincoln Presidential Library and Museum": {
+  "file": "photos/IL/abraham-lincoln-presidential-library-and-museum.webp",
+  "title": "Abraham Lincoln Presidential Library and Museum",
+  "views": 2413,
+  "author": "Amos Oliver Doyle",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:LincMuseum051916B.jpg"
+ },
+ "PA|Gettysburg National Military Park": {
+  "file": "photos/PA/gettysburg-national-military-park.webp",
+  "title": "Gettysburg National Military Park",
+  "views": 2406,
+  "author": "David Dugan",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:15-23-0291,_artillery_on_seminary_ridge_-_panoramio.jpg"
+ },
+ "NE|Scotts Bluff National Monument": {
+  "file": "photos/NE/scotts-bluff-national-monument.webp",
+  "title": "Scotts Bluff National Monument",
+  "views": 2404,
+  "author": "Podruznik at English Wikipedia",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Covered_Wagon_In_Scotts_Bluff_National_Monument,_Nebraska.jpg"
+ },
+ "NC|Wright Brothers National Memorial": {
+  "file": "photos/NC/wright-brothers-national-memorial.webp",
+  "title": "Wright Brothers National Memorial",
+  "views": 2399,
+  "author": "Kevin A Pierce",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:On_this_hill.jpg"
+ },
+ "AL|USS Alabama Battleship Memorial Park": {
+  "file": "photos/AL/uss-alabama-battleship-memorial-park.webp",
+  "title": "Battleship Memorial Park",
+  "views": 2377,
+  "author": "Ben Jacobson ( Kranar Drogin )",
+  "licence": "CC BY 2.5",
+  "source": "https://commons.wikimedia.org/wiki/File:USS_Alabama_Mobile,_Alabama_002.JPG"
+ },
+ "UT|Rainbow Bridge National Monument": {
+  "file": "photos/UT/rainbow-bridge-national-monument.webp",
+  "title": "Rainbow Bridge National Monument",
+  "views": 2330,
+  "author": "Unknown author",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Utah_Rainbow_Arch.jpg"
+ },
+ "SC|Brookgreen Gardens": {
+  "file": "photos/SC/brookgreen-gardens.webp",
+  "title": "Brookgreen Gardens",
+  "views": 2268,
+  "author": "Hisland7",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Fighting_Stallions.JPG"
+ },
+ "MS|Elvis Presley Birthplace": {
+  "file": "photos/MS/elvis-presley-birthplace.webp",
+  "title": "Elvis Presley Birthplace",
+  "views": 2201,
+  "author": "Bubba73",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Elvis_Presley_Birthplace,_Tupelo,_MS,_US_(04).jpg"
+ },
+ "MI|Tahquamenon Falls": {
+  "file": "photos/MI/tahquamenon-falls.webp",
+  "title": "Tahquamenon Falls",
+  "views": 2180,
+  "author": "Wpwatchdog",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Upper_Tahquamenon_Falls_Fall_2007.jpeg"
+ },
+ "AR|Buffalo National River": {
+  "file": "photos/AR/buffalo-national-river.webp",
+  "title": "Buffalo National River",
+  "views": 2154,
+  "author": "OakleyOriginals",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Morning_on_the_Buffalo_River.jpg"
+ },
+ "OH|Hocking Hills State Park": {
+  "file": "photos/OH/hocking-hills-state-park.webp",
+  "title": "Hocking Hills State Park",
+  "views": 2152,
+  "author": "Ramseybuckeye",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:HockingHillsAshCave.jpg"
+ },
+ "MT|Pompeys Pillar National Monument": {
+  "file": "photos/MT/pompeys-pillar-national-monument.webp",
+  "title": "Pompeys Pillar National Monument",
+  "views": 2115,
+  "author": "Bureau of Land Management",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Pompeys_Pillar_NM_(9424545304).jpg"
+ },
+ "CT|Mystic Seaport Museum": {
+  "file": "photos/CT/mystic-seaport-museum.webp",
+  "title": "Mystic Seaport",
+  "views": 2094,
+  "author": "Don Ramey Logan",
+  "licence": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Mystic_Shipyard_aerial_by_Don_Ramey_Logan.jpg"
+ },
+ "SD|Mammoth Site": {
+  "file": "photos/SD/mammoth-site.webp",
+  "title": "The Mammoth Site",
+  "views": 2091,
+  "author": "Jeff the quiet",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Mammoth_Site_Hot_Springs.jpg"
+ },
+ "MI|Bronner's Christmas Wonderland": {
+  "file": "photos/MI/bronner-s-christmas-wonderland.webp",
+  "title": "Bronner's Christmas Wonderland",
+  "views": 2079,
+  "author": "Dustin M. Ramsey",
+  "licence": "Attribution",
+  "source": "https://commons.wikimedia.org/wiki/File:Bronner%27s_Christmas_Wonderland_sign_at_the_entrance_to_Christmas_Lane.jpg"
+ },
+ "IN|Children's Museum of Indianapolis": {
+  "file": "photos/IN/children-s-museum-of-indianapolis.webp",
+  "title": "The Children's Museum of Indianapolis",
+  "views": 2056,
+  "author": "Indianapolis Children's Museum",
+  "licence": "PD",
+  "source": "https://en.wikipedia.org/wiki/File:The_Children%27s_Museum_of_Indianapolis_Logo_(2010).jpg"
+ },
+ "KS|Cosmosphere": {
+  "file": "photos/KS/cosmosphere.webp",
+  "title": "Cosmosphere",
+  "views": 2041,
+  "author": "Patrick Pelletier ( Ppelleti ( talk ))",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Kansas_Cosmosphere_2003.jpg"
+ },
+ "MS|Rowan Oak (William Faulkner's home)": {
+  "file": "photos/MS/rowan-oak-william-faulkner-s-home.webp",
+  "title": "Rowan Oak",
+  "views": 2018,
+  "author": "Wescbell ( talk )",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Rowan_Oak.JPG"
+ },
+ "WY|Independence Rock": {
+  "file": "photos/WY/independence-rock.webp",
+  "title": "Independence Rock",
+  "views": 2015,
+  "author": "Unknown author",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Independence_Rock_WY.jpg"
+ },
+ "CT|Sleeping Giant State Park": {
+  "file": "photos/CT/sleeping-giant-state-park.webp",
+  "title": "Sleeping Giant (Connecticut)",
+  "views": 2004,
+  "author": "Ken Gallager at English Wikipedia",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:SlGiant.jpg"
+ },
+ "WV|Cass Scenic Railroad": {
+  "file": "photos/WV/cass-scenic-railroad.webp",
+  "title": "Cass Scenic Railroad State Park",
+  "views": 2003,
+  "author": "Shayfan at English Wikipedia",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Cass_Scenic_Railroad_State_Park_-_Heisler_6_and_Shay_11.jpg"
+ },
+ "MI|Fort Mackinac": {
+  "file": "photos/MI/fort-mackinac.webp",
+  "title": "Fort Mackinac",
+  "views": 2000,
+  "author": "Drdpw",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Fort_Mackinac_2008.jpg"
+ },
+ "RI|Fort Adams": {
+  "file": "photos/RI/fort-adams.webp",
+  "title": "Fort Adams",
+  "views": 1986,
+  "author": "David (dbking) from Washington, DC, USA",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:FortAdamsNewportRI.jpg"
+ },
+ "NC|Tryon Palace": {
+  "file": "photos/NC/tryon-palace.webp",
+  "title": "Tryon Palace",
+  "views": 1936,
+  "author": "Carol M. Highsmith",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Tryon_Palace,_North_Carolina%27s_First_Colonial_Capital,_New_Bern_LCCN2011631094.jpg"
+ },
+ "CO|Bent's Old Fort": {
+  "file": "photos/CO/bent-s-old-fort.webp",
+  "title": "Bent's Old Fort National Historic Site",
+  "views": 1920,
+  "author": "Sally Pearce, Colorado Department of Transportation; cleaned up and color-correc",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:BentsFort.jpg"
+ },
+ "CA|McWay Falls, Big Sur": {
+  "file": "photos/CA/mcway-falls-big-sur.webp",
+  "title": "McWay Falls",
+  "views": 1907,
+  "author": "King of Hearts",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:McWay_Falls_Big_Sur_September_2012_002.jpg"
+ },
+ "CO|U.S. Air Force Academy Cadet Chapel": {
+  "file": "photos/CO/u-s-air-force-academy-cadet-chapel.webp",
+  "title": "United States Air Force Academy Cadet Chapel",
+  "views": 1899,
+  "author": "Carol M. Highsmith",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Air_Force_Academy_Chapel,_Colorado_Springs,_CO_04090u_original.jpg"
+ },
+ "WV|Harpers Ferry National Historical Park": {
+  "file": "photos/WV/harpers-ferry-national-historical-park.webp",
+  "title": "Harpers Ferry National Historical Park",
+  "views": 1887,
+  "author": "Mark Fickett",
+  "licence": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2010-09-02-Harpers-Ferry-From-Maryland-Heights-Panorama-Crop.jpg"
+ },
+ "OR|Smith Rock State Park": {
+  "file": "photos/OR/smith-rock-state-park.webp",
+  "title": "Smith Rock State Park",
+  "views": 1885,
+  "author": "Ennetws",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Scenic_view_of_Smith_Rock.jpg"
+ },
+ "PA|Pine Creek Gorge": {
+  "file": "photos/PA/pine-creek-gorge.webp",
+  "title": "Pine Creek Gorge",
+  "views": 1877,
+  "author": "Snottywong",
+  "licence": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:PA-grandcanyon-autumn.JPG"
+ },
+ "ID|Perrine Bridge": {
+  "file": "photos/ID/perrine-bridge.webp",
+  "title": "Perrine Bridge",
+  "views": 1859,
+  "author": "Daniel Mayer",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:U.S._Highway_93_bridge_from_within_Snake_River_Canyon.jpeg"
+ },
+ "NE|Ashfall Fossil Beds": {
+  "file": "photos/NE/ashfall-fossil-beds.webp",
+  "title": "Ashfall Fossil Beds",
+  "views": 1849,
+  "author": "Unknown author",
+  "licence": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:USA_ne_creighton_ashfallshp2.jpg"
+ },
+ "CT|Peabody Museum of Natural History": {
+  "file": "photos/CT/peabody-museum-of-natural-history.webp",
+  "title": "Peabody Museum of Natural History",
+  "views": 1840,
+  "author": "ajay_suresh",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Yale_Peabody_Museum_(54106346944).jpg"
+ },
+ "MT|Museum of the Rockies": {
+  "file": "photos/MT/museum-of-the-rockies.webp",
+  "title": "Museum of the Rockies",
+  "views": 1837,
+  "author": "Jllm06",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Museum_of_the_Rockies.JPG"
+ },
+ "WY|Cheyenne Frontier Days": {
+  "file": "photos/WY/cheyenne-frontier-days.webp",
+  "title": "Cheyenne Frontier Days",
+  "views": 1834,
+  "author": "Robert Martinez",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Frontier_Park.jpg"
+ },
+ "OR|Oregon Shakespeare Festival": {
+  "file": "photos/OR/oregon-shakespeare-festival.webp",
+  "title": "Oregon Shakespeare Festival",
+  "views": 1825,
+  "author": "Amy Richard",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Angus_Bowmer.jpg"
+ },
+ "AR|Thorncrown Chapel": {
+  "file": "photos/AR/thorncrown-chapel.webp",
+  "title": "Thorncrown Chapel",
+  "views": 1823,
+  "author": "Clinton Steeds",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Thorncrown_Chapel.jpg"
+ },
+ "GA|Tallulah Gorge": {
+  "file": "photos/GA/tallulah-gorge.webp",
+  "title": "Tallulah Gorge",
+  "views": 1821,
+  "author": "David Dugan",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:15-18-001,_Tallulah_Gorge_-_panoramio.jpg"
+ },
+ "PA|Andy Warhol Museum": {
+  "file": "photos/PA/andy-warhol-museum.webp",
+  "title": "The Andy Warhol Museum",
+  "views": 1819,
+  "author": "Popscreenshot",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Andy_Warhol_Museum.jpg"
+ },
+ "IA|Grotto of the Redemption": {
+  "file": "photos/IA/grotto-of-the-redemption.webp",
+  "title": "Grotto of the Redemption",
+  "views": 1802,
+  "author": "Ben Franske",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Grotto_of_the_Redemption.jpg"
+ },
+ "ND|International Peace Garden": {
+  "file": "photos/ND/international-peace-garden.webp",
+  "title": "International Peace Garden",
+  "views": 1771,
+  "author": "Dig deeper",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:International_Peace_Garden.jpg"
+ },
+ "NJ|Steel Pier": {
+  "file": "photos/NJ/steel-pier.webp",
+  "title": "Steel Pier",
+  "views": 1764,
+  "author": "Detroit Publishing Company",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Steel_Pier_1910s_edit.jpg"
+ },
+ "KY|Louisville Slugger Museum & Factory": {
+  "file": "photos/KY/louisville-slugger-museum-factory.webp",
+  "title": "Louisville Slugger Museum & Factory",
+  "views": 1753,
+  "author": "User Derek.cashman on en.wikipedia",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:LouisvilleSluggerMusem.jpg"
+ },
+ "KY|Cumberland Gap National Historical Park": {
+  "file": "photos/KY/cumberland-gap-national-historical-park.webp",
+  "title": "Cumberland Gap National Historical Park",
+  "views": 1728,
+  "author": "J654567",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Pinnacle_overlook.jpg"
+ },
+ "TN|Fall Creek Falls": {
+  "file": "photos/TN/fall-creek-falls.webp",
+  "title": "Fall Creek Falls",
+  "views": 1727,
+  "author": "Jsfouche",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Fall_Creek_Falls.jpg"
+ },
+ "WA|Maryhill Stonehenge": {
+  "file": "photos/WA/maryhill-stonehenge.webp",
+  "title": "Maryhill Stonehenge",
+  "views": 1726,
+  "author": "MagicalT",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Samuel_Hill_Stonehenge.jpg"
+ },
+ "WI|Harley-Davidson Museum": {
+  "file": "photos/WI/harley-davidson-museum.webp",
+  "title": "Harley-Davidson Museum",
+  "views": 1694,
+  "author": "Dori",
+  "licence": "CC BY-SA 3.0 us",
+  "source": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Museum_0057.jpg"
+ },
+ "TN|Tennessee Aquarium": {
+  "file": "photos/TN/tennessee-aquarium.webp",
+  "title": "Tennessee Aquarium",
+  "views": 1687,
+  "author": "Womump",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:River_Journey_and_Ocean_Journey.jpg"
+ },
+ "WV|Grave Creek Mound": {
+  "file": "photos/WV/grave-creek-mound.webp",
+  "title": "Grave Creek Mound",
+  "views": 1671,
+  "author": "Tim Kiser ( Malepheasant )",
+  "licence": "CC BY-SA 2.5",
+  "source": "https://commons.wikimedia.org/wiki/File:Grave_Creek_Mound.jpg"
+ },
+ "OK|Blue Whale of Catoosa": {
+  "file": "photos/OK/blue-whale-of-catoosa.webp",
+  "title": "Blue Whale of Catoosa",
+  "views": 1637,
+  "author": "G. Edward Johnson",
+  "licence": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Catoosa_OK_Blue_Whale_2026-05-25_08-17-59.jpg"
+ },
+ "FL|Ca' d'Zan (Ringling Museum)": {
+  "file": "photos/FL/ca-d-zan-ringling-museum.webp",
+  "title": "Ca' d'Zan",
+  "views": 1635,
+  "author": "McGhiever",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:C%C3%A0_d%27Zan_bayside_fa%C3%A7ade.jpg"
+ },
+ "AR|Petit Jean State Park": {
+  "file": "photos/AR/petit-jean-state-park.webp",
+  "title": "Petit Jean State Park",
+  "views": 1627,
+  "author": "Brandonrush",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cedar_Falls_Trail,_Petit_Jean_State_Park_010.jpg"
+ },
+ "SD|Jewel Cave National Monument": {
+  "file": "photos/SD/jewel-cave-national-monument.webp",
+  "title": "Jewel Cave National Monument",
+  "views": 1627,
+  "author": "NPS Photo / Dan Austin",
+  "licence": "PD",
+  "source": "https://en.wikipedia.org/wiki/File:Scenic_Tour_Route.JPG"
+ },
+ "NY|Watkins Glen State Park": {
+  "file": "photos/NY/watkins-glen-state-park.webp",
+  "title": "Watkins Glen State Park",
+  "views": 1625,
+  "author": "Flickr user: Peter Rivera Stamford, Connecticut https://www.flickr.com/people/ri",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Watkins_Glen_by_Peter_Rivera.jpg"
+ },
+ "DE|Nemours Estate": {
+  "file": "photos/DE/nemours-estate.webp",
+  "title": "Nemours Estate",
+  "views": 1624,
+  "author": "A. Rasey",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Nemours_Mansion.JPG"
+ },
+ "MN|Pipestone National Monument": {
+  "file": "photos/MN/pipestone-national-monument.webp",
+  "title": "Pipestone National Monument",
+  "views": 1598,
+  "author": "Jonathunder",
+  "licence": "GFDL 1.2",
+  "source": "https://commons.wikimedia.org/wiki/File:QuarryPipestoneMN.jpg"
+ },
+ "ME|Fort Knox State Historic Site": {
+  "file": "photos/ME/fort-knox-state-historic-site.webp",
+  "title": "Fort Knox (Maine)",
+  "views": 1580,
+  "author": "Unknown author",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Fort_knox_maine_painting.jpg"
+ },
+ "MO|Johnson's Shut-Ins State Park": {
+  "file": "photos/MO/johnson-s-shut-ins-state-park.webp",
+  "title": "Johnson's Shut-Ins State Park",
+  "views": 1579,
+  "author": "Kbh3rd",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Johnsons_Shut-ins_20090815_1.jpg"
+ },
+ "KY|Cumberland Falls": {
+  "file": "photos/KY/cumberland-falls.webp",
+  "title": "Cumberland Falls",
+  "views": 1566,
+  "author": "Aaron Vowels",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cumberland_falls_2015_1.jpg"
+ },
+ "RI|Slater Mill": {
+  "file": "photos/RI/slater-mill.webp",
+  "title": "Slater Mill",
+  "views": 1538,
+  "author": "Bestbudbrian",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Slater_and_Wilkinson_Mills_-_exterior_%26_water_power_systems.jpg"
+ },
+ "HI|Puʻuhonua o Hōnaunau": {
+  "file": "photos/HI/puuhonua-o-honaunau.webp",
+  "title": "Puʻuhonua o Hōnaunau National Historical Park",
+  "views": 1537,
+  "author": "Carol M. Highsmith",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Pu%CA%BBuhonua_o_H%C5%8Dnaunau.jpg"
+ },
+ "MS|Gulf Islands National Seashore": {
+  "file": "photos/MS/gulf-islands-national-seashore.webp",
+  "title": "Gulf Islands National Seashore",
+  "views": 1535,
+  "author": "National Park Service",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Gulf_Islands_NS.jpg"
+ },
+ "TN|Shiloh National Military Park": {
+  "file": "photos/TN/shiloh-national-military-park.webp",
+  "title": "Shiloh National Military Park",
+  "views": 1521,
+  "author": "Hlj at English Wikipedia",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Shiloh_Church.jpg"
+ },
+ "VA|Manassas National Battlefield Park": {
+  "file": "photos/VA/manassas-national-battlefield-park.webp",
+  "title": "Manassas National Battlefield Park",
+  "views": 1504,
+  "author": "Billy Hathorn",
+  "licence": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Fence_at_Manassas_Battlefield,_VA_IMG_4330.JPG"
+ },
+ "OK|Wichita Mountains Wildlife Refuge": {
+  "file": "photos/OK/wichita-mountains-wildlife-refuge.webp",
+  "title": "Wichita Mountains Wildlife Refuge",
+  "views": 1499,
+  "author": "U.S. Fish and Wildlife Service Headquarters",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Coreopsis,_Wichita_Mountains_Wildlife_Refuge.jpg"
+ },
+ "WI|Apostle Islands National Lakeshore": {
+  "file": "photos/WI/apostle-islands-national-lakeshore.webp",
+  "title": "Apostle Islands National Lakeshore",
+  "views": 1493,
+  "author": "NPS Photo",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Big_waves_on_Devils_Island_shoreline_(e99f5cd1-548c-439d-962d-0c03204c2bf8).jpg"
+ },
+ "DE|Fort Delaware": {
+  "file": "photos/DE/fort-delaware.webp",
+  "title": "Fort Delaware",
+  "views": 1482,
+  "author": "D. Auld",
+  "licence": "PD",
+  "source": "https://en.wikipedia.org/wiki/File:Fort_Delaware.jpg"
+ },
+ "WY|Wyoming State Capitol": {
+  "file": "photos/WY/wyoming-state-capitol.webp",
+  "title": "Wyoming State Capitol",
+  "views": 1482,
+  "author": "Matthew Trump",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:DSCN5263_cheyennewyomingcapitolfront_e.jpg"
+ },
+ "ND|Fort Abraham Lincoln State Park": {
+  "file": "photos/ND/fort-abraham-lincoln-state-park.webp",
+  "title": "Fort Abraham Lincoln",
+  "views": 1476,
+  "author": "MatthewUND",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:CusterHouse.jpg"
+ },
+ "TX|Galveston Pleasure Pier": {
+  "file": "photos/TX/galveston-pleasure-pier.webp",
+  "title": "Galveston Island Historic Pleasure Pier",
+  "views": 1458,
+  "author": "Matthew T Rader",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Pleasure_Pier_in_Galveston,_Texas_(cropped).jpg"
+ },
+ "NC|Chimney Rock State Park": {
+  "file": "photos/NC/chimney-rock-state-park.webp",
+  "title": "Chimney Rock State Park",
+  "views": 1452,
+  "author": "Jmturner",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Chimney_Rock_State_Park-20080811.jpeg"
+ },
+ "OH|James A. Garfield National Historic Site": {
+  "file": "photos/OH/james-a-garfield-national-historic-site.webp",
+  "title": "James A. Garfield National Historic Site",
+  "views": 1429,
+  "author": "Tim Evanson from Cleveland Heights, Ohio, USA",
+  "licence": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:House_front_-_James_A_Garfield_National_Historic_Site_(29552083810).jpg"
+ },
+ "IN|Lincoln Boyhood National Memorial": {
+  "file": "photos/IN/lincoln-boyhood-national-memorial.webp",
+  "title": "Lincoln Boyhood National Memorial",
+  "views": 1412,
+  "author": "Rene Sturgell",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Log_Cabin_at_the_Lincoln_Living_Historical_Farm.jpg"
+ },
+ "OH|Perry's Victory and International Peace Memorial": {
+  "file": "photos/OH/perry-s-victory-and-international-peace-memorial.webp",
+  "title": "Perry's Victory and International Peace Memorial",
+  "views": 1405,
+  "author": "NPS Photo",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Memorial_and_Park_Grounds_(64dd534f-155d-4519-3eb9-a9e422020e08).jpg"
  }
 }
