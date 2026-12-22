@@ -1,1 +1,802 @@
-{}
+{
+ "NY|Statue of Liberty": {
+  "file": "photos/NY/statue-of-liberty.webp",
+  "title": "Statue of Liberty",
+  "views": 253515,
+  "author": "AskALotl",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Front_view_of_Statue_of_Liberty_(cropped).jpg"
+ },
+ "SD|Mount Rushmore National Memorial": {
+  "file": "photos/SD/mount-rushmore-national-memorial.webp",
+  "title": "Mount Rushmore",
+  "views": 153874,
+  "author": "Thomas Wolf , www.foto-tw.de",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Mount_Rushmore_detail_view_(100MP).jpg"
+ },
+ "NY|Empire State Building": {
+  "file": "photos/NY/empire-state-building.webp",
+  "title": "Empire State Building",
+  "views": 147365,
+  "author": "Sam Valadi",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Empire_State_Building_(aerial_view).jpg"
+ },
+ "WA|Mount St. Helens": {
+  "file": "photos/WA/mount-st-helens.webp",
+  "title": "Mount St. Helens",
+  "views": 121118,
+  "author": "Lyn Topinka",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:MSH82_st_helens_plume_from_harrys_ridge_05-19-82.jpg"
+ },
+ "TX|The Alamo": {
+  "file": "photos/TX/the-alamo.webp",
+  "title": "Battle of the Alamo",
+  "views": 120762,
+  "author": "Unknown author Unknown author",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:1854_Alamo.jpg"
+ },
+ "OH|Rock & Roll Hall of Fame": {
+  "file": "photos/OH/rock-roll-hall-of-fame.webp",
+  "title": "Rock and Roll Hall of Fame",
+  "views": 113132,
+  "author": "GordonMakryllos",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Rock_and_Roll_Hall_of_Fame_-_Joy_of_Museums_1.jpg"
+ },
+ "NC|Biltmore Estate": {
+  "file": "photos/NC/biltmore-estate.webp",
+  "title": "Biltmore Estate",
+  "views": 104245,
+  "author": "Blake Lewis",
+  "licence": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Biltmore_Estate,_2012.jpg"
+ },
+ "CA|Golden Gate Bridge": {
+  "file": "photos/CA/golden-gate-bridge.webp",
+  "title": "Golden Gate Bridge",
+  "views": 102832,
+  "author": "Frank Schulenburg",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_as_seen_from_Battery_East.jpg"
+ },
+ "VA|The Pentagon": {
+  "file": "photos/VA/the-pentagon.webp",
+  "title": "The Pentagon",
+  "views": 101474,
+  "author": "Touch Of Light",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Pentagon,_Headquarters_of_the_US_Department_of_Defense_(cropped2).jpg"
+ },
+ "NY|Flatiron Building": {
+  "file": "photos/NY/flatiron-building.webp",
+  "title": "Flatiron Building",
+  "views": 88498,
+  "author": "Imelenchon (original work)",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Edificio_Fuller_(Flatiron)_en_2010_desde_el_Empire_State_crop_boxin.jpg"
+ },
+ "CA|Hollywood Walk of Fame": {
+  "file": "photos/CA/hollywood-walk-of-fame.webp",
+  "title": "Hollywood Walk of Fame",
+  "views": 84164,
+  "author": "Fabio Achilli from Milano, Italy",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Walk_of_Fame,_Hollywood_(20986072759).jpg"
+ },
+ "NY|Brooklyn Bridge": {
+  "file": "photos/NY/brooklyn-bridge.webp",
+  "title": "Brooklyn Bridge",
+  "views": 82712,
+  "author": "Christian David",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Brooklyn_Bridge_and_the_Lower_Manhattan_skyline_from_Pebble_Beach,_New_York.jpg"
+ },
+ "MT|Yellowstone National Park (north and west entrances)": {
+  "file": "photos/MT/yellowstone-national-park-north-and-west-entrances.webp",
+  "title": "Yellowstone National Park",
+  "views": 80298,
+  "author": "Rhododendrites",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Grand_Canyon_of_the_Yellowstone_Lower_Falls_(95819p).jpg"
+ },
+ "WY|Yellowstone National Park (Old Faithful)": {
+  "file": "photos/WY/yellowstone-national-park-old-faithful.webp",
+  "title": "Yellowstone National Park",
+  "views": 80298,
+  "author": "Rhododendrites",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Grand_Canyon_of_the_Yellowstone_Lower_Falls_(95819p).jpg"
+ },
+ "NY|Niagara Falls": {
+  "file": "photos/NY/niagara-falls.webp",
+  "title": "Niagara Falls",
+  "views": 79736,
+  "author": "Saffron Blaze",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:3Falls_Niagara.jpg"
+ },
+ "IL|Willis Tower": {
+  "file": "photos/IL/willis-tower.webp",
+  "title": "Willis Tower",
+  "views": 75339,
+  "author": "w_lemay",
+  "licence": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Sears_Tower,_Wacker_Drive_and_Jackson_Boulevard,_Chicago,_IL_-_54189600901.jpg"
+ },
+ "FL|Walt Disney World": {
+  "file": "photos/FL/walt-disney-world.webp",
+  "title": "Walt Disney World",
+  "views": 72018,
+  "author": "TheWanderingTraders",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cinderella_Castle,_Magic_Kingdom_(2026)_(square_crop).jpg"
+ },
+ "AZ|Hoover Dam": {
+  "file": "photos/AZ/hoover-dam.webp",
+  "title": "Hoover Dam",
+  "views": 69879,
+  "author": "Mariordo (Mario Roberto Durán Ortiz)",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2017_Aerial_view_Hoover_Dam_4774.jpg"
+ },
+ "NV|Hoover Dam": {
+  "file": "photos/NV/hoover-dam.webp",
+  "title": "Hoover Dam",
+  "views": 69879,
+  "author": "Mariordo (Mario Roberto Durán Ortiz)",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2017_Aerial_view_Hoover_Dam_4774.jpg"
+ },
+ "NY|Central Park": {
+  "file": "photos/NY/central-park.webp",
+  "title": "Central Park",
+  "views": 69598,
+  "author": "Anthony Quintano from Hillsborough, NJ, United States",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Global_Citizen_Festival_Central_Park_New_York_City_from_NYonAir_(15351915006).jpg"
+ },
+ "NJ|MetLife Stadium": {
+  "file": "photos/NJ/metlife-stadium.webp",
+  "title": "MetLife Stadium",
+  "views": 68330,
+  "author": "Anthony Quintano from Hillsborough, NJ, United States",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Metlife_stadium_(Aerial_view).jpg"
+ },
+ "PA|Fallingwater": {
+  "file": "photos/PA/fallingwater.webp",
+  "title": "Fallingwater",
+  "views": 64283,
+  "author": "lachrimae72",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Fallingwater3.jpg"
+ },
+ "CA|Lake Tahoe": {
+  "file": "photos/CA/lake-tahoe.webp",
+  "title": "Lake Tahoe",
+  "views": 63401,
+  "author": "Lara Farhadi",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Tahoe_North_Shore_from_the_East_Shore.jpg"
+ },
+ "NV|Lake Tahoe": {
+  "file": "photos/NV/lake-tahoe.webp",
+  "title": "Lake Tahoe",
+  "views": 63401,
+  "author": "Lara Farhadi",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Tahoe_North_Shore_from_the_East_Shore.jpg"
+ },
+ "IL|Cahokia Mounds": {
+  "file": "photos/IL/cahokia-mounds.webp",
+  "title": "Cahokia",
+  "views": 57909,
+  "author": "Skubasteve834",
+  "licence": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Monks_Mound_-_Summer_2024.jpg"
+ },
+ "NY|Times Square": {
+  "file": "photos/NY/times-square.webp",
+  "title": "Times Square",
+  "views": 56404,
+  "author": "Terabass",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:New_york_times_square-terabass.jpg"
+ },
+ "MO|Gateway Arch": {
+  "file": "photos/MO/gateway-arch.webp",
+  "title": "Gateway Arch",
+  "views": 52894,
+  "author": "St_Louis_night_expblend.jpg : Daniel Schwen derivative work: ← fetch comms",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:St_Louis_night_expblend_cropped.jpg"
+ },
+ "NY|Metropolitan Museum of Art": {
+  "file": "photos/NY/metropolitan-museum-of-art.webp",
+  "title": "Metropolitan Museum of Art",
+  "views": 52708,
+  "author": "Hugo Schneider",
+  "licence": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Metropolitan_Museum_of_Art_(The_Met)_-_Central_Park,_NYC.jpg"
+ },
+ "MA|USS Constitution": {
+  "file": "photos/MA/uss-constitution.webp",
+  "title": "USS Constitution",
+  "views": 52496,
+  "author": "(U.S. Navy photo by Seaman Matthew R. Fairchild/Released) 140704-N-OG138-866",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:USS_Constitution_fires_a_17-gun_salute.jpg"
+ },
+ "CA|Alcatraz Island": {
+  "file": "photos/CA/alcatraz-island.webp",
+  "title": "Alcatraz Island",
+  "views": 49888,
+  "author": "Chris6d",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Alcatraz_2021.jpg"
+ },
+ "TX|AT&T Stadium": {
+  "file": "photos/TX/at-t-stadium.webp",
+  "title": "AT&T Stadium",
+  "views": 49083,
+  "author": "Michael Barera",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Arlington_June_2020_4_(AT%26T_Stadium).jpg"
+ },
+ "WI|Lambeau Field": {
+  "file": "photos/WI/lambeau-field.webp",
+  "title": "Lambeau Field",
+  "views": 46295,
+  "author": "Tony Webster",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Lambeau_Field_-_Green_Bay_Packers_Football_Stadium_-_Wisconsin.jpg"
+ },
+ "NY|Ellis Island": {
+  "file": "photos/NY/ellis-island.webp",
+  "title": "Ellis Island",
+  "views": 44868,
+  "author": "Carol M. Highsmith",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Ellis_Island,_Jersey_City,_New_Jersey_LCCN2011635626_-_cropped_balance.jpg"
+ },
+ "TN|Graceland": {
+  "file": "photos/TN/graceland.webp",
+  "title": "Graceland",
+  "views": 44773,
+  "author": "Fallaner",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:USA_Tour_2019_P095_Graceland.jpg"
+ },
+ "WY|Devils Tower National Monument": {
+  "file": "photos/WY/devils-tower-national-monument.webp",
+  "title": "Devils Tower",
+  "views": 44287,
+  "author": "James St. John",
+  "licence": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Columnar-jointed_porphyritic_phonolite_(Eocene,_49_Ma;_Devils_Tower,_Wyoming,_USA)_48.jpg"
+ },
+ "NY|Grand Central Terminal": {
+  "file": "photos/NY/grand-central-terminal.webp",
+  "title": "Grand Central Terminal",
+  "views": 44025,
+  "author": "Fcb981 ; Eric Baetscher (attribution required)",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Image-Grand_central_Station_Outside_Night_2.jpg"
+ },
+ "CA|Yosemite National Park": {
+  "file": "photos/CA/yosemite-national-park.webp",
+  "title": "Yosemite National Park",
+  "views": 44007,
+  "author": "Thomas Wolf , www.foto-tw.de",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Half_Dome_with_Eastern_Yosemite_Valley_(50MP).jpg"
+ },
+ "LA|Lake Pontchartrain Causeway": {
+  "file": "photos/LA/lake-pontchartrain-causeway.webp",
+  "title": "Lake Pontchartrain Causeway",
+  "views": 43624,
+  "author": "formulanone from Huntsville, United States",
+  "licence": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Lake_Pontchatrain_Causeway_Aerial_-_Jan2013_(32382802513).jpg"
+ },
+ "NY|Coney Island": {
+  "file": "photos/NY/coney-island.webp",
+  "title": "Coney Island",
+  "views": 42528,
+  "author": "MusikAnimal",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Coney_Island_beach_and_amusement_parks_(June_2016).jpg"
+ },
+ "CA|Winchester Mystery House": {
+  "file": "photos/CA/winchester-mystery-house.webp",
+  "title": "Winchester Mystery House",
+  "views": 40783,
+  "author": "The wub",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Winchester_Mystery_House_2023-07-17_02.jpg"
+ },
+ "NV|Las Vegas Strip": {
+  "file": "photos/NV/las-vegas-strip.webp",
+  "title": "Las Vegas Strip",
+  "views": 40678,
+  "author": "Mariordo (Mario Roberto Durán Ortiz)",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Las_Vegas_Strip_09_2017_4897.jpg"
+ },
+ "GA|Mercedes-Benz Stadium": {
+  "file": "photos/GA/mercedes-benz-stadium.webp",
+  "title": "Mercedes-Benz Stadium",
+  "views": 40635,
+  "author": "Atlanta Falcons",
+  "licence": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Mercedes_Benz_Stadium_time_lapse_capture_2017-08-13.jpg"
+ },
+ "CA|Hollywood Sign": {
+  "file": "photos/CA/hollywood-sign.webp",
+  "title": "Hollywood Sign",
+  "views": 40015,
+  "author": "Gnaphron",
+  "licence": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Hollywood_sign_(8485145044).jpg"
+ },
+ "MA|Gillette Stadium": {
+  "file": "photos/MA/gillette-stadium.webp",
+  "title": "Gillette Stadium",
+  "views": 38831,
+  "author": "Art N.",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Gillette_Stadium_(Top_View).jpg"
+ },
+ "MN|U.S. Bank Stadium": {
+  "file": "photos/MN/u-s-bank-stadium.webp",
+  "title": "U.S. Bank Stadium",
+  "views": 38283,
+  "author": "Lectrician2",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:U.S._Bank_Stadium_(cropped).jpg"
+ },
+ "GA|Stone Mountain Park": {
+  "file": "photos/GA/stone-mountain-park.webp",
+  "title": "Stone Mountain",
+  "views": 37074,
+  "author": "formulanone",
+  "licence": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Stone_Mountain_Aerial_(43835979545).jpg"
+ },
+ "MI|Michigan Stadium (The Big House)": {
+  "file": "photos/MI/michigan-stadium-the-big-house.webp",
+  "title": "Michigan Stadium",
+  "views": 36856,
+  "author": "Lectrician2",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Michigan_Stadium_Aerial.jpg"
+ },
+ "MA|Plymouth Rock": {
+  "file": "photos/MA/plymouth-rock.webp",
+  "title": "Plymouth Rock",
+  "views": 36699,
+  "author": "jjron",
+  "licence": "GFDL 1.2",
+  "source": "https://commons.wikimedia.org/wiki/File:Plymouth_Rock,_Plymouth,_MA,_jjron_03.05.2012.jpg"
+ },
+ "CO|The Stanley Hotel": {
+  "file": "photos/CO/the-stanley-hotel.webp",
+  "title": "The Stanley Hotel",
+  "views": 36430,
+  "author": "Carol M. Highsmith",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Stanley_Hotel_in_Estes_Park,_a_town_on_the_eastern_edge_of_Rocky_Mountain_National_Park_in_north-central_Colorado_LCCN2015633407.jpg"
+ },
+ "CA|Hearst Castle": {
+  "file": "photos/CA/hearst-castle.webp",
+  "title": "Hearst Castle",
+  "views": 36241,
+  "author": "King of Hearts",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Hearst_Castle_Casa_Grande_September_2012_panorama_2.jpg"
+ },
+ "MN|Mall of America": {
+  "file": "photos/MN/mall-of-america.webp",
+  "title": "Mall of America",
+  "views": 35089,
+  "author": "Farragutful",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2018_Mall_of_America_01.jpg"
+ },
+ "WA|Space Needle": {
+  "file": "photos/WA/space-needle.webp",
+  "title": "Space Needle",
+  "views": 34208,
+  "author": "Jordon Kalilich",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Space_Needle_2011-07-04.jpg"
+ },
+ "CA|Joshua Tree National Park": {
+  "file": "photos/CA/joshua-tree-national-park.webp",
+  "title": "Joshua Tree National Park",
+  "views": 34151,
+  "author": "Jarek Tuszyński",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Joshua_Tree_-_Cyclops_%2B_Potato_Head_-_Sunrise.jpg"
+ },
+ "RI|The Breakers": {
+  "file": "photos/RI/the-breakers.webp",
+  "title": "The Breakers",
+  "views": 32955,
+  "author": "User:Itub",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Breakers_01.jpg"
+ },
+ "PA|Liberty Bell": {
+  "file": "photos/PA/liberty-bell.webp",
+  "title": "Liberty Bell",
+  "views": 32800,
+  "author": "William Zhang",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Liberty_Bell_2017a.jpg"
+ },
+ "VA|Mount Vernon": {
+  "file": "photos/VA/mount-vernon.webp",
+  "title": "Mount Vernon",
+  "views": 32793,
+  "author": "Ken Lund from Reno, Nevada, USA",
+  "licence": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:West_Face_of_Mansion,_Mount_Vernon,_Near_Alexandria,_Virginia_(2731038734).jpg"
+ },
+ "LA|Caesars Superdome": {
+  "file": "photos/LA/caesars-superdome.webp",
+  "title": "Caesars Superdome",
+  "views": 31791,
+  "author": "DHSgov",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:DHS_Agencies_Support_Super_Bowl_LIX_Security_February_2025_-_108.jpg"
+ },
+ "AZ|Monument Valley": {
+  "file": "photos/AZ/monument-valley.webp",
+  "title": "Monument Valley",
+  "views": 31528,
+  "author": "Domenico Convertini",
+  "licence": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Monument_Valley,_Utah,_USA_(23611451292).jpg"
+ },
+ "UT|Monument Valley": {
+  "file": "photos/UT/monument-valley.webp",
+  "title": "Monument Valley",
+  "views": 31528,
+  "author": "Domenico Convertini",
+  "licence": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Monument_Valley,_Utah,_USA_(23611451292).jpg"
+ },
+ "AR|Christ of the Ozarks": {
+  "file": "photos/AR/christ-of-the-ozarks.webp",
+  "title": "Christ of the Ozarks",
+  "views": 31154,
+  "author": "Bobak Ha'Eri",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:09-02-06--ChristofOzarks.jpg"
+ },
+ "PA|Rocky Steps, Philadelphia Museum of Art": {
+  "file": "photos/PA/rocky-steps-philadelphia-museum-of-art.webp",
+  "title": "Rocky Steps",
+  "views": 30994,
+  "author": "su1droot",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Philadelphia_Museum_of_Art_Pennsylvania_USA.jpg"
+ },
+ "AZ|London Bridge": {
+  "file": "photos/AZ/london-bridge.webp",
+  "title": "London Bridge (Lake Havasu City)",
+  "views": 30854,
+  "author": "Guninvalid",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:20251127_LondonBridge.jpg"
+ },
+ "TN|Jack Daniel's Distillery": {
+  "file": "photos/TN/jack-daniel-s-distillery.webp",
+  "title": "Jack Daniel's",
+  "views": 30663,
+  "author": "Ben Jacobson ( Kranar Drogin )",
+  "licence": "CC BY 2.5",
+  "source": "https://commons.wikimedia.org/wiki/File:Jack_Daniel_Distillery_Lynchburg_TN_001.JPG"
+ },
+ "SD|Crazy Horse Memorial": {
+  "file": "photos/SD/crazy-horse-memorial.webp",
+  "title": "Crazy Horse Memorial",
+  "views": 29356,
+  "author": "Self-created photograph by Jonathunder",
+  "licence": "GFDL",
+  "source": "https://en.wikipedia.org/wiki/File:CrazyHorse.jpg"
+ },
+ "NY|Radio City Music Hall": {
+  "file": "photos/NY/radio-city-music-hall.webp",
+  "title": "Radio City Music Hall",
+  "views": 29139,
+  "author": "ajay_suresh",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Radio_City_Music_Hall_(51395756913).jpg"
+ },
+ "IL|Wrigley Field": {
+  "file": "photos/IL/wrigley-field.webp",
+  "title": "Wrigley Field",
+  "views": 28416,
+  "author": "Sea Cow",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Wrigley_Field_in_line_with_sign.jpg"
+ },
+ "AZ|Chiricahua National Monument": {
+  "file": "photos/AZ/chiricahua-national-monument.webp",
+  "title": "Chiricahua National Park",
+  "views": 27363,
+  "author": "Pretzelpaws",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Chiricahua_balanced_rock.jpg"
+ },
+ "NJ|Battleship New Jersey": {
+  "file": "photos/NJ/battleship-new-jersey.webp",
+  "title": "USS New Jersey (BB-62)",
+  "views": 27353,
+  "author": "Camera Operator: PH3 BRYANT",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:New_Jersey_Sails.jpg"
+ },
+ "FL|Sunshine Skyway Bridge": {
+  "file": "photos/FL/sunshine-skyway-bridge.webp",
+  "title": "Sunshine Skyway Bridge",
+  "views": 27309,
+  "author": "Robert Neff",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:SunshineSkywayBridge-4SC_6643-15.jpg"
+ },
+ "NY|Yankee Stadium": {
+  "file": "photos/NY/yankee-stadium.webp",
+  "title": "Yankee Stadium",
+  "views": 26756,
+  "author": "vtravelled.com",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Yankee_Stadium_overhead_2010.jpg"
+ },
+ "NV|Lake Mead": {
+  "file": "photos/NV/lake-mead.webp",
+  "title": "Lake Mead",
+  "views": 26595,
+  "author": "NASA, USGS",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Lake_Mead_in_July_2022_by_Landsat.jpg"
+ },
+ "HI|Pearl Harbor and USS Arizona Memorial": {
+  "file": "photos/HI/pearl-harbor-and-uss-arizona-memorial.webp",
+  "title": "USS Arizona Memorial",
+  "views": 26450,
+  "author": "DoD photo by: PH3(AW/SW) JAYME PASTORIC, USN",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:USS_Arizona_Memorial_(aerial_view).jpg"
+ },
+ "AZ|Meteor Crater": {
+  "file": "photos/AZ/meteor-crater.webp",
+  "title": "Meteor Crater",
+  "views": 26185,
+  "author": "National Map Seamless Server",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Meteor_Crater_-_Arizona.jpg"
+ },
+ "MA|Fenway Park": {
+  "file": "photos/MA/fenway-park.webp",
+  "title": "Fenway Park",
+  "views": 26110,
+  "author": "Rick Berry",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:131023-F-PR861-033_Hanscom_participates_in_World_Series_pregame_events.jpg"
+ },
+ "VA|Monticello": {
+  "file": "photos/VA/monticello.webp",
+  "title": "Monticello",
+  "views": 26103,
+  "author": "No machine-readable author provided. Moofpocket assumed (based on copyright clai",
+  "licence": "CC BY 2.5",
+  "source": "https://commons.wikimedia.org/wiki/File:Monticello_reflected.JPG"
+ },
+ "CA|Universal Studios Hollywood": {
+  "file": "photos/CA/universal-studios-hollywood.webp",
+  "title": "Universal Studios Hollywood",
+  "views": 25790,
+  "author": "CrispyCream27",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Universal_archway_2019.jpg"
+ },
+ "KY|Mammoth Cave National Park": {
+  "file": "photos/KY/mammoth-cave-national-park.webp",
+  "title": "Mammoth Cave National Park",
+  "views": 25786,
+  "author": "Willis Thomas Lee",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Mammoth_Cave_Rotunda_(USGS_Lwt02830).jpg"
+ },
+ "SC|Fort Sumter": {
+  "file": "photos/SC/fort-sumter.webp",
+  "title": "Fort Sumter",
+  "views": 25085,
+  "author": "Bubba73 (talk) , (Jud McCranie)",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:FortSumter2009.jpg"
+ },
+ "CO|Pikes Peak": {
+  "file": "photos/CO/pikes-peak.webp",
+  "title": "Pikes Peak",
+  "views": 24968,
+  "author": "Tokeamour",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Beautiful_Image_of_Pikes_Peak_(IMG_0136).jpg"
+ },
+ "IN|Lucas Oil Stadium": {
+  "file": "photos/IN/lucas-oil-stadium.webp",
+  "title": "Lucas Oil Stadium",
+  "views": 24849,
+  "author": "Carol M. Highsmith",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Indianapolis,_Indiana,_with_a_focus_on_Lucas_Oil_Stadium,_highsm.40934.jpg"
+ },
+ "MO|Arrowhead Stadium": {
+  "file": "photos/MO/arrowhead-stadium.webp",
+  "title": "Arrowhead Stadium",
+  "views": 23620,
+  "author": "Quintin Soloviev",
+  "licence": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Arrowhead_Stadium_(Kansas_City).jpg"
+ },
+ "IA|Villisca Ax Murder House": {
+  "file": "photos/IA/villisca-ax-murder-house.webp",
+  "title": "Villisca axe murders",
+  "views": 23561,
+  "author": "Jason McLaren",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Josiah_B._and_Sara_Moore_House_-_NRHP97001471_-_Villisca_-_Montgomery_County_-_Iowa_-10-23-2016.jpg"
+ },
+ "OH|Ohio Stadium": {
+  "file": "photos/OH/ohio-stadium.webp",
+  "title": "Ohio Stadium",
+  "views": 23232,
+  "author": "Lectrician2",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Ohio_Stadium_Overhead.jpg"
+ },
+ "MO|Lake of the Ozarks": {
+  "file": "photos/MO/lake-of-the-ozarks.webp",
+  "title": "Lake of the Ozarks",
+  "views": 22636,
+  "author": "Jay Dugger",
+  "licence": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Aerial_panorama_of_Lake_of_the_Ozarks_MO-JDugger.jpg"
+ },
+ "NY|American Museum of Natural History": {
+  "file": "photos/NY/american-museum-of-natural-history.webp",
+  "title": "American Museum of Natural History",
+  "views": 22519,
+  "author": "Ingfbruno",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:USA-NYC-American_Museum_of_Natural_History.JPG"
+ },
+ "NY|High Line": {
+  "file": "photos/NY/high-line.webp",
+  "title": "High Line",
+  "views": 22238,
+  "author": "Dansnguyen",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:High_Line_Park,_Section_1a.jpg"
+ },
+ "MI|Mackinac Bridge": {
+  "file": "photos/MI/mackinac-bridge.webp",
+  "title": "Mackinac Bridge",
+  "views": 22012,
+  "author": "WMrapids",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Mackinac_Bridge_2022.jpg"
+ },
+ "IN|Indianapolis Motor Speedway": {
+  "file": "photos/IN/indianapolis-motor-speedway.webp",
+  "title": "Indianapolis Motor Speedway",
+  "views": 21527,
+  "author": "tpsdave",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Indianapolis-motor-speedway-1848561.jpg"
+ },
+ "UT|Bryce Canyon National Park": {
+  "file": "photos/UT/bryce-canyon-national-park.webp",
+  "title": "Bryce Canyon National Park",
+  "views": 20988,
+  "author": "King of Hearts",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Inspiration_Point_Bryce_Canyon_November_2018_panorama.jpg"
+ },
+ "NY|Grant's Tomb": {
+  "file": "photos/NY/grant-s-tomb.webp",
+  "title": "Grant's Tomb",
+  "views": 20789,
+  "author": "King of Hearts",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:General_Grant_National_Memorial_New_York_November_2016_003.jpg"
+ },
+ "UT|Zion National Park": {
+  "file": "photos/UT/zion-national-park.webp",
+  "title": "Zion National Park",
+  "views": 20737,
+  "author": "Diliff",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Zion_angels_landing_view.jpg"
+ },
+ "CO|Red Rocks Amphitheatre": {
+  "file": "photos/CO/red-rocks-amphitheatre.webp",
+  "title": "Red Rocks Amphitheatre",
+  "views": 20574,
+  "author": "Liveit or livewithit",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Red_Rocks_Amphitheatre_in_February.JPG"
+ },
+ "WV|The Greenbrier": {
+  "file": "photos/WV/the-greenbrier.webp",
+  "title": "The Greenbrier",
+  "views": 20447,
+  "author": "Richard Rosendale",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Greenbrier1.jpg"
+ },
+ "GA|Andersonville National Historic Site": {
+  "file": "photos/GA/andersonville-national-historic-site.webp",
+  "title": "Andersonville Prison",
+  "views": 20243,
+  "author": "Jud McCranie at en.wikipedia",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:AndersonvilleWall.jpg"
+ },
+ "CA|Death Valley National Park": {
+  "file": "photos/CA/death-valley-national-park.webp",
+  "title": "Death Valley National Park",
+  "views": 20169,
+  "author": "Brocken Inaglory",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Mesquite_Sand_Dunes_in_Death_Valley.jpg"
+ },
+ "KY|U.S. Bullion Depository": {
+  "file": "photos/KY/u-s-bullion-depository.webp",
+  "title": "United States Bullion Depository",
+  "views": 20072,
+  "author": "Work permit Original author= Cliff",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:U.S._Bullion_Depository-adjust2.jpg"
+ },
+ "CA|Sequoia National Park": {
+  "file": "photos/CA/sequoia-national-park.webp",
+  "title": "Sequoia National Park",
+  "views": 19901,
+  "author": "Marty Aligata",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:General_Sherman_Tree_in_Sequoia_National_Park_-_June_2022.jpg"
+ },
+ "IL|Lincoln's Tomb": {
+  "file": "photos/IL/lincoln-s-tomb.webp",
+  "title": "Lincoln Tomb",
+  "views": 19863,
+  "author": "David Jones",
+  "licence": "CC BY-SA 2.5",
+  "source": "https://commons.wikimedia.org/wiki/File:Abraham_Lincoln_Tomb_Springfield_Illiois.jpg"
+ },
+ "OH|Cedar Point": {
+  "file": "photos/OH/cedar-point.webp",
+  "title": "Cedar Point",
+  "views": 19306,
+  "author": "Jeremy Thompson",
+  "licence": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Gatekeeper_at_Cedar_Point_entrance_2025_(cropped).jpg"
+ },
+ "NC|USS North Carolina Battleship Memorial": {
+  "file": "photos/NC/uss-north-carolina-battleship-memorial.webp",
+  "title": "USS North Carolina (BB-55)",
+  "views": 19109,
+  "author": "\"USN [United States Navy] photo courtesy of David Buell. Caption is NYNY # 11306",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:USS_North_Carolina_NYNY_11306-6-46.jpg"
+ }
+}
