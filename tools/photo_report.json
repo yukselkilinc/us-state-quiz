@@ -231,14 +231,6 @@
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:USS_Constitution_fires_a_17-gun_salute.jpg"
  },
- "HI|King Kamehameha Statue": {
-  "file": "photos/HI/king-kamehameha-statue.webp",
-  "title": "Kamehameha I",
-  "views": 50998,
-  "author": "Louis Choris",
-  "licence": "Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Louis_Choris_(1795-1828)_-_Kamehameha,_King_of_the_Sandwich_Islands_by_Louis_Choris,_(Russian),_pen_and_watercolor.jpg"
- },
  "CA|Rose Bowl": {
   "file": "photos/CA/rose-bowl.webp",
   "title": "Rose Bowl (stadium)",
@@ -438,14 +430,6 @@
   "author": "Farragutful",
   "licence": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:2018_Mall_of_America_01.jpg"
- },
- "CA|RMS Queen Mary": {
-  "file": "photos/CA/rms-queen-mary.webp",
-  "title": "RMS Queen Elizabeth",
-  "views": 34459,
-  "author": "Wolfgang Fricke",
-  "licence": "CC BY 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:RMS_Queen_Elizabeth_at_Southampton_1967_(3).jpg"
  },
  "WA|Space Needle": {
   "file": "photos/WA/space-needle.webp",
@@ -878,14 +862,6 @@
   "author": "Warren LeMay from Chicago, IL, United States",
   "licence": "CC BY-SA 2.0",
   "source": "https://commons.wikimedia.org/wiki/File:Taliesin_exterior_2024_(54225850259).jpg"
- },
- "ID|Boise State's blue turf (Albertsons Stadium)": {
-  "file": "photos/ID/boise-state-s-blue-turf-albertsons-stadium.webp",
-  "title": "Boise State University",
-  "views": 19603,
-  "author": "Rickmouser45",
-  "licence": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Administration_Building_seen_from_Friendship_Bridge.jpg"
  },
  "OH|Cedar Point": {
   "file": "photos/OH/cedar-point.webp",
@@ -1607,22 +1583,6 @@
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Every_Road-_Denali_(7945497984).jpg"
  },
- "IN|Columbus modern architecture (Miller House)": {
-  "file": "photos/IN/columbus-modern-architecture-miller-house.webp",
-  "title": "Columbus, Indiana",
-  "views": 10038,
-  "author": "Carol M. Highsmith",
-  "licence": "Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Stewart-bridge-1933328.jpg"
- },
- "FL|LEGOLAND Florida": {
-  "file": "photos/FL/legoland-florida.webp",
-  "title": "Winter Haven, Florida",
-  "views": 10018,
-  "author": "Connor J. Williams",
-  "licence": "CC BY 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Winter_haven_city_hall_winter_haven_florida.jpg"
- },
  "MA|Walden Pond": {
   "file": "photos/MA/walden-pond.webp",
   "title": "Walden Pond",
@@ -1742,14 +1702,6 @@
   "author": "Tim Kiser ( w:User:Malepheasant )",
   "licence": "CC BY-SA 2.5",
   "source": "https://commons.wikimedia.org/wiki/File:Weston_State_Hospital.jpg"
- },
- "CT|Mystic Aquarium": {
-  "file": "photos/CT/mystic-aquarium.webp",
-  "title": "Mystic, Connecticut",
-  "views": 8601,
-  "author": "Quintin Soloviev",
-  "licence": "CC BY 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Mystic,_Connecticut_aerial_view.jpg"
  },
  "WV|New River Gorge Bridge": {
   "file": "photos/WV/new-river-gorge-bridge.webp",
@@ -2006,14 +1958,6 @@
   "author": "No machine-readable author provided. Krakers assumed (based on copyright claims)",
   "licence": "CC BY-SA 3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Cathedral_new_orleans.jpg"
- },
- "CO|Coors Field": {
-  "file": "photos/CO/coors-field.webp",
-  "title": "Coors Light",
-  "views": 7193,
-  "author": "Kimjon12",
-  "licence": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Can_Coors_Light.jpg"
  },
  "CA|Santa Monica Pier": {
   "file": "photos/CA/santa-monica-pier.webp",
@@ -2519,14 +2463,6 @@
   "licence": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:World_of_Coca_Cola_2015-04-09.jpg"
  },
- "HI|Dole Plantation": {
-  "file": "photos/HI/dole-plantation.webp",
-  "title": "James Dole",
-  "views": 5467,
-  "author": "From Bain News service collection; writing in lower right looks like \"Hartsook\"",
-  "licence": "Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:James_Drummond_Dole.jpg"
- },
  "CO|Black Canyon of the Gunnison National Park": {
   "file": "photos/CO/black-canyon-of-the-gunnison-national-park.webp",
   "title": "Black Canyon of the Gunnison National Park",
@@ -2670,14 +2606,6 @@
   "author": "rboed*",
   "licence": "CC BY 2.0",
   "source": "https://commons.wikimedia.org/wiki/File:Grand_Hotel,_Mackinac_Island,_Michigan_-_53793790630.jpg"
- },
- "FL|Kennedy Space Center Visitor Complex": {
-  "file": "photos/FL/kennedy-space-center-visitor-complex.webp",
-  "title": "Kennedy Space Center Launch Complex 39",
-  "views": 5052,
-  "author": "NASA/Jamie Peer",
-  "licence": "Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:NASA%E2%80%99s_SLS_and_SpaceX%E2%80%99s_Falcon_9_at_Launch_Complex_39A_%26_39B_(KSC-20220406-PH-JBP01-0001).jpg"
  },
  "GA|Fox Theatre": {
   "file": "photos/GA/fox-theatre.webp",
@@ -2846,14 +2774,6 @@
   "author": "Dllu",
   "licence": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Ascending_the_Duquesne_Incline.jpg"
- },
- "FL|Wynwood Walls": {
-  "file": "photos/FL/wynwood-walls.webp",
-  "title": "Wynwood",
-  "views": 4600,
-  "author": "Marc Averette",
-  "licence": "Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Midtownmiamicenter.jpg"
  },
  "CO|Durango & Silverton Narrow Gauge Railroad": {
   "file": "photos/CO/durango-silverton-narrow-gauge-railroad.webp",
@@ -3279,14 +3199,6 @@
   "licence": "CC BY 3.0",
   "source": "https://commons.wikimedia.org/wiki/File:NaPali_overlook_Kalalau_Valley.jpg"
  },
- "FL|Daytona International Speedway": {
-  "file": "photos/FL/daytona-international-speedway.webp",
-  "title": "Daytona Beach International Airport",
-  "views": 3508,
-  "author": "enrique galeano morales",
-  "licence": "CC BY 2.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_runway_7R,_Daytona_Beach_International_Airport,_2007-11-03.jpg"
- },
  "MD|Antietam National Battlefield": {
   "file": "photos/MD/antietam-national-battlefield.webp",
   "title": "Antietam National Battlefield",
@@ -3318,14 +3230,6 @@
   "author": "alexeatswhales",
   "licence": "CC BY 2.0",
   "source": "https://commons.wikimedia.org/wiki/File:Monument_Circle,_Indianapolis,_Indiana,_USA.jpg"
- },
- "IN|Notre Dame Golden Dome": {
-  "file": "photos/IN/notre-dame-golden-dome.webp",
-  "title": "Basilica of the Sacred Heart (Notre Dame)",
-  "views": 3416,
-  "author": "Eccekevin",
-  "licence": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Basilica_of_the_Sacred_Heart,_ND_-_front_view.jpg"
  },
  "SD|Custer State Park": {
   "file": "photos/SD/custer-state-park.webp",
@@ -3646,14 +3550,6 @@
   "author": "Beyond My Ken",
   "licence": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:2021_Rhode_Island_State_House_from_east.jpg"
- },
- "GA|Centennial Olympic Park": {
-  "file": "photos/GA/centennial-olympic-park.webp",
-  "title": "Centennial Olympic Stadium",
-  "views": 2890,
-  "author": "John Sherwell",
-  "licence": "CC BY-SA 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Athletics_venue_during_the_1996_Paralympic_Games.jpg"
  },
  "AK|Kenai Fjords National Park": {
   "file": "photos/AK/kenai-fjords-national-park.webp",
@@ -4054,14 +3950,6 @@
   "author": "Ramseybuckeye",
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:HockingHillsAshCave.jpg"
- },
- "CA|Santa Cruz Beach Boardwalk": {
-  "file": "photos/CA/santa-cruz-beach-boardwalk.webp",
-  "title": "Mission Santa Cruz",
-  "views": 2131,
-  "author": "Unknown author",
-  "licence": "Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:MissionSantaCruzCalifornia.jpg"
  },
  "MT|Pompeys Pillar National Monument": {
   "file": "photos/MT/pompeys-pillar-national-monument.webp",
@@ -4510,14 +4398,6 @@
   "author": "Kbh3rd",
   "licence": "CC BY-SA 3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Johnsons_Shut-ins_20090815_1.jpg"
- },
- "DE|Johnson Victrola Museum": {
-  "file": "photos/DE/johnson-victrola-museum.webp",
-  "title": "Eldridge R. Johnson",
-  "views": 1573,
-  "author": "Unknown author Unknown author",
-  "licence": "Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Eldridge_Reeves_Johnson.jpg"
  },
  "KY|Cumberland Falls": {
   "file": "photos/KY/cumberland-falls.webp",
@@ -5711,14 +5591,6 @@
   "licence": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Fountaincity,_Indiana.jpg"
  },
- "ID|Mesa Falls": {
-  "file": "photos/ID/mesa-falls.webp",
-  "title": "Mesa Falls Tuff",
-  "views": 563,
-  "author": "US gov",
-  "licence": "Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ashton_Quarry.jpg"
- },
  "OK|Cherokee National History Museum": {
   "file": "photos/OK/cherokee-national-history-museum.webp",
   "title": "Cherokee National Capitol",
@@ -5751,14 +5623,6 @@
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:George_Washington_Carver_National_Monument_-_Visitor_Center.jpg"
  },
- "IL|Art Institute of Chicago": {
-  "file": "photos/IL/art-institute-of-chicago.webp",
-  "title": "Illinois Institute of Art – Chicago",
-  "views": 537,
-  "author": "Jaysin Trevino from Evanston, IL, US",
-  "licence": "CC BY 2.0",
-  "source": "https://commons.wikimedia.org/wiki/File:MDA_City_Apartments_76_(6541640163).jpg"
- },
  "NE|Toadstool Geologic Park": {
   "file": "photos/NE/toadstool-geologic-park.webp",
   "title": "Toadstool Geologic Park",
@@ -5766,14 +5630,6 @@
   "author": "Kahvc7 at English Wikipedia",
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Toadstool_Geologic_Park.jpg"
- },
- "NC|Andy Griffith Museum": {
-  "file": "photos/NC/andy-griffith-museum.webp",
-  "title": "Andy Griffith Museum",
-  "views": 522,
-  "author": "CBS Television",
-  "licence": "Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Andy_Griffith_Ron_Howard_Andy_Griffith_Show_1961.JPG"
  },
  "MT|Makoshika State Park": {
   "file": "photos/MT/makoshika-state-park.webp",
@@ -5926,14 +5782,6 @@
   "author": "Mufasa2414",
   "licence": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Little_Jerusalem_Badlands_Kansas.jpg"
- },
- "MS|Mississippi Civil Rights Museum": {
-  "file": "photos/MS/mississippi-civil-rights-museum.webp",
-  "title": "Mississippi Civil Rights Museum",
-  "views": 420,
-  "author": "MDAH",
-  "licence": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Two_Mississippi_Museums_Logo.jpg"
  },
  "MT|C. M. Russell Museum": {
   "file": "photos/MT/c-m-russell-museum.webp",
@@ -6103,14 +5951,6 @@
   "licence": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Roger_Williams_National_Memorial_entrance_sign,_Providence_Rhode_Island.jpg"
  },
- "CT|The Glass House": {
-  "file": "photos/CT/the-glass-house.webp",
-  "title": "Urban Glass House",
-  "views": 295,
-  "author": "Ajay Suresh",
-  "licence": "CC BY 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Urban_Glass_House_(55381213065).jpg"
- },
  "NE|Niobrara National Scenic River": {
   "file": "photos/NE/niobrara-national-scenic-river.webp",
   "title": "Niobrara National Scenic River",
@@ -6183,14 +6023,6 @@
   "licence": "CC BY 3.0",
   "source": "https://commons.wikimedia.org/wiki/File:2009-0521-ND-Minot-ScanHerPark-StaveChurch.jpg"
  },
- "IL|Field Museum": {
-  "file": "photos/IL/field-museum.webp",
-  "title": "Illinois Field",
-  "views": 228,
-  "author": "Bordwall",
-  "licence": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Illinois_Field_Champaign_IL.jpg"
- },
  "DE|Old State House": {
   "file": "photos/DE/old-state-house.webp",
   "title": "Old State House (Dover, Delaware)",
@@ -6223,22 +6055,6 @@
   "licence": "CC BY 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:ND-heritage-center.jpg"
  },
- "CA|Manzanar National Historic Site": {
-  "file": "photos/CA/manzanar-national-historic-site.webp",
-  "title": "List of inmates of Manzanar",
-  "views": 159,
-  "author": "The original uploader was Gmatsuda at English Wikipedia .",
-  "licence": "CC BY 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:SueEmbrey.jpg"
- },
- "WV|Beckley Exhibition Coal Mine": {
-  "file": "photos/WV/beckley-exhibition-coal-mine.webp",
-  "title": "Phillips-Sprague Mine",
-  "views": 151,
-  "author": "Coal town guy",
-  "licence": "CC BY-SA 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Beckley_Exhibition_Mine.jpg"
- },
  "AK|Totem Bight State Historical Park": {
   "file": "photos/AK/totem-bight-state-historical-park.webp",
   "title": "Totem Bight State Historical Park",
@@ -6246,21 +6062,5 @@
   "author": "Unknown author Unknown author",
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Totem_Bight_Community_House,_Mud_Bight_Village,_North_Tongass_Highway,_Ketchikan_vicinity_(Ketchikan_Gateway_Borough,_Alaska).jpg"
- },
- "HI|Byodo-In Temple": {
-  "file": "photos/HI/byodo-in-temple.webp",
-  "title": "Hsu Yun Temple",
-  "views": 83,
-  "author": "Cliff from Arlington, Virginia, USA",
-  "licence": "CC BY 2.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Hsu_Yun_Temple_(2854539040).jpg"
- },
- "IL|Buckingham Fountain": {
-  "file": "photos/IL/buckingham-fountain.webp",
-  "title": "Harris Bank Fountain",
-  "views": 26,
-  "author": "Another Believer",
-  "licence": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Chicago,_Illinois_(2026)_-_536.jpg"
  }
 }
