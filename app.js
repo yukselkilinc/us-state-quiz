@@ -472,20 +472,30 @@ function searchFor(tab,q){
   return hits;
 }
 const PAGE=250;
+// Rounded for skimming; a tap on the row shows the exact figure.
+const short=n=>n>=999500?`${(n/1e6).toFixed(1)}M`:n>=9950?`${Math.round(n/1e3)}K`:n>=1000?`${(n/1e3).toFixed(1)}K`:String(n);
+const popCell=n=>`<span class="cp"><b>${short(n)}</b><em>${n.toLocaleString('en-US')}</em></span>`;
+// The name stands out; the word every row repeats (County, Parish…) is set quietly after it.
+const placeName=(tab,c)=>{
+  if(tab==='counties'){const m=c[0].match(/^(.*?) (County|Parish|Borough|Census Area|City and Borough|Municipality|Planning Region|city)$/);return m?`${esc(m[1])} <i class="ty">${m[2]}</i>`:esc(c[0])}
+  const t=c[2]>=0?CITY_TYPES[c[2]]:'';
+  return esc(c[0])+(t&&t!=='city'?` <i class="ty">${t}</i>`:'');
+};
+const TIERS={0:'Top 10',10:'11 to 50',50:'51 to 100',100:'The rest'};
 function places(){
   let tab=store.get('ctab','cities'),a=store.get('cstate','AL');
   if(tab!=='counties')tab='cities';
   if(a!=='DC'&&!BY[a])a='AL';
   const states=[...STATES,DC].sort((x,y)=>x.n.localeCompare(y.n));
-  const el=screen('cty',`<header><button class="pill" id="back">‹ Home</button><span id="ct"></span><span class="pill" id="cn"></span></header>
+  const el=screen('cty cc rt',`<header><button class="pill" id="back" aria-label="Home">✕</button><span id="ct"></span><span id="cn"></span></header>
 <div class="seg"><button data-t="cities">Cities</button><button data-t="counties">Counties</button></div>
 <div class="srch"><input id="q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Search all states"><button id="qx" aria-label="Clear search" hidden>×</button></div>
-<select id="cst" aria-label="State">${states.map(s=>`<option value="${s.a}">${s.n}</option>`).join('')}</select>
+<div class="pick"><select id="cst" aria-label="State">${states.map(s=>`<option value="${s.a}">${s.n}</option>`).join('')}</select><button id="hide" aria-pressed="false">Hide names</button></div>
 <div class="csum"></div><div class="scroll"></div>`);
   const sel=$('#cst',el),sum=$('.csum',el),sc=$('.scroll',el),pill=$('#cn',el),inp=$('#q',el),qx=$('#qx',el);
-  let q='',shown=PAGE,hits=null;
+  let q='',shown=PAGE,hits=null,hide=false;
   sel.value=a;
-  const total=(all)=>Object.values(all).reduce((n,c)=>n+c.list.length,0).toLocaleString('en-US');
+  const total=(all)=>Object.values(all).reduce((n,c)=>n+c.list.length,0).toLocaleString('en-US')+' in all';
   async function show(){
     store.set('ctab',tab);store.set('cstate',a);
     el.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
@@ -505,11 +515,14 @@ function places(){
     const capTag=a==='DC'?'U.S. capital':'State capital';
     pill.textContent=total(tab==='cities'?CITIES:COUNTIES);
     const kind=tab==='cities'?(list.length===1?'place':'incorporated places'):KIND[a]||'counties',note=tab==='cities'?CITY_NOTE[a]:a==='CT'?'The Census Bureau now counts Connecticut by planning region, not county.':'';
-    sum.innerHTML=`${a==='DC'?DC_FLAG:flag(s)}<span><b>${s.n}</b>${list.length.toLocaleString('en-US')} ${kind} · ${sumPop.toLocaleString('en-US')} people${note?`<small>${note}</small>`:''}</span>`;
-    sc.innerHTML=list.map((c,i)=>{
-      const isCap=i===capIdx,ty=tab==='cities'&&c[2]>=0?`<i class="ty">${CITY_TYPES[c[2]]}</i>`:'';
+    sum.innerHTML=`${a==='DC'?DC_FLAG:flag(s)}<span><b>${s.n}</b>${list.length.toLocaleString('en-US')} ${kind} · ${short(sumPop)} people${note?`<small>${note}</small>`:''}</span>`;
+    const fact=(label,i,extra='')=>`<button class="fact${i===capIdx?' cap':''}" data-go="${i}"><small>${label}</small><b>${placeName(tab,list[i])}</b><span>${extra}${short(list[i][1])} people</span></button>`;
+    const facts=list.length<2?'':`<div class="facts">${capIdx===0?fact(tab==='cities'?'★ Biggest and capital':`★ Biggest, with ${s.cap}`,0):fact('Biggest',0)+(capIdx>0?fact(tab==='cities'?'★ Capital':`★ Home of ${s.cap}`,capIdx,`#${capIdx+1} · `):'')}</div>`;
+    sc.innerHTML=facts+list.map((c,i)=>{
+      const isCap=i===capIdx;
       const tag=isCap?`<small>★ ${tab==='cities'?capTag:`${capTag==='U.S. capital'?'U.S. capital':'Capital'}: ${s.cap}`}</small>`:'';
-      return `<div class="crow${isCap?' cap':''}" data-i="${i}" style="--w:${(c[1]/top*100).toFixed(1)}%"><span class="rk">${i+1}</span><span class="cn">${esc(c[0])}${ty}${tag}</span><span class="cp">${c[1].toLocaleString('en-US')}</span></div>`}).join('');
+      const tier=list.length>10&&TIERS[i]?`<h3 class="tier">${TIERS[i]}</h3>`:'';
+      return `${tier}<div class="crow${isCap?' cap':''}" data-i="${i}" style="--w:${(c[1]/top*100).toFixed(1)}%"><span class="rk">${i+1}</span><span class="cn"><span class="nm">${placeName(tab,c)}</span>${tag}</span>${popCell(c[1])}</div>`}).join('');
   }
   function renderHits(){
     const n=hits.length,exact=hits.filter(h=>h[0]===0),states=new Set(hits.map(h=>h[1].a)).size,exStates=new Set(exact.map(h=>h[1].a)).size;
@@ -517,18 +530,25 @@ function places(){
     sum.innerHTML=n?`<span><b>“${esc(q.trim())}”</b>${exact.length?`${exact.length} named exactly this, in ${exStates} ${exStates===1?'state':'states'}${n>exact.length?`<small>${(n-exact.length).toLocaleString('en-US')} more ${n-exact.length===1?'name contains':'names contain'} it, ${states} ${states===1?'state':'states'} in all</small>`:''}`:`${n.toLocaleString('en-US')} ${n===1?what[0]:what[1]} in ${states} ${states===1?'state':'states'}`}</span>`:`<span><b>“${esc(q.trim())}”</b>No ${tab} match.</span>`;
     const top=Math.max(1,...hits.slice(0,shown).map(h=>h[1].c[1]));
     sc.innerHTML=hits.slice(0,shown).map(([,e],i)=>{
-      const st=e.a==='DC'?DC:BY[e.a],ty=tab==='cities'&&e.c[2]>=0?`<i class="ty">${CITY_TYPES[e.c[2]]}</i>`:'';
-      return `<button class="crow res${e.cap?' cap':''}" data-a="${e.a}" data-i="${e.i}" style="--w:${(e.c[1]/top*100).toFixed(1)}%"><span class="rk">${i+1}</span><span class="cn">${esc(e.c[0])}${ty}<small class="sn">${st.n}${e.cap?` · <em>★ ${e.a==='DC'?'U.S.':'State'} capital</em>`:''}</small></span><span class="cp">${e.c[1].toLocaleString('en-US')}</span></button>`}).join('')
+      const st=e.a==='DC'?DC:BY[e.a];
+      return `<button class="crow res${e.cap?' cap':''}" data-a="${e.a}" data-i="${e.i}" style="--w:${(e.c[1]/top*100).toFixed(1)}%"><span class="rk">${i+1}</span><span class="cn"><span class="nm">${placeName(tab,e.c)}</span><small class="sn">${st.n}${e.cap?` · <em>★ ${e.a==='DC'?'U.S.':'State'} capital</em>`:''}</small></span>${popCell(e.c[1])}</button>`}).join('')
       +(n>shown?`<button class="more">Show ${Math.min(PAGE,n-shown)} more of ${(n-shown).toLocaleString('en-US')}</button>`:'');
   }
   async function jump(st,i){          // open that state's own list, scrolled to the tapped row
     q='';inp.value='';a=st;sel.value=a;await show();
+    find(i);
+  }
+  function find(i){
     const row=sc.querySelector(`.crow[data-i="${i}"]`);if(!row)return;
+    row.classList.remove('flash');void row.offsetWidth;
     row.scrollIntoView({block:'center'});setTimeout(()=>row.scrollIntoView({block:'center'}),60);
     row.classList.add('flash');
   }
   sc.onclick=e=>{
     const r=e.target.closest('.res');if(r)return jump(r.dataset.a,+r.dataset.i);
+    const go=e.target.closest('[data-go]');if(go)return find(+go.dataset.go);
+    const row=e.target.closest('.crow');
+    if(row)return row.classList.toggle(hide&&!row.classList.contains('shown')?'shown':'exact');
     if(e.target.closest('.more')){shown+=PAGE;renderHits()}
   };
   sc.addEventListener('touchstart',()=>{if(document.activeElement===inp)inp.blur()},{passive:true});
@@ -536,6 +556,8 @@ function places(){
   inp.oninput=()=>{clearTimeout(timer);qx.hidden=!inp.value;timer=setTimeout(()=>{q=inp.value;shown=PAGE;show()},120)};
   qx.onclick=()=>{inp.value='';q='';shown=PAGE;show();inp.focus()};
   sel.onchange=()=>{a=sel.value;show()};
+  const hb=$('#hide',el);
+  hb.onclick=()=>{hide=!hide;hb.setAttribute('aria-pressed',hide);hb.textContent=hide?'Show names':'Hide names';el.classList.toggle('hiding',hide);sc.querySelectorAll('.shown').forEach(r=>r.classList.remove('shown'))};
   el.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;show()});
   $('#back').onclick=home;
   show();
