@@ -433,7 +433,7 @@ body:has(.screen.quiz,.screen.answer,.screen.quizend,.screen.rt){background:#fff
  .cc .crow .nm,.cc .cp b,.cc .cp em{font-size:21px}.cc .fact b{font-size:26px}.cc #hide{font-size:17px}
 }
 
-.cc .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+.cc .chips{flex:none;display:flex;flex-wrap:wrap;gap:6px}.cc .chips:empty{display:none}
 .cc .chips button{border:2px solid #00664f;border-radius:99px;background:#fff;color:#00664f;padding:5px 12px;font:900 14px Overpass,system-ui,sans-serif;cursor:pointer}
 .cc .chips em{font-style:normal;font-weight:700;color:#4b545e;margin-left:3px}
 .cc .anchor{display:block;height:0}

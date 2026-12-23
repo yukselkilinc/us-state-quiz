@@ -500,8 +500,8 @@ function places(){
 <div class="seg"><button data-t="cities">Cities</button><button data-t="counties">Counties</button></div>
 <div class="srch"><input id="q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Search all states"><button id="qx" aria-label="Clear search" hidden>×</button></div>
 <div class="pick"><select id="cst" aria-label="State">${states.map(s=>`<option value="${s.a}">${s.n}</option>`).join('')}</select><button id="hide" aria-pressed="false">Hide names</button></div>
-<div class="csum"></div><div class="scroll"></div>`);
-  const sel=$('#cst',el),sum=$('.csum',el),sc=$('.scroll',el),pill=$('#cn',el),inp=$('#q',el),qx=$('#qx',el);
+<div class="csum"></div><div class="chips"></div><div class="scroll"></div>`);
+  const bar=$('.chips',el),sel=$('#cst',el),sum=$('.csum',el),sc=$('.scroll',el),pill=$('#cn',el),inp=$('#q',el),qx=$('#qx',el);
   let q='',shown=PAGE,hits=null,hide=false;
   sel.value=a;
   const total=(all)=>Object.values(all).reduce((n,c)=>n+c.list.length,0).toLocaleString('en-US')+' in all';
@@ -512,6 +512,7 @@ function places(){
     const s=a==='DC'?DC:BY[a],mine=tab+a+q;
     inp.placeholder=tab==='cities'?'Search cities in all states':'Search counties in all states';
     qx.hidden=!inp.value;el.classList.toggle('searching',!!norm(q));
+    bar.innerHTML='';
     sc.scrollTop=0;
     if(tab==='cities'&&typeof CITIES==='undefined'){
       sc.innerHTML='<p class="sub center">Loading cities…</p>';sum.innerHTML='';pill.textContent='…';
@@ -531,8 +532,8 @@ function places(){
     const rankOf=i=>groups.find(x=>x.items.some(e=>e[1]===i)).items.findIndex(e=>e[1]===i)+1;
     const fact=(label,i,extra='')=>`<button class="fact${i===capIdx?' cap':''}" data-go="${i}"><small>${label}</small><b>${placeName(tab,list[i])}</b><span>${extra}${short(list[i][1])} people</span></button>`;
     const facts=list.length<2?'':`<div class="facts">${capIdx===0?fact(cities?'★ Biggest and capital':`★ Biggest, with ${s.cap}`,0):fact('Biggest',0)+(capIdx>0?fact(cities?'★ Capital':`★ Home of ${s.cap}`,capIdx,`#${rankOf(capIdx)} · `):'')}</div>`;
-    const chips=groups.length<2?'':`<div class="chips">${groups.map(x=>`<button data-grp="${x.g}">${x.name} <em>${x.items.length.toLocaleString('en-US')}</em></button>`).join('')}</div>`;
-    sc.innerHTML=facts+chips+groups.map(({name,g,items})=>{
+    bar.innerHTML=groups.length<2?'':groups.map(x=>`<button data-grp="${x.g}">${x.name} <em>${x.items.length.toLocaleString('en-US')}</em></button>`).join('');
+    sc.innerHTML=facts+groups.map(({name,g,items})=>{
       const top=items[0][0][1];
       return `<i class="anchor" data-anchor="${g}"></i>`+items.map(([c,i],r)=>{
         const isCap=i===capIdx;
@@ -569,13 +570,18 @@ function places(){
   sc.onclick=e=>{
     const r=e.target.closest('.res');if(r)return jump(r.dataset.a,+r.dataset.i);
     const go=e.target.closest('[data-go]');if(go)return find(+go.dataset.go);
-    const chip=e.target.closest('[data-grp]');
-    if(chip){const to=()=>sc.querySelector(`[data-anchor="${chip.dataset.grp}"]`)?.scrollIntoView();to();return setTimeout(to,80)}
     const row=e.target.closest('.crow');
     if(row)return row.classList.toggle(hide&&!row.classList.contains('shown')?'shown':'exact');
     if(e.target.closest('.more')){shown+=PAGE;renderHits()}
   };
   sc.addEventListener('touchstart',()=>{if(document.activeElement===inp)inp.blur()},{passive:true});
+  bar.onclick=e=>{
+    const chip=e.target.closest('[data-grp]');if(!chip)return;
+    const mark=sc.querySelector(`[data-anchor="${chip.dataset.grp}"]`),to=()=>mark.scrollIntoView();
+    to();setTimeout(to,80);
+    let row=mark.nextElementSibling;while(row&&!row.classList.contains('crow'))row=row.nextElementSibling;
+    if(row){row.classList.remove('flash');void row.offsetWidth;row.classList.add('flash')}     // shows where the group starts, even at the end of the list
+  };
   let timer;
   inp.oninput=()=>{clearTimeout(timer);qx.hidden=!inp.value;timer=setTimeout(()=>{q=inp.value;shown=PAGE;show()},120)};
   qx.onclick=()=>{inp.value='';q='';shown=PAGE;show();inp.focus()};
