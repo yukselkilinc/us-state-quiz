@@ -22,7 +22,7 @@ const flagSrc=(a,secret,full)=>secret&&NAMED_FLAGS.includes(a)?`flags/quiz/${ful
 // Capitals with an official, current city flag (tools/build_city_flags.py). Raleigh's has two sides: NC and NC2.
 const CITY_FLAGS=STATES.map(s=>s.a);
 const cityPics=a=>a==='NC'?['NC','NC2']:[a];
-const cityFlags=s=>CITY_FLAGS.includes(s.a)?`<div class="cityflags">${cityPics(s.a).map(c=>`<img class="cityflag" ${DESKTOP?`src="flags/city/full/${c}.webp" onerror="this.onerror=null;this.src='flags/city/${c}.webp'"`:`src="flags/city/${c}.webp"`} alt="Flag of ${s.cap}" draggable="false">`).join('')}</div>`:'';
+const cityFlags=s=>CITY_FLAGS.includes(s.a)?`<div class="cityflags">${cityPics(s.a).map(c=>`<img class="cityflag" data-city="${c}" data-cap="${s.cap}" ${DESKTOP?`src="flags/city/full/${c}.webp" onerror="this.onerror=null;this.src='flags/city/${c}.webp'"`:`src="flags/city/${c}.webp"`} alt="Flag of ${s.cap}" draggable="false">`).join('')}</div>`:'';
 const PICS={ready:0,total:STATES.length*2+NAMED_FLAGS.length+CITY_FLAGS.length+1,keep:[]};
 function load(url){
   return new Promise(done=>{const i=new Image();i.onload=i.onerror=()=>done(i);i.src=url});
@@ -64,6 +64,14 @@ document.addEventListener('click',e=>{
   if(ph){
     const [file,author,licence]=PHOTOS[ph.dataset.photo],name=ph.dataset.photo.split('|')[1];
     document.body.insertAdjacentHTML('beforeend',`<div id="viewer" role="dialog"><img src="${file}" alt=""><b>${esc(name)}</b><small>Photo: ${esc(author)} · ${esc(licence)} · Wikimedia Commons</small><em>Tap to close</em></div>`);
+    return;
+  }
+  const city=e.target.closest('[data-city]');
+  if(city&&!city.closest('button.row')){
+    const {city:c,cap}=city.dataset;
+    document.body.insertAdjacentHTML('beforeend',`<div id="viewer" role="dialog" aria-label="Flag of ${cap}"><img class="flag" src="flags/city/${c}.webp" alt="Flag of ${cap}"><b>${cap}</b><span>City flag</span><em>Tap to close</em></div>`);
+    const big=$('#viewer img');
+    load(`flags/city/full/${c}.webp`).then(i=>{if(i.naturalWidth&&big.isConnected)big.src=i.src});
     return;
   }
   const img=e.target.closest('[data-zoom]');

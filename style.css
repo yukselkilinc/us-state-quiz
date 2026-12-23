@@ -128,7 +128,7 @@ html.at-home{background:#101a3f}html.at-home body{background:#0c1d33}html.at-hom
 .clue-text{font-size:clamp(28px,8.5vw,40px);font-weight:900;line-height:1.12;color:var(--green);padding:14px 0}
 .card.clue .flag{display:block;width:100%;height:clamp(140px,28vh,240px);object-fit:contain}
 .cityflags{display:flex;justify-content:center;gap:12px;padding:2px 0 8px}
-.cityflag{display:block;width:auto;height:auto;max-width:100%;max-height:clamp(84px,15vh,140px);border-radius:3px;box-shadow:0 0 0 1px #0003,0 2px 6px #0002}
+.cityflag{cursor:zoom-in;display:block;width:auto;height:auto;max-width:100%;max-height:clamp(84px,15vh,140px);border-radius:3px;box-shadow:0 0 0 1px #0003,0 2px 6px #0002}
 .cityflags .cityflag:not(:only-child){max-width:calc(50% - 6px)}
 .choices{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .choice{background:var(--card);border:3px solid transparent;border-radius:14px;min-height:60px;padding:8px;font-weight:800;font-size:17px;box-shadow:0 2px 8px #0001}
