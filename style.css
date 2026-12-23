@@ -344,3 +344,36 @@ button.crow{display:flex;width:100%;text-align:left;font:inherit;color:inherit;b
  .lm-found .lm-thumb{width:240px;height:150px}
  #viewer img[src^="photos/"]{width:min(100%,1000px);height:72vh;max-height:72%}
 }
+
+/* ---------- clue quizzes: white page, highway-sign type, one answer per row ---------- */
+body:has(.screen.quiz,.screen.answer,.screen.quizend){background:#fff}
+.screen:is(.quiz,.answer,.quizend){font-family:Overpass,system-ui,sans-serif;font-weight:700;color:#14181f}
+:is(.quiz,.answer,.quizend) :is(button,.pill){font-family:Overpass,system-ui,sans-serif}
+.quiz>header{gap:10px;font-size:15px}
+.quiz>header .pill{background:none;box-shadow:none;padding:6px 4px;font-weight:900}
+.quiz>header .bar{flex:1;height:8px;background:#eceff1}.quiz>header .bar i{background:#00664f;border-radius:9px}
+.quiz .card.clue,.quiz .card.clue.flag,.quiz .card.clue.land:has(.lm-pic){background:none;box-shadow:none;border-radius:0;padding:4px 0;text-align:left}
+.quiz .card.clue:not(.land){flex:1 0 auto;display:flex;flex-direction:column;justify-content:center}
+.quiz .ask{font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#6b7480;margin-bottom:8px}
+.quiz .clue-text{font-weight:900;font-size:clamp(34px,11.5vw,54px);line-height:1.12;color:#14181f;padding:0;text-wrap:balance}
+.quiz .land .lm-clue{font-size:clamp(22px,7vw,32px);padding:8px 0 0}
+.quiz .card.clue .flag{filter:drop-shadow(0 1px 7px #0004)}
+.quiz .cityflags{justify-content:flex-start;padding-top:12px}
+.quiz .choices{grid-template-columns:1fr;gap:10px}
+.quiz .choice{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;padding:6px 18px;text-align:left;font-weight:900;font-size:20px;color:#00664f;background:#fff;border:2px solid #00664f;border-radius:10px;box-shadow:none}
+.quiz .choice::after{content:"›"}
+.quiz .choice.on{background:#00664f;color:#fff;border-color:#00664f}.quiz .choice.on::after{content:"✓"}
+.quiz .choice:disabled{opacity:1;background:#f4f5f6;border-color:#d8dcdf;color:#8b939c;text-decoration:line-through}.quiz .choice:disabled::after{content:"✕"}
+:is(.quiz,.answer,.quizend) .big{background:#14181f;color:#fff;font-weight:900;border-radius:14px}
+:is(.quiz,.answer,.quizend) .big:disabled{opacity:1;background:#eceff1;color:#8b939c}
+.answer>.lm-found,.answer .mapwrap{box-shadow:0 0 0 1px #e3e7ea;border-radius:14px}
+.quizend .score{font-weight:900;color:#00664f}
+@media (max-height:700px){.quiz .choices{gap:7px}.quiz .choice{min-height:46px;font-size:18px}.quiz .ask{margin-bottom:4px}.quiz .clue-text{font-size:34px}.quiz .land .lm-clue{font-size:20px;padding-top:4px}.quiz .card.clue.land:has(.lm-pic){min-height:170px}.quiz .card.clue .flag{height:120px}}
+@media (hover:hover) and (pointer:fine){.quiz .choice:not(:disabled,.on):hover{background:#eef6f3}}
+@media (hover:hover) and (pointer:fine) and (min-width:900px) and (min-height:521px){
+ .screen.play.quiz:not(:has(.lm-pic)){max-width:720px}
+ .quiz>header{font-size:19px}.quiz .ask{font-size:17px}.quiz .clue-text{font-size:clamp(48px,8vh,76px)}.quiz .land .lm-clue{font-size:clamp(28px,4vh,40px)}
+ .quiz .choice{font-size:24px;min-height:clamp(52px,8vh,76px)}.quiz:has(.lm-pic) .choice{min-height:76px}
+ .quiz .card.clue .flag{height:min(340px,34vh)}
+}
+.quiz .card.clue.land{border-top:0;margin-top:0;font-size:inherit;color:inherit}

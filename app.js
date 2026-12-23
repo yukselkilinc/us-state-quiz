@@ -351,8 +351,7 @@ function quiz(mode,g=store.get('q.'+mode)??newQuiz()){
   if(mode==='land'&&!(g.mark&&LANDMARKS[target.a].some(l=>l.name===g.mark))){g.mark=shuffle(lmClues(target))[0].name;g.opts=null;g.wrong=[]}
   if(!g.opts||clash(mode,g.opts,target.a,g.mark)){g.opts=options(mode,target.a,g.mark);g.wrong=g.wrong.filter(a=>g.opts.includes(a))}
   store.set('q.'+mode,g);
-  const el=screen('play quiz',`<header><button class="pill" id="back">‹ Home</button><span>${g.i+1} / ${g.order.length}</span><span><button class="pill" id="re" aria-label="Start over">↺</button> <span class="pill" id="score">⭐ ${g.score}</span></span></header>
-<div class="bar"><i style="width:${g.i*2}%"></i></div>
+  const el=screen('play quiz',`<header><button class="pill" id="back" aria-label="Home">✕</button><div class="bar"><i style="width:${g.i*2}%"></i></div><span>${g.i+1} / ${g.order.length}</span><button class="pill" id="re" aria-label="Start over">↺</button><span class="pill" id="score">⭐ ${g.score}</span></header>
 <div class="body"><section class="card clue ${mode}"><p class="ask">${Q.ask}</p>${Q.clue(target,g)}</section>
 <div class="choices">${g.opts.map(a=>`<button class="choice" data-a="${a}"${g.wrong.includes(a)?' disabled':''}>${BY[a].n}</button>`).join('')}</div></div>
 <div class="dock"><button class="big" id="go" disabled>Choose a state</button></div>`);
@@ -391,7 +390,7 @@ ${card(s)}${mark?`<div class="lm-found">${lmPhoto(s.a,mark.name,'lm-thumb')}<spa
 function quizResult(mode,g){
   const best=store.get('best',{}),record=best[mode]==null||g.score>best[mode];
   if(record){best[mode]=g.score;store.set('best',best)}
-  screen('',`<header><button class="pill" id="back">‹ Home</button></header><div class="score" style="margin-top:22vh">${g.score}/50</div>
+  screen('quizend',`<header><button class="pill" id="back">‹ Home</button></header><div class="score" style="margin-top:22vh">${g.score}/50</div>
 <p class="center">${QUIZ[mode].title} round: right on the first try.${record?' New best! 🎉':''}</p><button class="big" id="again">Play again</button>`);
   $('#back').onclick=home;$('#again').onclick=()=>quiz(mode,newQuiz());
   if(g.score>=40)confetti(180);
