@@ -577,8 +577,8 @@ function landmarks(only,back=home){
 const start1=(order,practice=false)=>find({order,i:0,score:0,streak:0,missed:[],results:{},practice});
 function find(g){
   store.set('g1',g);
-  const el=screen('play',`<header><button class="pill" id="back">‹ Home</button><span id="count"></span><span><button class="pill" id="re" aria-label="Start over">↺</button> <span class="pill" id="score"></span></span></header>
-<div class="bar"><i></i></div><section class="card"></section>
+  const el=screen('play rt',`<header><button class="pill" id="back" aria-label="Home">✕</button><div class="bar"><i></i></div><span id="count"></span><button class="pill" id="re" aria-label="Start over">↺</button><span class="pill" id="score"></span></header>
+<p class="ask">Find it on the map</p><section class="card"></section>
 <div class="tracks"><button class="track" id="track" role="switch"><span>Mark asked</span><i></i></button>
 <button class="track" id="flagsw" role="switch"><span>Show flags</span><i></i></button></div>
 <div class="mapwrap"></div><div class="dock"><button class="big" id="go" disabled></button></div>`);
@@ -622,7 +622,7 @@ function result(g){
   const n=g.order.length,best=store.get('best',{});
   const record=!g.practice&&(best[50]==null||g.score>best[50]);
   if(record){best[50]=g.score;store.set('best',best)}
-  screen('list',`<header><button class="pill" id="back">‹ Home</button></header><div class="score">${g.score}/${n}</div>
+  screen('list rt',`<header><button class="pill" id="back">‹ Home</button></header><div class="score">${g.score}/${n}</div>
 <p class="center">${g.score===n?'Perfect round! 🏆':record?'New best! 🎉':'Nice drive. Keep going!'}</p>
 <div class="scroll">${g.missed.length?'<p class="sub">Missed</p>'+g.missed.map(a=>row(BY[a],'','no','div')).join(''):''}</div>
 ${g.missed.length?'<button class="big alt" id="prac">Practice missed</button>':''}<button class="big" id="again">Play again</button>`);
@@ -652,8 +652,7 @@ function list(){
   const g=game2(),saved=store.get('sort','pop'),sort=saved in SORTS?saved:'pop';
   const n=Object.keys(g.done).length,score=Object.values(g.done).filter(Boolean).length;
   const states=[...STATES].sort(SORTS[sort][1]);
-  const el=screen('list',`<header><button class="pill" id="back">‹ Home</button><span>${n} / 50 placed</span><span class="pill">⭐ ${score}</span></header>
-<div class="bar"><i style="width:${n*2}%"></i></div>
+  const el=screen('list rt',`<header><button class="pill" id="back" aria-label="Home">✕</button><div class="bar"><i style="width:${n*2}%"></i></div><span>${n} / 50 placed</span><span class="pill">⭐ ${score}</span></header>
 <div class="seg">${Object.entries(SORTS).map(([k,[label]])=>`<button data-s="${k}" class="${sort===k?'on':''}">${label}</button>`).join('')}</div>
 <div class="scroll">${states.map((s,i)=>{const done=g.done[s.a];return row(s,`${rowNote(s,i,sort)}${done===true?' · ✅ placed':done===false?' · ❌ missed':''}`,done===true?'ok':done===false?'no':'','button',done!==undefined)}).join('')}
 ${n?'<button class="big alt" id="reset">Start over</button>':''}</div>`);
@@ -666,8 +665,8 @@ ${n?'<button class="big alt" id="reset">Start over</button>':''}</div>`);
 function place(target){
   const g=game2();
   if(target.a in g.done)return list();
-  const el=screen('play',`<header><button class="pill" id="back">‹ List</button><span>Where is it?</span><span class="pill">${Object.keys(g.done).length}/50</span></header>
-${card(target)}<div class="tracks"><button class="track" id="flagsw" role="switch"><span>Show flags</span><i></i></button></div><div class="mapwrap"></div><div class="dock"><button class="big" id="go" disabled>${GO_IDLE}</button></div>`);
+  const el=screen('play rt',`<header><button class="pill" id="back" aria-label="Back to the list">‹</button><div class="bar"><i style="width:${Object.keys(g.done).length*2}%"></i></div><span id="count">${Object.keys(g.done).length} / 50</span></header>
+<p class="ask">Where is it?</p>${card(target)}<div class="tracks"><button class="track" id="flagsw" role="switch"><span>Show flags</span><i></i></button></div><div class="mapwrap"></div><div class="dock"><button class="big" id="go" disabled>${GO_IDLE}</button></div>`);
   const go=$('#go');let picked=null,flags=store.get('flags',false);
   const map=createMap($('.mapwrap',el),a=>{picked=a;go.disabled=!a;go.textContent=a?'Confirm':GO_IDLE});
   const fsw=$('#flagsw');fsw.setAttribute('aria-checked',flags);
@@ -680,6 +679,7 @@ ${card(target)}<div class="tracks"><button class="track" id="flagsw" role="switc
     const ok=picked===target.a,p=BY[picked];
     map.reveal(target.a,picked,flags);
     g.done[target.a]=ok;store.set('g2',g);
+    $('#count').textContent=`${Object.keys(g.done).length} / 50`;$('.bar i',el).style.width=Object.keys(g.done).length*2+'%';
     if(ok)confetti();
     const finished=Object.keys(g.done).length===50;
     go.hidden=true;
@@ -688,7 +688,7 @@ ${card(target)}<div class="tracks"><button class="track" id="flagsw" role="switc
       if(!finished)return list();
       const score=Object.values(g.done).filter(Boolean).length,best=store.get('best',{});
       best.all=Math.max(score,best.all??0);store.set('best',best);store.set('g2',null);listScroll=0;
-      screen('',`<div class="score" style="margin-top:30vh">${score}/50</div><p class="center">All 50 placed! 🏁</p><button class="big" id="h">Home</button>`);
+      screen('quizend',`<div class="score" style="margin-top:30vh">${score}/50</div><p class="center">All 50 placed! 🏁</p><button class="big" id="h">Home</button>`);
       $('#h').onclick=home;confetti(200);
     };
   };
@@ -706,8 +706,7 @@ function typing(){
   const now=()=>acc+(run?performance.now()-since:0);
   const resume=()=>{if(!run){run=true;since=performance.now()}};
   const pause=()=>{acc=now();run=false};
-  const el=screen('tg',`<header><button class="pill" id="back">‹ Home</button><span class="pill clock" id="clock">0:00.0</span><span class="pill" id="score">0 / 50</span></header>
-<div class="bar"><i></i></div>
+  const el=screen('tg rt',`<header><button class="pill" id="back" aria-label="Home">✕</button><div class="bar"><i style="width:0"></i></div><span class="pill clock" id="clock">0:00.0</span><span class="pill" id="score">0 / 50</span></header>
 <div class="typebox"><input id="ty" type="text" enterkeyhint="done" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type to start the clock" aria-label="Type a state name"><button class="pill" id="quit">Give up</button></div>
 <div class="mapwrap"></div>`);
   const inp=$('#ty',el),clockEl=$('#clock',el);
@@ -760,7 +759,7 @@ function typing(){
     const n=count,t=n?last:0,best=store.get('best',{}),record=n>0&&beats({n,t},best.type);
     if(record){best.type={n,t};store.set('best',best)}
     const missed=STATES.filter(s=>!found[s.a]).sort((a,b)=>a.n.localeCompare(b.n));
-    screen('list',`<header><button class="pill" id="back">‹ Home</button></header><div class="score">${n}/50</div>
+    screen('list rt',`<header><button class="pill" id="back">‹ Home</button></header><div class="score">${n}/50</div>
 <p class="center">${n===50?`All 50 in <b>${clock(t)}</b> 🏆`:n?`Last one found at <b>${clock(t)}</b> · stopped at ${clock(total)}`:'No states found this time.'}</p>
 <p class="center sub">${record?'New best! 🎉':best.type?`Best: ${best.type.n}/50 · ${clock(best.type.t)}`:''}</p>
 <div class="scroll">${missed.length?'<p class="sub">Missed</p>'+missed.map(s=>row(s,'','no','div')).join(''):''}</div>
