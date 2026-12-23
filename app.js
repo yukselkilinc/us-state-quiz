@@ -475,11 +475,20 @@ const PAGE=250;
 // Rounded for skimming; a tap on the row shows the exact figure.
 const short=n=>n>=999500?`${(n/1e6).toFixed(1)}M`:n>=9950?`${Math.round(n/1e3)}K`:n>=1000?`${(n/1e3).toFixed(1)}K`:String(n);
 const popCell=n=>`<span class="cp"><b>${short(n)}</b><em>${n.toLocaleString('en-US')}</em></span>`;
-// The name stands out; the word every row repeats (County, Parish…) is set quietly after it.
+// The name stands out; the word every county repeats (County, Parish…) is set quietly after it.
 const placeName=(tab,c)=>{
   if(tab==='counties'){const m=c[0].match(/^(.*?) (County|Parish|Borough|Census Area|City and Borough|Municipality|Planning Region|city)$/);return m?`${esc(m[1])} <i class="ty">${m[2]}</i>`:esc(c[0])}
-  const t=c[2]>=0?CITY_TYPES[c[2]]:'';
-  return esc(c[0])+(t&&t!=='city'?` <i class="ty">${t}</i>`:'');
+  return esc(c[0]);
+};
+// Cities are listed by what they legally are, each group ranked on its own.
+const PLACE_GROUPS=['Cities','Towns','Villages','Boroughs','Municipalities','Merged county governments'];
+const placeGroup=c=>{
+  const t=CITY_TYPES[c[2]]??'';
+  if(t==='town')return 1;
+  if(t==='village')return 2;
+  if(t==='borough')return 3;
+  if((t==='municipality'&&c[0]!=='Anchorage')||(!t&&c[0]==='Princeton'))return 4;    // Pennsylvania's home-rule places and Princeton, N.J.
+  return /County/.test(c[0])&&c[1]<50000?5:0;                                        // small counties that merged with their towns
 };
 const TIERS={0:'Top 10',10:'11 to 50',50:'51 to 100',100:'The rest'};
 function places(){
@@ -514,24 +523,37 @@ function places(){
     const capIdx=tab==='cities'?d.cap:list.findIndex(c=>c[0]===d.cap);
     const capTag=a==='DC'?'U.S. capital':'State capital';
     pill.textContent=total(tab==='cities'?CITIES:COUNTIES);
-    const kind=tab==='cities'?(list.length===1?'place':'incorporated places'):KIND[a]||'counties',note=tab==='cities'?CITY_NOTE[a]:a==='CT'?'The Census Bureau now counts Connecticut by planning region, not county.':'';
+    const cities=tab==='cities';
+    const kind=cities?(list.length===1?'place':'places'):KIND[a]||'counties',note=cities?CITY_NOTE[a]:a==='CT'?'The Census Bureau now counts Connecticut by planning region, not county.':'';
     sum.innerHTML=`${a==='DC'?DC_FLAG:flag(s)}<span><b>${s.n}</b>${list.length.toLocaleString('en-US')} ${kind} · ${short(sumPop)} people${note?`<small>${note}</small>`:''}</span>`;
+    // counties are one group; places are split by type, each keeping the population order
+    const groups=(cities?PLACE_GROUPS:[null]).map((name,g)=>({name,g,items:list.map((c,i)=>[c,i]).filter(([c])=>!cities||placeGroup(c)===g)})).filter(x=>x.items.length);
+    const rankOf=i=>groups.find(x=>x.items.some(e=>e[1]===i)).items.findIndex(e=>e[1]===i)+1;
     const fact=(label,i,extra='')=>`<button class="fact${i===capIdx?' cap':''}" data-go="${i}"><small>${label}</small><b>${placeName(tab,list[i])}</b><span>${extra}${short(list[i][1])} people</span></button>`;
-    const facts=list.length<2?'':`<div class="facts">${capIdx===0?fact(tab==='cities'?'★ Biggest and capital':`★ Biggest, with ${s.cap}`,0):fact('Biggest',0)+(capIdx>0?fact(tab==='cities'?'★ Capital':`★ Home of ${s.cap}`,capIdx,`#${capIdx+1} · `):'')}</div>`;
-    sc.innerHTML=facts+list.map((c,i)=>{
-      const isCap=i===capIdx;
-      const tag=isCap?`<small>★ ${tab==='cities'?capTag:`${capTag==='U.S. capital'?'U.S. capital':'Capital'}: ${s.cap}`}</small>`:'';
-      const tier=list.length>10&&TIERS[i]?`<h3 class="tier">${TIERS[i]}</h3>`:'';
-      return `${tier}<div class="crow${isCap?' cap':''}" data-i="${i}" style="--w:${(c[1]/top*100).toFixed(1)}%"><span class="rk">${i+1}</span><span class="cn"><span class="nm">${placeName(tab,c)}</span>${tag}</span>${popCell(c[1])}</div>`}).join('');
+    const facts=list.length<2?'':`<div class="facts">${capIdx===0?fact(cities?'★ Biggest and capital':`★ Biggest, with ${s.cap}`,0):fact('Biggest',0)+(capIdx>0?fact(cities?'★ Capital':`★ Home of ${s.cap}`,capIdx,`#${rankOf(capIdx)} · `):'')}</div>`;
+    const chips=groups.length<2?'':`<div class="chips">${groups.map(x=>`<button data-grp="${x.g}">${x.name} <em>${x.items.length.toLocaleString('en-US')}</em></button>`).join('')}</div>`;
+    sc.innerHTML=facts+chips+groups.map(({name,g,items})=>{
+      const top=items[0][0][1];
+      return `<i class="anchor" data-anchor="${g}"></i>`+items.map(([c,i],r)=>{
+        const isCap=i===capIdx;
+        const tag=isCap?`<small>★ ${cities?capTag:`${capTag==='U.S. capital'?'U.S. capital':'Capital'}: ${s.cap}`}</small>`:'';
+        let head='';
+        if(name&&list.length>1&&(r===0||TIERS[r]&&items.length>10))head=`${name}${items.length>10?` · ${TIERS[r]}`:''}`;
+        else if(!name&&list.length>10&&TIERS[r])head=TIERS[r];
+        return `${head?`<h3 class="tier">${head}</h3>`:''}<div class="crow${isCap?' cap':''}" data-i="${i}" style="--w:${(c[1]/top*100).toFixed(1)}%"><span class="rk">${r+1}</span><span class="cn"><span class="nm">${placeName(tab,c)}</span>${tag}</span>${popCell(c[1])}</div>`}).join('')}).join('');
   }
   function renderHits(){
     const n=hits.length,exact=hits.filter(h=>h[0]===0),states=new Set(hits.map(h=>h[1].a)).size,exStates=new Set(exact.map(h=>h[1].a)).size;
     const what=tab==='cities'?['place','places']:['county','counties'];
     sum.innerHTML=n?`<span><b>“${esc(q.trim())}”</b>${exact.length?`${exact.length} named exactly this, in ${exStates} ${exStates===1?'state':'states'}${n>exact.length?`<small>${(n-exact.length).toLocaleString('en-US')} more ${n-exact.length===1?'name contains':'names contain'} it, ${states} ${states===1?'state':'states'} in all</small>`:''}`:`${n.toLocaleString('en-US')} ${n===1?what[0]:what[1]} in ${states} ${states===1?'state':'states'}`}</span>`:`<span><b>“${esc(q.trim())}”</b>No ${tab} match.</span>`;
-    const top=Math.max(1,...hits.slice(0,shown).map(h=>h[1].c[1]));
-    sc.innerHTML=hits.slice(0,shown).map(([,e],i)=>{
-      const st=e.a==='DC'?DC:BY[e.a];
-      return `<button class="crow res${e.cap?' cap':''}" data-a="${e.a}" data-i="${e.i}" style="--w:${(e.c[1]/top*100).toFixed(1)}%"><span class="rk">${i+1}</span><span class="cn"><span class="nm">${placeName(tab,e.c)}</span><small class="sn">${st.n}${e.cap?` · <em>★ ${e.a==='DC'?'U.S.':'State'} capital</em>`:''}</small></span>${popCell(e.c[1])}</button>`}).join('')
+    const cities=tab==='cities',grp=e=>cities?placeGroup(e.c):0;
+    const sorted=hits.map(h=>h[1]).sort((x,y)=>grp(x)-grp(y));          // cities first; the match order holds inside each group
+    const top=Math.max(1,...sorted.slice(0,shown).map(e=>e.c[1]));
+    let last=-1,rank=0;
+    sc.innerHTML=sorted.slice(0,shown).map(e=>{
+      const st=e.a==='DC'?DC:BY[e.a],g=grp(e);let head='';
+      if(g!==last){last=g;rank=0;if(cities)head=`<h3 class="tier">${PLACE_GROUPS[g]} · ${sorted.filter(x=>grp(x)===g).length.toLocaleString('en-US')}</h3>`}
+      return `${head}<button class="crow res${e.cap?' cap':''}" data-a="${e.a}" data-i="${e.i}" style="--w:${(e.c[1]/top*100).toFixed(1)}%"><span class="rk">${++rank}</span><span class="cn"><span class="nm">${placeName(tab,e.c)}</span><small class="sn">${st.n}${e.cap?` · <em>★ ${e.a==='DC'?'U.S.':'State'} capital</em>`:''}</small></span>${popCell(e.c[1])}</button>`}).join('')
       +(n>shown?`<button class="more">Show ${Math.min(PAGE,n-shown)} more of ${(n-shown).toLocaleString('en-US')}</button>`:'');
   }
   async function jump(st,i){          // open that state's own list, scrolled to the tapped row
@@ -547,6 +569,8 @@ function places(){
   sc.onclick=e=>{
     const r=e.target.closest('.res');if(r)return jump(r.dataset.a,+r.dataset.i);
     const go=e.target.closest('[data-go]');if(go)return find(+go.dataset.go);
+    const chip=e.target.closest('[data-grp]');
+    if(chip){const to=()=>sc.querySelector(`[data-anchor="${chip.dataset.grp}"]`)?.scrollIntoView();to();return setTimeout(to,80)}
     const row=e.target.closest('.crow');
     if(row)return row.classList.toggle(hide&&!row.classList.contains('shown')?'shown':'exact');
     if(e.target.closest('.more')){shown+=PAGE;renderHits()}
