@@ -64,6 +64,11 @@ const deed=l=>{const t=l.toLowerCase().replace(/-/g,' '),m=t.match(/^cc by( sa)?
 const ext=(url,text)=>url?`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>`:esc(text);
 const cityCredit=c=>{const v=CITY_CREDITS[c];return v?`${v[0]?`Image: ${esc(v[0])} · `:''}${ext(v[3],v[1])} · ${ext(v[2],'Source')}`:'Source and licence not recorded'};
 
+// State and D.C. flags: two free collections (see README).
+const flagCredit=a=>['MN','MS','UT'].includes(a)
+  ?`Image: ${ext('https://www.npmjs.com/package/us-state-flags','us-state-flags')} · ISC license`
+  :`Image: ${ext('https://github.com/googlefonts/noto-emoji/tree/main/third_party/region-flags','Noto Emoji region flags')} · Public domain or exempt`;
+
 /* tap a flag or plate to see it large (list rows keep their own tap) */
 document.addEventListener('click',e=>{
   if(e.target.closest('#viewer'))return e.target.closest('a')?undefined:$('#viewer').remove();
@@ -85,14 +90,14 @@ document.addEventListener('click',e=>{
   if(!img||img.closest('button.row'))return;
   if(img.dataset.zoom==='DC'){
     const plateK=img.dataset.kind==='plate';
-    document.body.insertAdjacentHTML('beforeend',`<div id="viewer" role="dialog" aria-label="${plateK?'D.C. license plate':'Flag of D.C.'}">${plateK?dcPlate('dcz'):'<img class="flag" src="dc/flag.svg" alt="Flag of D.C.">'}<b>District of Columbia</b><span>${plateK?'Standard license plate (illustration)':'D.C. flag'}</span><em>Tap to close</em></div>`);
+    document.body.insertAdjacentHTML('beforeend',`<div id="viewer" role="dialog" aria-label="${plateK?'D.C. license plate':'Flag of D.C.'}">${plateK?dcPlate('dcz'):'<img class="flag" src="dc/flag.svg" alt="Flag of D.C.">'}<b>District of Columbia</b><span>${plateK?'Standard license plate (illustration)':'D.C. flag'}</span>${plateK?'':`<small>${flagCredit('DC')}</small>`}<em>Tap to close</em></div>`);
     return;
   }
   const s=BY[img.dataset.zoom],kind=img.dataset.kind,p=s.photo;
   const secret=img.dataset.secret,what=secret?'Mystery flag':kind==='flag'?`Flag of ${s.n}`:`${s.n} license plate`;
   document.body.insertAdjacentHTML('beforeend',`<div id="viewer" role="dialog" aria-label="${what}">
 <img class="${kind}" src="${kind==='flag'?flagSrc(s.a,secret):pic(kind,s.a)}" alt="${what}"><b>${secret?'Which state?':s.n}</b><span>${kind==='flag'?'State flag':p.what}</span>
-${kind==='plate'&&p.old?'<span class="old">Older design, since replaced</span>':''}${kind==='plate'?`<small>${esc(p.credit)}<br>${p.deed?ext(p.deed,'Licence')+' · ':''}${ext(p.src,'Source')}</small>`:''}<em>Tap to close</em></div>`);
+${kind==='plate'&&p.old?'<span class="old">Older design, since replaced</span>':''}${kind==='flag'&&!secret?`<small>${flagCredit(s.a)}</small>`:''}${kind==='plate'?`<small>${esc(p.credit)}<br>${p.deed?ext(p.deed,'Licence')+' · ':''}${ext(p.src,'Source')}</small>`:''}<em>Tap to close</em></div>`);
   const big=$('#viewer img');
   load(kind==='flag'?flagSrc(s.a,secret,true):pic(kind,s.a,true)).then(i=>{if(i.naturalWidth&&big.isConnected)big.src=i.src});
 });
