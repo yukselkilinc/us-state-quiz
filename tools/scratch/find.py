@@ -17,49 +17,45 @@ def save(url,path):
     os.makedirs(os.path.dirname(path),exist_ok=True);im.save(path,'JPEG',quality=85)
 II=dict(prop='imageinfo',iiprop='url|extmetadata|size',iiurlwidth=500)
 
-# 1. city flags: the files the build script names
-src=open('tools/build_city_flags.py',encoding='utf-8').read()
-src=src[src.index('SOURCES = {'):];src=src[:src.index('\n}')+2]
-exec(src)
-out={}
-for st,f in SOURCES.items():
-    name=f.replace('__',', ').replace('_',' ')
-    name=re.sub(r'(\.svg|\.png|\.jpe?g|\.gif)\.webp$',r'\1',name,flags=re.I)
-    rec=dict(file=f,asked=name)
-    try:
-        for host in ('commons.wikimedia.org','en.wikipedia.org'):
-            pages=api(host,titles='File:'+name,redirects=1,**II).get('pages',[])
-            if pages and pages[0].get('imageinfo'):
-                i=pages[0]['imageinfo'][0];rec.update(meta(i),host=host);save(i['thumburl'],f'tools/scratch/city/{st}.jpg');break
-        else:
-            rec['missing']=True
-            r=api('commons.wikimedia.org',list='search',srsearch=name.rsplit('.',1)[0],srnamespace=6,srlimit=6)
-            rec['similar']=[x['title'] for x in r.get('search',[])]
-    except Exception as e:
-        rec['error']=str(e)
-    out[st]=rec;print(st,rec.get('licence',rec.get('similar','?')),flush=True)
-json.dump(out,open('tools/scratch/city.json','w'),ensure_ascii=False,indent=1)
 
-# 2. plates: public domain / CC0 photos for the eight states
-S=dict(AL='Alabama',GA='Georgia (U.S. state)',KS='Kansas',NE='Nebraska',NV='Nevada',NY='New York',TN='Tennessee',WY='Wyoming')
+import time
+out={}
+for st,name in dict(DE='Flag of Dover, Delaware',NC='Flag of Raleigh, North Carolina').items():
+    r=api('commons.wikimedia.org',generator='search',gsrsearch=name,gsrnamespace=6,gsrlimit=10,**II)
+    for k,p in enumerate(r.get('pages',[])):
+        i=p['imageinfo'][0];out[f'{st}{k}']=dict(meta(i),title=p['title']);save(i['thumburl'],f'tools/scratch/city2/{st}{k}.jpg')
+    for host in ('en.wikipedia.org',):
+        r=api(host,generator='search',gsrsearch=name,gsrnamespace=6,gsrlimit=5,**II)
+        for k,p in enumerate(r.get('pages',[])):
+            if p.get('imageinfo'):
+                i=p['imageinfo'][0];out[f'{st}en{k}']=dict(meta(i),title=p['title']);save(i['thumburl'],f'tools/scratch/city2/{st}en{k}.jpg')
+json.dump(out,open('tools/scratch/city2.json','w'),indent=1)
+
+names={'KS':'Kansas','NE':'Nebraska','NV':'Nevada','NY':'New York (state)','TN':'Tennessee','WY':'Wyoming','AL':'Alabama','GA':'Georgia (U.S. state)'}
 plates={}
-for st,n in S.items():
-    short=n.split(' (')[0];found={}
-    qs=[f'{short} license plate',f'{short} license plate sample',f'{short} passenger plate',f'intitle:{short} intitle:plate']
-    for q in qs:
-        try:
-            r=api('commons.wikimedia.org',generator='search',gsrsearch=q+' filetype:bitmap',gsrnamespace=6,gsrlimit=50,**II)
-            for p in r.get('pages',[]):
-                if not p.get('imageinfo'):continue
-                i=p['imageinfo'][0];m=meta(i)
-                if re.match(r'(cc0|public domain|pd\b)',m['licence'],re.I) and short.lower() in (p['title']+m['desc']).lower() and re.search('plate',p['title']+m['desc'],re.I):
-                    found[p['title']]=dict(m,thumb=i['thumburl'])
-        except Exception as e:
-            print(st,q,e,flush=True)
-    for k,(t,m) in enumerate(sorted(found.items())[:60]):
-        m['id']=k;m['title']=t
-        try: save(m.pop('thumb'),f'tools/scratch/plates/{st}/{k}.jpg')
+for st,n in names.items():
+    cats=['Category:License plates of '+n];seen=set();files=[]
+    for depth in range(3):
+        nxt=[]
+        for c in cats:
+            if c in seen: continue
+            seen.add(c)
+            for m in api('commons.wikimedia.org',list='categorymembers',cmtitle=c,cmlimit=500).get('categorymembers',[]):
+                if m['ns']==14: nxt.append(m['title'])
+                elif m['ns']==6: files.append(m['title'])
+        cats=nxt
+    files=sorted(set(files));l=[]
+    for a in range(0,len(files),40):
+        for p in api('commons.wikimedia.org',titles='|'.join(files[a:a+40]),**II).get('pages',[]):
+            if not p.get('imageinfo'):continue
+            i=p['imageinfo'][0];m=meta(i)
+            if re.match(r'(cc0|public domain|pd\b)',m['licence'],re.I) and re.search(r'(19[89]\d|20[0-2]\d)',p['title']+m['date']):
+                l.append(dict(m,title=p['title'],thumb=i['thumburl']))
+    def year(m): return max([int(y) for y in re.findall(r'(?<!\d)(19[89]\d|20[0-2]\d)(?!\d)',m['title'])] or [0])
+    l=sorted(l,key=year,reverse=True)[:16]
+    for k,m in enumerate(l):
+        m['id']=k
+        try: save(m.pop('thumb'),f'tools/scratch/plates2/{st}/{k}.jpg')
         except Exception as e: m['error']=str(e)
-    plates[st]=list(found.values())[:60] if False else [m for t,m in sorted(found.items())[:60]]
-    print(st,len(found),flush=True)
-    json.dump(plates,open('tools/scratch/plates.json','w'),ensure_ascii=False,indent=1)
+    plates[st]=l;print(st,len(files),len(l),flush=True)
+    json.dump(plates,open('tools/scratch/plates2.json','w'),indent=1)
