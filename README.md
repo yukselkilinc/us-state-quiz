@@ -12,7 +12,7 @@ A US state map quiz built as an installable, offline-capable web app for iPhone.
 
 **Landmarks** (bottom of the main menu): every landmark by state, with its city, and a search across all of them. Photos come from Wikimedia Commons (credits in [PHOTO_CREDITS.md](PHOTO_CREDITS.md)), downloaded by `tools/fetch_landmark_photos.py` through the *Landmark photos* GitHub Action; tap one to enlarge it. The data is in `landmarks.js`; "near" marks places outside city limits or spread over a wide area.
 
-In the Capital quiz, every capital shows its official, current city flag under the city name (Raleigh shows both sides). `tools/build_city_flags.py` makes those pictures (`flags/city`) from the source files, blacking out lettering that names the state, as below. Santa Fe's is the yellow one from its ordinance, Salt Lake City's is the 2020 sego flag, and Montgomery's is the one that took effect on Oct 1, 2026.
+In the Capital quiz, most capitals show their official, current city flag under the city name (Raleigh shows both sides; Augusta, Carson City, Concord, Dover, Helena, Lansing and Olympia have none, as no freely licensed picture was found). `tools/build_city_flags.py` makes those pictures (`flags/city`) from the source files, blacking out lettering that names the state, as below. Santa Fe's is the yellow one from its ordinance, Salt Lake City's is the 2020 sego flag, and Montgomery's is the one that took effect on Oct 1, 2026.
 
 In the Flag quiz, lettering that names the state is blacked out (`tools/redact_flags.py` makes those copies). Colorado's big C is left as is. The Nickname quiz never offers Oregon and Wisconsin together.
 
@@ -43,7 +43,7 @@ Each state shows its capital, the date it joined the Union (ratification for the
 - Map shapes: [us-atlas](https://github.com/topojson/us-atlas) (ISC), from U.S. Census cartographic boundaries.
 - Flags: [noto-emoji region-flags](https://github.com/googlefonts/noto-emoji/tree/main/third_party/region-flags) (public domain / exempt; this includes the D.C. flag in `dc/flag.svg`); Minnesota, Mississippi and Utah current designs from [us-state-flags](https://www.npmjs.com/package/us-state-flags) (ISC).
 - License plates: Wikimedia Commons photos, see [PLATES.md](PLATES.md). Several show older designs.
-- City flags: sources and licenses in [CITY_FLAGS.md](CITY_FLAGS.md). Not all are freely licensed.
+- City flags: sources and licenses in [CITY_FLAGS.md](CITY_FLAGS.md).
 - Full notices: [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
 
 50 states only: no D.C. or territories yet.

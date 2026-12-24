@@ -25,25 +25,18 @@ SOURCES = {
     'KY': 'Flag_of_Frankfort,_Kentucky.svg.webp',
     'LA': 'Flag_of_Baton_Rouge,_Louisiana.svg.webp',
     'AK': 'Flag_of_Juneau__Alaska.svg.webp',
-    'DE': 'Flag_of_Dover__Delaware.gif',
     'FL': 'Flag_of_Tallahassee__Florida.svg.webp',
     'HI': 'Flag_of_Honolulu__Hawaii.svg.webp',
-    'MT': 'Flag_of_Helena__Montana.gif',
     'OK': 'Flag_of_Oklahoma_City__Oklahoma.png',
     'SD': 'Flag_of_Pierre__South_Dakota.png',
-    'WA': 'Flag_of_Olympia__Washington.jpeg',
     'WV': 'Flag_of_Charleston__West_Virginia.svg.webp',
     'WY': 'Flag_of_Cheyenne__Wyoming.svg.webp',
-    'ME': 'AugustaMeflag.png',
     'MD': 'Flag_of_Annapolis,_Maryland.svg.webp',
     'MA': 'Flag_of_Boston.svg.webp',
-    'MI': 'Flag_of_Lansing,_Michigan.svg.webp',
     'MN': 'Flag_of_Saint_Paul,_Minnesota.svg.webp',
     'MS': 'Flag_of_Jackson,_Mississippi.svg.webp',
     'MO': 'Flag_of_Jefferson_City,_Missouri.svg.webp',
     'NE': 'Flag_of_Lincoln,_Nebraska_(2022).svg.webp',
-    'NV': 'Flag_of_Carson_City,_Nevada.jpg',
-    'NH': 'Flag_of_Concord,_New_Hampshire.jpeg',
     'NJ': 'Flag_of_Trenton,_New_Jersey.svg.webp',
     'NM': 'Santa_Fe_New_Mexico_flag.jpg',
     'NY': 'Flag_of_Albany,_New_York.svg.webp',
@@ -76,18 +69,14 @@ def ring(cx, cy, inner, outer, start=0, end=360):   # degrees clockwise from 3 o
 
 COVER = {
     'AK': [box(495, 424, 748, 478)],                                 # ALASKA'S
-    'DE': [ring(473, 283, 87, 112, 50, 130), box(418, 346, 534, 367)],   # Delaware, CAPITAL OF THE FIRST STATE
     'HI': [ring(600, 400, 220, 274, 36, 146)],                       # STATE OF HAWAII
     'WY': [ring(600, 358, 127, 161, 208, 332), ring(600, 358, 127, 161, 58, 118)],   # THE EQUALITY STATE, WYOMING
     'AR': [ring(425, 372, 162, 208, 46, 134)],                       # ARKANSAS (with its two dots)
     'CT': [ring(597, 340, 187, 247, 40, 142)],                       # CONNECTICUT
     'GA': [ring(596, 353, 163, 213, 47, 72)],                        # the GA in ATLANTA GA
     'IL': [box(738, 598, 1110, 684)],                                # ILLINOIS
-    'MI': [ring(598, 383, 211, 258, 38, 148)],                       # MICHIGAN
     'NC': [ring(601, 356, 83, 110, 20, 160)],                        # NORTH CAROLINA
     'ND': [box(540, 442, 970, 502)],                                 # NORTH DAKOTA
-    'NH': [line(26, (104, 153), (125, 168), (142, 180), (159, 190), (191, 193), (225, 190), (250, 178), (266, 155))],
-    'NV': [box(58, 191, 152, 226)],                                  # NEVADA
     'OH': [ring(599, 314, 122, 168, -78, -36)],                      # "Ohio" in Columbus, Ohio
     'PA': [ring(602, -15, 676, 790, 44, 64.3)],                      # the ",PA" in HARRISBURG,PA
 }
