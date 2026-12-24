@@ -17,7 +17,7 @@
  "TX|Natural Bridge Caverns": null,
  "OR|Oregon Shakespeare Festival": null,
  "MO|Lake of the Ozarks": null,
- "CA|Fisherman's Wharf": "Fisherman's Wharf, San Francisco",
+ "CA|Fisherman's Wharf": null,
  "TX|The Alamo": "Alamo Mission in San Antonio",
  "MA|The House of the Seven Gables": "House of the Seven Gables",
  "CA|Getty Center": "Getty Center",
@@ -214,5 +214,18 @@
  "NC|Andy Griffith Museum": null,
  "MS|Mississippi Civil Rights Museum": null,
  "ID|Mesa Falls": null,
- "WV|Beckley Exhibition Coal Mine": null
+ "WV|Beckley Exhibition Coal Mine": null,
+ "MA|Plymouth Rock": null,
+ "SD|Crazy Horse Memorial": null,
+ "FL|Seven Mile Bridge": null,
+ "CA|Walt Disney Concert Hall": null,
+ "CA|Rodeo Drive": null,
+ "SD|Corn Palace": null,
+ "WI|Little White Schoolhouse": null,
+ "MI|Bronner's Christmas Wonderland": null,
+ "MN|Pipestone National Monument": null,
+ "MO|Mark Twain Boyhood Home": null,
+ "WI|Circus World Museum": null,
+ "WI|National Mustard Museum": null,
+ "OH|Marblehead Lighthouse": null
 }

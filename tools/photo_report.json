@@ -455,14 +455,6 @@
   "licence": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Michigan_Stadium_Aerial.jpg"
  },
- "MA|Plymouth Rock": {
-  "file": "photos/MA/plymouth-rock.webp",
-  "title": "Plymouth Rock",
-  "views": 36699,
-  "author": "jjron",
-  "licence": "GFDL 1.2",
-  "source": "https://commons.wikimedia.org/wiki/File:Plymouth_Rock,_Plymouth,_MA,_jjron_03.05.2012.jpg"
- },
  "CO|The Stanley Hotel": {
   "file": "photos/CO/the-stanley-hotel.webp",
   "title": "The Stanley Hotel",
@@ -614,14 +606,6 @@
   "author": "USN official photo # 199068",
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:USS_Nautilus_SSN-571_-underway.jpg"
- },
- "SD|Crazy Horse Memorial": {
-  "file": "photos/SD/crazy-horse-memorial.webp",
-  "title": "Crazy Horse Memorial",
-  "views": 29356,
-  "author": "Self-created photograph by Jonathunder",
-  "licence": "GFDL",
-  "source": "https://en.wikipedia.org/wiki/File:CrazyHorse.jpg"
  },
  "NY|Radio City Music Hall": {
   "file": "photos/NY/radio-city-music-hall.webp",
@@ -990,14 +974,6 @@
   "author": "Spatms",
   "licence": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Dodger_Stadium_and_Chavez_Ravine_far_view,_Chicago_Cubs_at_Los_Angeles_Dodgers,_(April_12,_2025).jpg"
- },
- "FL|Seven Mile Bridge": {
-  "file": "photos/FL/seven-mile-bridge.webp",
-  "title": "Seven Mile Bridge",
-  "views": 18321,
-  "author": "Tinsley Advertising",
-  "licence": "Attribution",
-  "source": "https://commons.wikimedia.org/wiki/File:Seven_mile_bridge.jpg"
  },
  "WY|Jackson Hole": {
   "file": "photos/WY/jackson-hole.webp",
@@ -1446,14 +1422,6 @@
   "author": "Orange Suede Sofa",
   "licence": "CC-BY-SA-3.0",
   "source": "https://en.wikipedia.org/wiki/File:EBR-1,_August_2012.jpg"
- },
- "CA|Walt Disney Concert Hall": {
-  "file": "photos/CA/walt-disney-concert-hall.webp",
-  "title": "Walt Disney Concert Hall",
-  "views": 12326,
-  "author": "jjron",
-  "licence": "GFDL 1.2",
-  "source": "https://commons.wikimedia.org/wiki/File:Walt_Disney_Concert_Hall,_LA,_CA,_jjron_22.03.2012.jpg"
  },
  "OK|Fort Sill": {
   "file": "photos/OK/fort-sill.webp",
@@ -2134,14 +2102,6 @@
   "author": "Tim Kiser",
   "licence": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Cumberland_Island_Georgia_aerial_March_2019.jpg"
- },
- "CA|Rodeo Drive": {
-  "file": "photos/CA/rodeo-drive.webp",
-  "title": "Rodeo Drive",
-  "views": 7257,
-  "author": "jjron",
-  "licence": "GFDL 1.2",
-  "source": "https://commons.wikimedia.org/wiki/File:Rodeo_Drive,_Beverly_Hills,_LA,_CA,_jjron_21.03.2012.jpg"
  },
  "AR|Crater of Diamonds State Park": {
   "file": "photos/AR/crater-of-diamonds-state-park.webp",
@@ -3215,14 +3175,6 @@
   "licence": "CC0",
   "source": "https://commons.wikimedia.org/wiki/File:Red_Rock_Canyon_National_Conservation_Area_view_031513.JPG"
  },
- "SD|Corn Palace": {
-  "file": "photos/SD/corn-palace.webp",
-  "title": "Corn Palace",
-  "views": 4226,
-  "author": "Self-created photograph by Jonathunder",
-  "licence": "GFDL",
-  "source": "https://en.wikipedia.org/wiki/File:CornPalace.jpg"
- },
  "VA|Luray Caverns": {
   "file": "photos/VA/luray-caverns.webp",
   "title": "Luray Caverns",
@@ -3454,14 +3406,6 @@
   "author": "Kenneth C. Zirkel",
   "licence": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Touro_Synagogue,_Newport,_Rhode_Island.jpg"
- },
- "CA|Fisherman's Wharf": {
-  "file": "photos/CA/fisherman-s-wharf.webp",
-  "title": "Fisherman's Wharf, San Francisco",
-  "views": 3613,
-  "author": "jjron",
-  "licence": "GFDL 1.2",
-  "source": "https://commons.wikimedia.org/wiki/File:Fishermans_Wharf_Sign,_SF,_CA,_jjron_25.03.2012.jpg"
  },
  "NC|Cape Hatteras Lighthouse": {
   "file": "photos/NC/cape-hatteras-lighthouse.webp",
@@ -3838,14 +3782,6 @@
   "author": "Quentin Melson",
   "licence": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:West_Baden_Springs_Hotel,_2024.jpg"
- },
- "WI|Little White Schoolhouse": {
-  "file": "photos/WI/little-white-schoolhouse.webp",
-  "title": "Little White Schoolhouse",
-  "views": 2934,
-  "author": "Jonathunder",
-  "licence": "GFDL 1.2",
-  "source": "https://commons.wikimedia.org/wiki/File:LittleWhiteSchoolhouse.jpg"
  },
  "MN|Spoonbridge and Cherry": {
   "file": "photos/MN/spoonbridge-and-cherry.webp",
@@ -4343,14 +4279,6 @@
   "licence": "CC0",
   "source": "https://commons.wikimedia.org/wiki/File:Mammoth_Site_Hot_Springs.jpg"
  },
- "MI|Bronner's Christmas Wonderland": {
-  "file": "photos/MI/bronner-s-christmas-wonderland.webp",
-  "title": "Bronner's Christmas Wonderland",
-  "views": 2079,
-  "author": "Dustin M. Ramsey",
-  "licence": "Attribution",
-  "source": "https://commons.wikimedia.org/wiki/File:Bronner%27s_Christmas_Wonderland_sign_at_the_entrance_to_Christmas_Lane.jpg"
- },
  "LA|Old State Capitol": {
   "file": "photos/LA/old-state-capitol.webp",
   "title": "Old Louisiana State Capitol",
@@ -4766,14 +4694,6 @@
   "author": "A. Rasey",
   "licence": "CC BY-SA 3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Nemours_Mansion.JPG"
- },
- "MN|Pipestone National Monument": {
-  "file": "photos/MN/pipestone-national-monument.webp",
-  "title": "Pipestone National Monument",
-  "views": 1598,
-  "author": "Jonathunder",
-  "licence": "GFDL 1.2",
-  "source": "https://commons.wikimedia.org/wiki/File:QuarryPipestoneMN.jpg"
  },
  "ME|Fort Knox State Historic Site": {
   "file": "photos/ME/fort-knox-state-historic-site.webp",
@@ -5607,14 +5527,6 @@
   "licence": "CC BY-SA 3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Dinosaur_State_Park_(Rocky_Hill,_CT)_-_dome.JPG"
  },
- "MO|Mark Twain Boyhood Home": {
-  "file": "photos/MO/mark-twain-boyhood-home.webp",
-  "title": "Mark Twain Boyhood Home & Museum",
-  "views": 797,
-  "author": "Jonathunder",
-  "licence": "GFDL 1.2",
-  "source": "https://commons.wikimedia.org/wiki/File:TwainBoyhoodHomeMuseum.jpg"
- },
  "WV|Blackwater Falls": {
   "file": "photos/WV/blackwater-falls.webp",
   "title": "Blackwater Falls State Park",
@@ -5695,14 +5607,6 @@
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:International_UFO_Museum_and_Research_Center_Roswell_New_Mexico.jpg"
  },
- "WI|Circus World Museum": {
-  "file": "photos/WI/circus-world-museum.webp",
-  "title": "Circus World Museum",
-  "views": 736,
-  "author": "Jonathunder",
-  "licence": "GFDL 1.2",
-  "source": "https://commons.wikimedia.org/wiki/File:CircusWorldWaterStreet.jpg"
- },
  "RI|WaterFire": {
   "file": "photos/RI/waterfire.webp",
   "title": "WaterFire",
@@ -5718,14 +5622,6 @@
   "author": "Jason Ronza",
   "licence": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Pinnacle_Mountain_20171118_1632.jpg"
- },
- "WI|National Mustard Museum": {
-  "file": "photos/WI/national-mustard-museum.webp",
-  "title": "National Mustard Museum",
-  "views": 725,
-  "author": "Self-created photograph by Jonathunder",
-  "licence": "GFDL",
-  "source": "https://en.wikipedia.org/wiki/File:MustardMuseum.jpg"
  },
  "AR|Blanchard Springs Caverns": {
   "file": "photos/AR/blanchard-springs-caverns.webp",
@@ -6278,14 +6174,6 @@
   "author": "Starhop",
   "licence": "CC BY-SA 3.0",
   "source": "https://commons.wikimedia.org/wiki/File:McAuliffeShepardDiscoveryCenter.jpg"
- },
- "OH|Marblehead Lighthouse": {
-  "file": "photos/OH/marblehead-lighthouse.webp",
-  "title": "Marblehead Light (Ohio)",
-  "views": 404,
-  "author": "Unknown author",
-  "licence": "Attribution",
-  "source": "https://commons.wikimedia.org/wiki/File:Marblehead.jpg"
  },
  "AL|Birmingham Civil Rights Institute": {
   "file": "photos/AL/birmingham-civil-rights-institute.webp",

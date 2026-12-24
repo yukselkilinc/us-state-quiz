@@ -42,6 +42,8 @@ Each state shows its capital, the date it joined the Union (ratification for the
 - Population: U.S. Census Bureau, Vintage 2025 estimates (July 1, 2025).
 - Map shapes: [us-atlas](https://github.com/topojson/us-atlas) (ISC), from U.S. Census cartographic boundaries.
 - Flags: [noto-emoji region-flags](https://github.com/googlefonts/noto-emoji/tree/main/third_party/region-flags) (public domain / exempt; this includes the D.C. flag in `dc/flag.svg`); Minnesota, Mississippi and Utah current designs from [us-state-flags](https://www.npmjs.com/package/us-state-flags) (ISC).
-- License plates: real images, see [PLATES.md](PLATES.md). Most are openly licensed Wikimedia Commons photos; eight are official state sample images with no stated license. Arkansas, Idaho, Kansas, Ohio, Oklahoma, Pennsylvania, South Carolina and Wyoming still show older designs. 
+- License plates: Wikimedia Commons photos, see [PLATES.md](PLATES.md). Several show older designs.
+- City flags: sources and licenses in [CITY_FLAGS.md](CITY_FLAGS.md). Not all are freely licensed.
+- Full notices: [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
 
 50 states only: no D.C. or territories yet.
